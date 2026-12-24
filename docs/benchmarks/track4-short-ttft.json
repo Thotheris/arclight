@@ -1,0 +1,203 @@
+{
+  "schema": "arclight.track4-short-ttft.v1",
+  "settings": {
+    "kv": "q4_g64",
+    "suffix_copy": true,
+    "tree_width": 23,
+    "tree_temp": 1.4,
+    "prefix_ram_gb": 6,
+    "max_concurrent": 4,
+    "prefill_chunk": 512,
+    "temperature": 0,
+    "max_tokens_measured": 64,
+    "seed": 42,
+    "top_k": 64,
+    "top_p": 0.95,
+    "port": 18080,
+    "port_8000_left_untouched": true
+  },
+  "idle_vram_bytes_before": 43835392,
+  "final_idle_vram_bytes": 43835392,
+  "port_8000_standby_healthy": true,
+  "prefix_parity_exit_code": 0,
+  "prefix_parity_cases": 112,
+  "domains": {
+    "math": {
+      "prompt_tokens": 193,
+      "cold_s4_off_ttft_ms": 257.0785895,
+      "cold_s4_on_ttft_ms": 144.722524,
+      "cold_s4_speedup": 1.776355071723321,
+      "warm_exact_0pass_ttft_ms": 3.16621,
+      "warm_exact_cached_tokens": [
+        193,
+        193,
+        193,
+        193,
+        193
+      ],
+      "cold_vs_warm_0pass_ttft_speedup": 81.19442156395186,
+      "s4_cold_hash_matches_s4_off": true,
+      "warm_exact_sha_matches_cold": true
+    },
+    "coding": {
+      "prompt_tokens": 156,
+      "cold_s4_off_ttft_ms": 181.498173,
+      "cold_s4_on_ttft_ms": 98.67522,
+      "cold_s4_speedup": 1.8393490584566219,
+      "warm_exact_0pass_ttft_ms": 3.13861,
+      "warm_exact_cached_tokens": [
+        156,
+        156,
+        156,
+        156,
+        156
+      ],
+      "cold_vs_warm_0pass_ttft_speedup": 57.8275647500008,
+      "s4_cold_hash_matches_s4_off": true,
+      "warm_exact_sha_matches_cold": true
+    },
+    "edit": {
+      "prompt_tokens": 243,
+      "cold_s4_off_ttft_ms": 288.67674850000003,
+      "cold_s4_on_ttft_ms": 135.162098,
+      "cold_s4_speedup": 2.1357817966098755,
+      "warm_exact_0pass_ttft_ms": 5.782103,
+      "warm_exact_cached_tokens": [
+        243,
+        243,
+        243,
+        243,
+        243
+      ],
+      "cold_vs_warm_0pass_ttft_speedup": 49.92590905073812,
+      "s4_cold_hash_matches_s4_off": true,
+      "warm_exact_sha_matches_cold": true
+    },
+    "prose": {
+      "prompt_tokens": 171,
+      "cold_s4_off_ttft_ms": 211.840738,
+      "cold_s4_on_ttft_ms": 101.419591,
+      "cold_s4_speedup": 2.0887555935815203,
+      "warm_exact_0pass_ttft_ms": 2.902457,
+      "warm_exact_cached_tokens": [
+        171,
+        171,
+        171,
+        171,
+        171
+      ],
+      "cold_vs_warm_0pass_ttft_speedup": 72.98669299838033,
+      "s4_cold_hash_matches_s4_off": true,
+      "warm_exact_sha_matches_cold": true
+    }
+  },
+  "domains_full": {},
+  "s4_off_reference": {
+    "math": {
+      "prompt_tokens": 193,
+      "cold_ttft_ms": 257.0785895,
+      "cold_client_ms": 466.094357019756,
+      "cold_serial_ttft_ms": 233.849159,
+      "old_cache_warm_ttft_ms": 4.397113,
+      "old_cache_warm_cached_tokens": 193,
+      "token_sha256": "4f1f3d7d67c2c6d1bc3d0c29f3984ac62c368bd7a2cb1145e6c2987973b3eb4a",
+      "token_sha256_serial": "4f1f3d7d67c2c6d1bc3d0c29f3984ac62c368bd7a2cb1145e6c2987973b3eb4a"
+    },
+    "coding": {
+      "prompt_tokens": 156,
+      "cold_ttft_ms": 181.498173,
+      "cold_client_ms": 382.1324685122818,
+      "cold_serial_ttft_ms": 168.991366,
+      "old_cache_warm_ttft_ms": 4.010999,
+      "old_cache_warm_cached_tokens": 156,
+      "token_sha256": "2c7784e1bd3a21e5e37690059b2db643936ac80524015916bdd8c9f1b932d647",
+      "token_sha256_serial": "2c7784e1bd3a21e5e37690059b2db643936ac80524015916bdd8c9f1b932d647"
+    },
+    "edit": {
+      "prompt_tokens": 243,
+      "cold_ttft_ms": 288.67674850000003,
+      "cold_client_ms": 618.2136770221405,
+      "cold_serial_ttft_ms": 272.246277,
+      "old_cache_warm_ttft_ms": 5.036608,
+      "old_cache_warm_cached_tokens": 243,
+      "token_sha256": "0e7ccdbc37789b873e27ab88e4dd74b4b3e28f7782c466efda7fa89b37ca1c35",
+      "token_sha256_serial": "0e7ccdbc37789b873e27ab88e4dd74b4b3e28f7782c466efda7fa89b37ca1c35"
+    },
+    "prose": {
+      "prompt_tokens": 171,
+      "cold_ttft_ms": 211.840738,
+      "cold_client_ms": 688.9431815361604,
+      "cold_serial_ttft_ms": 198.350801,
+      "old_cache_warm_ttft_ms": 4.25571,
+      "old_cache_warm_cached_tokens": 171,
+      "token_sha256": "ea9ad5555d619ca1e19b9d8f67e7a58a7262e62999921ca2591dfd435d1e57ef",
+      "token_sha256_serial": "ea9ad5555d619ca1e19b9d8f67e7a58a7262e62999921ca2591dfd435d1e57ef"
+    }
+  },
+  "multi_turn_long": {
+    "a1_tokens": 1149,
+    "a2_tokens": 1351,
+    "exact_prefix_verified": true,
+    "unaligned_a1": true,
+    "aligned_block_below_a1": 1024,
+    "a1_cold": {
+      "ttft_ms": 557.335024,
+      "cached_tokens": 0,
+      "sha": "4e97e3e99ef042dffb671fdc49cc8855f5afb037b9abd4c883659cf49943588b"
+    },
+    "a1_warm_exact": {
+      "ttft_ms": 38.895336,
+      "cached_tokens": 1149,
+      "sha_match": true,
+      "sha": "4e97e3e99ef042dffb671fdc49cc8855f5afb037b9abd4c883659cf49943588b"
+    },
+    "a2_warm_multi_turn": {
+      "ttft_ms": 229.440069,
+      "client_ms": 841.767820995301,
+      "cached_tokens": 1149,
+      "sha_match_cold": true,
+      "sha": "8663a50c7e8a1d086b804f1a00719f113fadc2108be13e117f936b96e07b0720"
+    },
+    "a2_warm_exact_repeat": {
+      "ttft_ms": 43.946852,
+      "cached_tokens": 1351,
+      "sha_match_cold": true
+    },
+    "a2_cold": {
+      "ttft_ms": 673.635298,
+      "client_ms": 1290.3821589425206,
+      "cached_tokens": 0,
+      "sha": "8663a50c7e8a1d086b804f1a00719f113fadc2108be13e117f936b96e07b0720"
+    },
+    "a2_ttft_speedup_cold_over_unaligned": 2.935996754777824
+  },
+  "multi_turn_sub_block": {
+    "prefix_len": 194,
+    "prefix_tokens": 194,
+    "query_tokens": 215,
+    "prefix_exact": true,
+    "unaligned_below_block_size": true,
+    "b1_prime_cached": 0,
+    "b2_cold": {
+      "ttft_ms": 144.069116,
+      "client_ms": 355.05122505128384,
+      "cached_tokens": 0,
+      "sha": "cff243e03a8bbe780d5a7f1278f73eb83f96da59ae2260ade0175511570f488d"
+    },
+    "b2_warm_root_unaligned": {
+      "ttft_ms": 46.470439,
+      "client_ms": 261.29976799711585,
+      "cached_tokens": 194,
+      "sha": "cff243e03a8bbe780d5a7f1278f73eb83f96da59ae2260ade0175511570f488d",
+      "sha_match_cold": true
+    },
+    "b2_warm_exact_repeat": {
+      "ttft_ms": 4.645641,
+      "cached_tokens": 215,
+      "sha_match_cold": true
+    }
+  },
+  "all_cold_hashes_match_s4_off": true,
+  "all_warm_exact_sha_match": true,
+  "s4_off_reference_note": "CE_SHORT_S4=0 vs 1 isolates S4 cold prefill; Deliverable 4B full-endpoint caching was active in both passes, so s4_off_reference warm values also reflect 4B full-endpoint 0-pass hits."
+}

@@ -1,0 +1,1624 @@
+{
+  "audit": {
+    "diagnostic_pooled_delta_pct": -0.028614044704666775,
+    "modules_both_presets": {
+      "bf16_ref": {
+        "grf": 128,
+        "sha256": "3bea089fd6dda118d51612f8688f752aa4fa1219829a247072cacc037ec5c8ff",
+        "size": 8800,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "contract_dpas": {
+        "grf": 256,
+        "sha256": "52e326a65c74fd17225c0ef6d112695b8eb6190f95f0742c895e31656440ad9d",
+        "size": 33448,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "contract_planted": {
+        "grf": 128,
+        "sha256": "da03611d746aeb528623238341fcb47cfd9068e86b46ab592b402ca4543fd202",
+        "size": 22600,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "contract_smoke": {
+        "grf": 128,
+        "sha256": "6bdb6c855aac45bb424394ae94d17106912dbba25f7a07de084f47ebd782d18c",
+        "size": 17560,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "contract_spill": {
+        "grf": 128,
+        "sha256": "984d499ba5196505a7e8e7e8825620c6bf1d5e731be460cadee9274326b5fbb6",
+        "size": 19240,
+        "slm_bytes": 0,
+        "spill_bytes": 5056
+      },
+      "exl3_fixed": {
+        "grf": 128,
+        "sha256": "916c5438f55e31478f5107fbffa58408df8373cc71c2da7d21769b84eaedc881",
+        "size": 226104,
+        "slm_bytes": 16384,
+        "spill_bytes": 0
+      },
+      "exl3_gemv": {
+        "grf": 256,
+        "sha256": "949b0e061ffc379e1a75902f50747ada62d586a94a6c20dc85ce47f6fb7f082b",
+        "size": 165512,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "fwht_a8": {
+        "grf": 128,
+        "sha256": "ae93d44d7076d30dbd69364a06403a68ec2df4e92d7e90a1f511120e6b307eb3",
+        "size": 75152,
+        "slm_bytes": 16384,
+        "spill_bytes": 0
+      },
+      "glimmer_attn": {
+        "grf": 256,
+        "sha256": "f4482c0d99c2697eb58ffa603f0362296bd5a66e34c2c59bd49b73b3ed5285e7",
+        "size": 236464,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "glimmer_seams": {
+        "grf": 128,
+        "sha256": "ff3e86a145eb1ac0259dbe730489f59a20f668287ff6500ee3b70b35a2363a2d",
+        "size": 239712,
+        "slm_bytes": 80000,
+        "spill_bytes": 0
+      },
+      "int8_gemm": {
+        "grf": 256,
+        "sha256": "85ccf236b48041b71d104ea9bb9f7e28feb8349f113c7bd30ede3454835a6112",
+        "size": 37664,
+        "slm_bytes": 16384,
+        "spill_bytes": 0
+      },
+      "lm_head": {
+        "grf": 128,
+        "sha256": "5b54f17cdbec75da0cdcfd769f7dde85be7f40f10ee1aa889af8be8f5e2440b9",
+        "size": 54128,
+        "slm_bytes": 128,
+        "spill_bytes": 0
+      },
+      "micro_lsc1": {
+        "grf": 128,
+        "sha256": "8b54d7c7eeb0547c13c47e47d952668dd1332fd7d9c620381520ff909d249633",
+        "size": 27584,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "micro_lsc5": {
+        "grf": 128,
+        "sha256": "c820fdff02320019d15c4b60bdb28b680d836aa2543885c2322d13f3df33906c",
+        "size": 27584,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "microbench": {
+        "grf": 128,
+        "sha256": "4fd5c4b4a634e7d2c7766b8a847defccfe10476758543db6a11c16fcd60e7e8d",
+        "size": 85408,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "qat_gemm": {
+        "grf": 256,
+        "sha256": "aa82982ce455bbd3955d8a4f0b807cc3311a02a20080ebb8325ab39f1a37563a",
+        "size": 45640,
+        "slm_bytes": 16384,
+        "spill_bytes": 0
+      },
+      "qat_gemv": {
+        "grf": 256,
+        "sha256": "b7d19a0666208c493788c0fd6d6ead96bcc84aafa108c441f59ee525126bf807",
+        "size": 93696,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "qat_stream": {
+        "grf": 256,
+        "sha256": "bf5d1f3bb947e5fe224b41e98fc0090e4727d1d72297391e5f5f22398a4b4ef3",
+        "size": 93736,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "repack_exl3": {
+        "grf": 128,
+        "sha256": "c78d9f5a0c907cf0475f868d4ad7b8adf5ceb293b72634bfaa78f63a0057eb6d",
+        "size": 13784,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      },
+      "repack_qat": {
+        "grf": 128,
+        "sha256": "02538c52a5b4ae62573e8ed4646ebdeb515c5613452af6c9a98fcdcca0db5dae",
+        "size": 11728,
+        "slm_bytes": 0,
+        "spill_bytes": 0
+      }
+    },
+    "planted_spill_control": "contract_spill",
+    "production_trace": {
+      "allocations_including_load": 74,
+      "diagnostic_capture_capacity": 0,
+      "inference_allocations": 0,
+      "inference_launch_count": 73272,
+      "launch_count": 75051,
+      "prompt": "coding",
+      "sha256_both": "d2c54e270145448507a1bb31dfe36810f71f545a1783f0facdbe8f03fc810723",
+      "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1"
+    },
+    "rates": {
+      "diagnostic": {
+        "median": 21.2942733823,
+        "pooled": 21.294317688480092,
+        "stdev": 0.0009959365043173934
+      },
+      "release": {
+        "median": 21.2996641435,
+        "pooled": 21.30041259806318,
+        "stdev": 0.0286254746223258
+      }
+    },
+    "remote_ctest_passed": {
+      "diagnostic": 13,
+      "release": 13
+    },
+    "symbols_only_in_diagnostic": [
+      "shootout",
+      "replay_abc",
+      "GlimmerRunner::captures"
+    ],
+    "telemetry_compiled": {
+      "diagnostic": true,
+      "release": false
+    },
+    "warm_passes": [
+      {
+        "generated_tokens": 32,
+        "gpu_mhz": 2800,
+        "power_w": 226.760631805,
+        "prefill_tok_s": 573.028668977,
+        "prefill_tokens": 156,
+        "preset": "release",
+        "temp_c": 58,
+        "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+        "tokens_per_s_median": 21.3015570906,
+        "tokens_per_s_pooled": 21.2996641435
+      },
+      {
+        "generated_tokens": 32,
+        "gpu_mhz": 2800,
+        "power_w": 226.47528341,
+        "prefill_tok_s": 573.069178222,
+        "prefill_tokens": 156,
+        "preset": "diagnostic",
+        "temp_c": 58,
+        "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+        "tokens_per_s_median": 21.310164695,
+        "tokens_per_s_pooled": 21.2953350842
+      },
+      {
+        "generated_tokens": 32,
+        "gpu_mhz": 2800,
+        "power_w": 231.11133656,
+        "prefill_tok_s": 573.358715287,
+        "prefill_tokens": 156,
+        "preset": "release",
+        "temp_c": 57,
+        "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+        "tokens_per_s_median": 21.3042491133,
+        "tokens_per_s_pooled": 21.2722076693
+      },
+      {
+        "generated_tokens": 32,
+        "gpu_mhz": 2800,
+        "power_w": 224.854522433,
+        "prefill_tok_s": 573.01383835,
+        "prefill_tokens": 156,
+        "preset": "diagnostic",
+        "temp_c": 57,
+        "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+        "tokens_per_s_median": 21.2942554785,
+        "tokens_per_s_pooled": 21.2933446921
+      },
+      {
+        "generated_tokens": 32,
+        "gpu_mhz": 2800,
+        "power_w": 223.618755411,
+        "prefill_tok_s": 573.101921978,
+        "prefill_tokens": 156,
+        "preset": "release",
+        "temp_c": 56,
+        "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+        "tokens_per_s_median": 21.3405761542,
+        "tokens_per_s_pooled": 21.3294429163
+      },
+      {
+        "generated_tokens": 32,
+        "gpu_mhz": 2800,
+        "power_w": 226.462604307,
+        "prefill_tok_s": 572.857679271,
+        "prefill_tokens": 156,
+        "preset": "diagnostic",
+        "temp_c": 56,
+        "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+        "tokens_per_s_median": 21.3045768132,
+        "tokens_per_s_pooled": 21.2942733823
+      }
+    ],
+    "warmup": "same prefill and eight decode steps, reset before measurement"
+  },
+  "global_kv": {
+    "bf16": {
+      "aggregate": {
+        "delta_nll": {
+          "mean": 0,
+          "median": 0.0
+        },
+        "gpu_mhz": {
+          "mean": 2800.0,
+          "median": 2800.0
+        },
+        "kl": {
+          "mean": 0,
+          "median": 0.0
+        },
+        "parity": {
+          "mean": 1,
+          "median": 1.0
+        },
+        "peak_bytes": 21318225920,
+        "peak_vram_bytes": {
+          "mean": 21318225920,
+          "median": 21318225920.0
+        },
+        "pooled_tok_s": 21.020866095221947,
+        "power_w": {
+          "mean": 250.7946888087735,
+          "median": 250.56527646699885
+        },
+        "temp_c": {
+          "mean": 57.25,
+          "median": 57.5
+        },
+        "tokens_per_s_median": {
+          "mean": 21.029318551974292,
+          "median": 21.065635989946728
+        },
+        "tokens_per_s_pooled": {
+          "mean": 21.02131899439942,
+          "median": 21.051747772995377
+        },
+        "top1": {
+          "mean": 1,
+          "median": 1.0
+        },
+        "top5": {
+          "mean": 1,
+          "median": 1.0
+        }
+      },
+      "checkpoint": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw",
+      "kv": "BF16",
+      "prompts": {
+        "coding": {
+          "decode_s": 1.4677880410000002,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "parity": true,
+          "peak_vram_bytes": 21318225920,
+          "positions": 32,
+          "power_w": 250.56025751164017,
+          "prefill_s": 0.300381853,
+          "samples": 9,
+          "temp_c": 54.0,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+          "tokens_per_s_median": 21.123315529124373,
+          "tokens_per_s_pooled": 21.12021568105963,
+          "top1": 1,
+          "top5": 1
+        },
+        "math": {
+          "decode_s": 1.471176765,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "parity": true,
+          "peak_vram_bytes": 21318225920,
+          "positions": 32,
+          "power_w": 250.57029542235753,
+          "prefill_s": 0.335078594,
+          "samples": 9,
+          "temp_c": 57.0,
+          "token_sha256": "ce15da3003cc22ff58408138c1ff0fb879b81b8a3a0f5cd86793d4817b74ec5a",
+          "tokens_per_s_median": 21.092305984479903,
+          "tokens_per_s_pooled": 21.07156715461041,
+          "top1": 1,
+          "top5": 1
+        },
+        "prose": {
+          "decode_s": 1.4739494839999998,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "parity": true,
+          "peak_vram_bytes": 21318225920,
+          "positions": 32,
+          "power_w": 250.07926998435664,
+          "prefill_s": 0.331576006,
+          "samples": 9,
+          "temp_c": 58.0,
+          "token_sha256": "1b6b5ea5a19bc60603dc3b2545bba0376f619376aaf749e61eea8ca466b2625e",
+          "tokens_per_s_median": 21.038965995413548,
+          "tokens_per_s_pooled": 21.03192839138034,
+          "top1": 1,
+          "top5": 1
+        },
+        "tool": {
+          "decode_s": 1.4859863279999996,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "parity": true,
+          "peak_vram_bytes": 21318225920,
+          "positions": 32,
+          "power_w": 251.9689323167396,
+          "prefill_s": 1.275748215,
+          "samples": 9,
+          "temp_c": 60.0,
+          "token_sha256": "fe9a320934b736fe8c7cb969148953181f7da0561c42bca1bc1d1c19f9caf94c",
+          "tokens_per_s_median": 20.86268669887935,
+          "tokens_per_s_pooled": 20.86156475054729,
+          "top1": 1,
+          "top5": 1
+        }
+      }
+    },
+    "int8": {
+      "aggregate": {
+        "delta_nll": {
+          "mean": 0.0017869000927242668,
+          "median": 0.0018284303162519056
+        },
+        "gpu_mhz": {
+          "mean": 2800.0,
+          "median": 2800.0
+        },
+        "kl": {
+          "mean": 0.0005319218124442198,
+          "median": 0.000537156435293241
+        },
+        "parity": {
+          "mean": 0.75,
+          "median": 1.0
+        },
+        "peak_bytes": 21292716032,
+        "peak_vram_bytes": {
+          "mean": 21292716032,
+          "median": 21292716032.0
+        },
+        "pooled_tok_s": 21.009776923920562,
+        "power_w": {
+          "mean": 250.61752549865187,
+          "median": 250.72371178999703
+        },
+        "temp_c": {
+          "mean": 58.5,
+          "median": 58.5
+        },
+        "tokens_per_s_median": {
+          "mean": 21.02830815123572,
+          "median": 21.074189495569694
+        },
+        "tokens_per_s_pooled": {
+          "mean": 21.01044131667202,
+          "median": 21.0618605689027
+        },
+        "top1": {
+          "mean": 0.9921875,
+          "median": 1.0
+        },
+        "top5": {
+          "mean": 0.95625,
+          "median": 0.9625000000000001
+        }
+      },
+      "checkpoint": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw",
+      "kv": "Q8_0",
+      "prompts": {
+        "coding": {
+          "decode_s": 1.4685765409999998,
+          "delta_nll": -0.0012733590440503484,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0008233063069758545,
+          "parity": true,
+          "peak_vram_bytes": 21292716032,
+          "positions": 32,
+          "power_w": 250.21681227279197,
+          "prefill_s": 0.300226402,
+          "samples": 9,
+          "temp_c": 56.0,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+          "tokens_per_s_median": 21.11963372810575,
+          "tokens_per_s_pooled": 21.108875931581426,
+          "top1": 1.0,
+          "top5": 0.9625000000000001
+        },
+        "math": {
+          "decode_s": 1.4716524709999996,
+          "delta_nll": 0.0035767799168727743,
+          "first_diff": 28,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0003880151134497135,
+          "parity": false,
+          "peak_vram_bytes": 21292716032,
+          "positions": 32,
+          "power_w": 249.56557068290434,
+          "prefill_s": 0.335175883,
+          "samples": 9,
+          "temp_c": 58.0,
+          "token_sha256": "3486f9b004b1042f2752e70333f6482ca58dc05df483172d5d073152a76dcb92",
+          "tokens_per_s_median": 21.081552806464853,
+          "tokens_per_s_pooled": 21.064755851587197,
+          "top1": 0.96875,
+          "top5": 0.96875
+        },
+        "prose": {
+          "decode_s": 1.4720571300000003,
+          "delta_nll": 0.004764098782443604,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0006862977571367685,
+          "parity": true,
+          "peak_vram_bytes": 21292716032,
+          "positions": 32,
+          "power_w": 251.45710773170913,
+          "prefill_s": 0.331840028,
+          "samples": 9,
+          "temp_c": 59.0,
+          "token_sha256": "1b6b5ea5a19bc60603dc3b2545bba0376f619376aaf749e61eea8ca466b2625e",
+          "tokens_per_s_median": 21.066826184674536,
+          "tokens_per_s_pooled": 21.0589652862182,
+          "top1": 1.0,
+          "top5": 0.9625
+        },
+        "tool": {
+          "decode_s": 1.489727975,
+          "delta_nll": 8.00807156310368e-05,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.00023006807221454272,
+          "parity": true,
+          "peak_vram_bytes": 21292716032,
+          "positions": 32,
+          "power_w": 251.23061130720208,
+          "prefill_s": 1.27759927,
+          "samples": 9,
+          "temp_c": 61.0,
+          "token_sha256": "fe9a320934b736fe8c7cb969148953181f7da0561c42bca1bc1d1c19f9caf94c",
+          "tokens_per_s_median": 20.845219885697738,
+          "tokens_per_s_pooled": 20.809168197301254,
+          "top1": 1.0,
+          "top5": 0.9312500000000001
+        }
+      }
+    },
+    "q4_g64": {
+      "aggregate": {
+        "delta_nll": {
+          "mean": 0.007725200410606453,
+          "median": 0.0027692705089980285
+        },
+        "gpu_mhz": {
+          "mean": 2800.0,
+          "median": 2800.0
+        },
+        "kl": {
+          "mean": 0.004950890524776118,
+          "median": 0.0034587098385656058
+        },
+        "parity": {
+          "mean": 0.5,
+          "median": 0.5
+        },
+        "peak_bytes": 21280473088,
+        "peak_vram_bytes": {
+          "mean": 21280473088,
+          "median": 21280473088.0
+        },
+        "pooled_tok_s": 21.054566497183092,
+        "power_w": {
+          "mean": 251.1969530470505,
+          "median": 250.8831604364418
+        },
+        "temp_c": {
+          "mean": 58.25,
+          "median": 58.5
+        },
+        "tokens_per_s_median": {
+          "mean": 21.070773144447525,
+          "median": 21.11708815088471
+        },
+        "tokens_per_s_pooled": {
+          "mean": 21.05506551409184,
+          "median": 21.100055042758243
+        },
+        "top1": {
+          "mean": 0.984375,
+          "median": 0.984375
+        },
+        "top5": {
+          "mean": 0.9328125000000002,
+          "median": 0.9343750000000002
+        }
+      },
+      "checkpoint": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw",
+      "kv": "Q4_g64",
+      "prompts": {
+        "coding": {
+          "decode_s": 1.4664268069999997,
+          "delta_nll": 0.029540949765642865,
+          "first_diff": 31,
+          "gpu_mhz": 2800.0,
+          "kl": 0.01151098624049584,
+          "parity": false,
+          "peak_vram_bytes": 21280473088,
+          "positions": 32,
+          "power_w": 250.4175188414025,
+          "prefill_s": 0.299390895,
+          "samples": 9,
+          "temp_c": 55.0,
+          "token_sha256": "52a1607c11af3e4ef8fa92d6cfccf25a9c0b9ca94145204a0fa0fdbc2adbc066",
+          "tokens_per_s_median": 21.156001136669627,
+          "tokens_per_s_pooled": 21.13982085708012,
+          "top1": 0.96875,
+          "top5": 0.9125000000000002
+        },
+        "math": {
+          "decode_s": 1.4688535049999998,
+          "delta_nll": 0.004850556815063967,
+          "first_diff": 28,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0013894581191599685,
+          "parity": false,
+          "peak_vram_bytes": 21280473088,
+          "positions": 32,
+          "power_w": 252.60397247391586,
+          "prefill_s": 0.335112822,
+          "samples": 9,
+          "temp_c": 58.0,
+          "token_sha256": "3486f9b004b1042f2752e70333f6482ca58dc05df483172d5d073152a76dcb92",
+          "tokens_per_s_median": 21.12302104488699,
+          "tokens_per_s_pooled": 21.10489568529164,
+          "top1": 0.96875,
+          "top5": 0.9437500000000002
+        },
+        "prose": {
+          "decode_s": 1.46952761,
+          "delta_nll": -0.00417868914121311,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0055279615579712435,
+          "parity": true,
+          "peak_vram_bytes": 21280473088,
+          "positions": 32,
+          "power_w": 250.93768469260013,
+          "prefill_s": 0.331676608,
+          "samples": 9,
+          "temp_c": 59.0,
+          "token_sha256": "1b6b5ea5a19bc60603dc3b2545bba0376f619376aaf749e61eea8ca466b2625e",
+          "tokens_per_s_median": 21.111155256882437,
+          "tokens_per_s_pooled": 21.095214400224844,
+          "top1": 1.0,
+          "top5": 0.9250000000000002
+        },
+        "tool": {
+          "decode_s": 1.484650786,
+          "delta_nll": 0.0006879842029320904,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.001375156181477419,
+          "parity": true,
+          "peak_vram_bytes": 21280473088,
+          "positions": 32,
+          "power_w": 250.82863618028352,
+          "prefill_s": 1.275849919,
+          "samples": 9,
+          "temp_c": 61.0,
+          "token_sha256": "fe9a320934b736fe8c7cb969148953181f7da0561c42bca1bc1d1c19f9caf94c",
+          "tokens_per_s_median": 20.892915139351043,
+          "tokens_per_s_pooled": 20.88033111377075,
+          "top1": 1.0,
+          "top5": 0.9500000000000002
+        }
+      }
+    },
+    "q4_gs32": {
+      "aggregate": {
+        "delta_nll": {
+          "mean": 0.01629866966051162,
+          "median": 0.010467217683576752
+        },
+        "gpu_mhz": {
+          "mean": 2800.0,
+          "median": 2800.0
+        },
+        "kl": {
+          "mean": 0.005991799595942861,
+          "median": 0.0039613875661787855
+        },
+        "parity": {
+          "mean": 0.25,
+          "median": 0.0
+        },
+        "peak_bytes": 21297254400,
+        "peak_vram_bytes": {
+          "mean": 21297254400,
+          "median": 21297254400.0
+        },
+        "pooled_tok_s": 21.05790811511436,
+        "power_w": {
+          "mean": 251.08176761969793,
+          "median": 251.13062164651714
+        },
+        "temp_c": {
+          "mean": 58.0,
+          "median": 58.0
+        },
+        "tokens_per_s_median": {
+          "mean": 21.07706681028452,
+          "median": 21.130690176305556
+        },
+        "tokens_per_s_pooled": {
+          "mean": 21.058523457027654,
+          "median": 21.11504959375136
+        },
+        "top1": {
+          "mean": 0.9765625,
+          "median": 0.96875
+        },
+        "top5": {
+          "mean": 0.9125000000000002,
+          "median": 0.9156250000000001
+        }
+      },
+      "checkpoint": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw",
+      "kv": "Q4_gs32",
+      "prompts": {
+        "coding": {
+          "decode_s": 1.466363244,
+          "delta_nll": 0.015378609647122121,
+          "first_diff": 18,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0035356217453817226,
+          "parity": false,
+          "peak_vram_bytes": 21297254400,
+          "positions": 32,
+          "power_w": 251.02934754142083,
+          "prefill_s": 0.298943373,
+          "samples": 9,
+          "temp_c": 55.0,
+          "token_sha256": "e6295e2536eccd0ba7ffe3595fba4fe9fcaba90d33fbbc898e0a0afff733f471",
+          "tokens_per_s_median": 21.17081240219217,
+          "tokens_per_s_pooled": 21.14073721285938,
+          "top1": 0.96875,
+          "top5": 0.8812500000000003
+        },
+        "math": {
+          "decode_s": 1.4689162459999996,
+          "delta_nll": 0.042308694115798184,
+          "first_diff": 28,
+          "gpu_mhz": 2800.0,
+          "kl": 0.013853431810413899,
+          "parity": false,
+          "peak_vram_bytes": 21297254400,
+          "positions": 32,
+          "power_w": 250.4084803941675,
+          "prefill_s": 0.335346497,
+          "samples": 9,
+          "temp_c": 57.0,
+          "token_sha256": "3486f9b004b1042f2752e70333f6482ca58dc05df483172d5d073152a76dcb92",
+          "tokens_per_s_median": 21.126229580891728,
+          "tokens_per_s_pooled": 21.103994243658196,
+          "top1": 0.96875,
+          "top5": 0.9375000000000001
+        },
+        "prose": {
+          "decode_s": 1.4673788700000003,
+          "delta_nll": 0.0019515491590947898,
+          "first_diff": 26,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0043871533869758485,
+          "parity": false,
+          "peak_vram_bytes": 21297254400,
+          "positions": 32,
+          "power_w": 251.65734679159,
+          "prefill_s": 0.331385411,
+          "samples": 9,
+          "temp_c": 59.0,
+          "token_sha256": "d11a07be9c2794d624d519c4188e6ae8dada4facacc49032b712e5c2caa06825",
+          "tokens_per_s_median": 21.135150771719385,
+          "tokens_per_s_pooled": 21.126104943844524,
+          "top1": 0.96875,
+          "top5": 0.9250000000000002
+        },
+        "tool": {
+          "decode_s": 1.4858657670000002,
+          "delta_nll": 0.005555825720031382,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0021909914409999733,
+          "parity": true,
+          "peak_vram_bytes": 21297254400,
+          "positions": 32,
+          "power_w": 251.23189575161345,
+          "prefill_s": 1.278376207,
+          "samples": 9,
+          "temp_c": 61.0,
+          "token_sha256": "fe9a320934b736fe8c7cb969148953181f7da0561c42bca1bc1d1c19f9caf94c",
+          "tokens_per_s_median": 20.876074486334794,
+          "tokens_per_s_pooled": 20.863257427748515,
+          "top1": 1.0,
+          "top5": 0.9062500000000002
+        }
+      }
+    }
+  },
+  "gpu": "Arc Pro B70 / BMG-G31",
+  "host": "compute-b70",
+  "method": {
+    "bf16_matrix_cache_budget_bytes": 31138512896,
+    "local_kv": "39 BF16 rings with 2080 slots",
+    "niah": "One greedy completion token after assistant prefix. Cache allocation excludes scratch. First decode grows global capacity.",
+    "parity": "Independent 32-ID greedy continuations. SHA-256 of uint32 LE. Zero-based first_diff, null if identical. NIAH comparisons cover only the first ID.",
+    "quality": "KL(reference || candidate) and candidate minus reference NLL in nats over 202048 softcapped logits. Reference greedy prefixes. Top-5 is intersection / 5.",
+    "sensors": "Decode medians, peak sampled device-wide Sysman used VRAM in bytes",
+    "template": "Low, current date omitted, generation prompt, no second BOS",
+    "timing": "31 decode steps after first prediction, includes full logits except warm audit. Prompt aggregates weight domains equally."
+  },
+  "niah": {
+    "4096": {
+      "formats": {
+        "bf16": {
+          "decode_s": 1.5368773100000002,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "mean_decode_ms": 49.57668741935484,
+          "median_decode_ms": 49.456715,
+          "parity": true,
+          "peak_vram_bytes": 21427343360,
+          "positions": 1,
+          "power_w": 251.61789894534778,
+          "prefill_s": 10.396992139,
+          "retrieval": {
+            "actual": " silver",
+            "allocated_after_growth_bytes": 192118784,
+            "allocated_bytes": 137592832,
+            "assistant_prefix": " to=user<|message|>The secret word for the Aurora archive is",
+            "exact": true,
+            "expected": " silver",
+            "global_bytes": 54525952,
+            "live_bytes": 136314880,
+            "local_ring_bytes": 83066880,
+            "needle_index": 876
+          },
+          "samples": 9,
+          "temp_c": 65.0,
+          "token_sha256": "02e796707a2489faeabbbbbae2b21b1ae527d29d1e016416de156fdd82577d15",
+          "tokens_per_s_median": 20.219701207409347,
+          "tokens_per_s_pooled": 20.17077082099676,
+          "top1": 1,
+          "top5": 1
+        },
+        "int8": {
+          "decode_s": 1.5415128649999998,
+          "delta_nll": 0.004647186004664405,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.00040736062763290187,
+          "mean_decode_ms": 49.7262214516129,
+          "median_decode_ms": 49.581248,
+          "parity": true,
+          "peak_vram_bytes": 21350768640,
+          "positions": 1,
+          "power_w": 253.0623874189419,
+          "prefill_s": 10.485054615,
+          "retrieval": {
+            "actual": " silver",
+            "allocated_after_growth_bytes": 141000704,
+            "allocated_bytes": 112033792,
+            "assistant_prefix": " to=user<|message|>The secret word for the Aurora archive is",
+            "exact": true,
+            "expected": " silver",
+            "global_bytes": 28966912,
+            "live_bytes": 110755840,
+            "local_ring_bytes": 83066880,
+            "needle_index": 876
+          },
+          "samples": 9,
+          "temp_c": 66.0,
+          "token_sha256": "02e796707a2489faeabbbbbae2b21b1ae527d29d1e016416de156fdd82577d15",
+          "tokens_per_s_median": 20.168915473850113,
+          "tokens_per_s_pooled": 20.11011435833849,
+          "top1": 1.0,
+          "top5": 1.0
+        },
+        "q4_g64": {
+          "decode_s": 1.540318518,
+          "delta_nll": 0.01023656031837561,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0009378933386729483,
+          "mean_decode_ms": 49.68769412903226,
+          "median_decode_ms": 49.557685,
+          "parity": true,
+          "peak_vram_bytes": 21311262720,
+          "positions": 1,
+          "power_w": 248.3385288067766,
+          "prefill_s": 10.48278114,
+          "retrieval": {
+            "actual": " silver",
+            "allocated_after_growth_bytes": 113737728,
+            "allocated_bytes": 98402304,
+            "assistant_prefix": " to=user<|message|>The secret word for the Aurora archive is",
+            "exact": true,
+            "expected": " silver",
+            "global_bytes": 15335424,
+            "live_bytes": 97124352,
+            "local_ring_bytes": 83066880,
+            "needle_index": 876
+          },
+          "samples": 9,
+          "temp_c": 65.0,
+          "token_sha256": "02e796707a2489faeabbbbbae2b21b1ae527d29d1e016416de156fdd82577d15",
+          "tokens_per_s_median": 20.178505109752404,
+          "tokens_per_s_pooled": 20.12570753239493,
+          "top1": 1.0,
+          "top5": 1.0
+        },
+        "q4_gs32": {
+          "decode_s": 1.5384697280000001,
+          "delta_nll": 0.010312850390310047,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0011166476387156489,
+          "mean_decode_ms": 49.62805574193549,
+          "median_decode_ms": 49.535025000000005,
+          "parity": true,
+          "peak_vram_bytes": 21331451904,
+          "positions": 1,
+          "power_w": 249.16251775836832,
+          "prefill_s": 10.570956518,
+          "retrieval": {
+            "actual": " silver",
+            "allocated_after_growth_bytes": 117145600,
+            "allocated_bytes": 100106240,
+            "assistant_prefix": " to=user<|message|>The secret word for the Aurora archive is",
+            "exact": true,
+            "expected": " silver",
+            "global_bytes": 17039360,
+            "live_bytes": 98828288,
+            "local_ring_bytes": 83066880,
+            "needle_index": 876
+          },
+          "samples": 9,
+          "temp_c": 66.0,
+          "token_sha256": "02e796707a2489faeabbbbbae2b21b1ae527d29d1e016416de156fdd82577d15",
+          "tokens_per_s_median": 20.18773584953273,
+          "tokens_per_s_pooled": 20.149892738090976,
+          "top1": 1.0,
+          "top5": 1.0
+        }
+      },
+      "prompt_sha256": "62cd0e74219f44d5ad8bf6e68a5473d33e202b217ceb53284953bea8e1fea552"
+    },
+    "16384": {
+      "formats": {
+        "bf16": {
+          "decode_s": 1.5768599010000002,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "mean_decode_ms": 50.866448419354846,
+          "median_decode_ms": 50.641985999999996,
+          "parity": true,
+          "peak_vram_bytes": 21918081024,
+          "positions": 1,
+          "power_w": 249.51806454940333,
+          "prefill_s": 52.394400228,
+          "retrieval": {
+            "actual": " silver",
+            "allocated_after_growth_bytes": 519274496,
+            "allocated_bytes": 301170688,
+            "assistant_prefix": " to=user<|message|>The secret word for the Aurora archive is",
+            "exact": true,
+            "expected": " silver",
+            "global_bytes": 218103808,
+            "live_bytes": 299892736,
+            "local_ring_bytes": 83066880,
+            "needle_index": 3090
+          },
+          "samples": 9,
+          "temp_c": 67.0,
+          "token_sha256": "02e796707a2489faeabbbbbae2b21b1ae527d29d1e016416de156fdd82577d15",
+          "tokens_per_s_median": 19.746460970152317,
+          "tokens_per_s_pooled": 19.659324192555516,
+          "top1": 1,
+          "top5": 1
+        },
+        "int8": {
+          "decode_s": 1.5773589130000003,
+          "delta_nll": 0.007641205635234627,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0004087779969281335,
+          "mean_decode_ms": 50.88254558064517,
+          "median_decode_ms": 50.755931000000004,
+          "parity": true,
+          "peak_vram_bytes": 21611470848,
+          "positions": 1,
+          "power_w": 249.39256815976532,
+          "prefill_s": 53.425413456,
+          "retrieval": {
+            "actual": " silver",
+            "allocated_after_growth_bytes": 314802176,
+            "allocated_bytes": 198934528,
+            "assistant_prefix": " to=user<|message|>The secret word for the Aurora archive is",
+            "exact": true,
+            "expected": " silver",
+            "global_bytes": 115867648,
+            "live_bytes": 197656576,
+            "local_ring_bytes": 83066880,
+            "needle_index": 3090
+          },
+          "samples": 9,
+          "temp_c": 67.0,
+          "token_sha256": "02e796707a2489faeabbbbbae2b21b1ae527d29d1e016416de156fdd82577d15",
+          "tokens_per_s_median": 19.70213096869408,
+          "tokens_per_s_pooled": 19.653104784529148,
+          "top1": 1.0,
+          "top5": 1.0
+        },
+        "q4_g64": {
+          "decode_s": 1.5772517339999998,
+          "delta_nll": 0.00623002415041185,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.000749961408525293,
+          "mean_decode_ms": 50.879088193548384,
+          "median_decode_ms": 50.759319,
+          "parity": true,
+          "peak_vram_bytes": 21464670208,
+          "positions": 1,
+          "power_w": 248.49713377994786,
+          "prefill_s": 53.500334928,
+          "retrieval": {
+            "actual": " silver",
+            "allocated_after_growth_bytes": 205750272,
+            "allocated_bytes": 144408576,
+            "assistant_prefix": " to=user<|message|>The secret word for the Aurora archive is",
+            "exact": true,
+            "expected": " silver",
+            "global_bytes": 61341696,
+            "live_bytes": 143130624,
+            "local_ring_bytes": 83066880,
+            "needle_index": 3090
+          },
+          "samples": 9,
+          "temp_c": 67.0,
+          "token_sha256": "02e796707a2489faeabbbbbae2b21b1ae527d29d1e016416de156fdd82577d15",
+          "tokens_per_s_median": 19.700815923082025,
+          "tokens_per_s_pooled": 19.654440272119558,
+          "top1": 1.0,
+          "top5": 1.0
+        },
+        "q4_gs32": {
+          "decode_s": 1.578826004,
+          "delta_nll": 0.02999381634782239,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0044735459898019355,
+          "mean_decode_ms": 50.92987109677419,
+          "median_decode_ms": 50.826491,
+          "parity": true,
+          "peak_vram_bytes": 21485068288,
+          "positions": 1,
+          "power_w": 249.47097043331937,
+          "prefill_s": 54.790200897,
+          "retrieval": {
+            "actual": " silver",
+            "allocated_after_growth_bytes": 219381760,
+            "allocated_bytes": 151224320,
+            "assistant_prefix": " to=user<|message|>The secret word for the Aurora archive is",
+            "exact": true,
+            "expected": " silver",
+            "global_bytes": 68157440,
+            "live_bytes": 149946368,
+            "local_ring_bytes": 83066880,
+            "needle_index": 3090
+          },
+          "samples": 9,
+          "temp_c": 67.0,
+          "token_sha256": "02e796707a2489faeabbbbbae2b21b1ae527d29d1e016416de156fdd82577d15",
+          "tokens_per_s_median": 19.674779437360726,
+          "tokens_per_s_pooled": 19.63484254848896,
+          "top1": 1.0,
+          "top5": 1.0
+        }
+      },
+      "prompt_sha256": "0752afa21f9648c33f9b94f58e8b66c6648a4af3fe64fe0073af39b3424d5d36"
+    }
+  },
+  "official_int4": {
+    "option": "ce-verify --shootout --qat <dir> --reference <gold> --output <new_dir>",
+    "path": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-INT4",
+    "present": false,
+    "status": "not on disk"
+  },
+  "prompts": {
+    "coding": {
+      "chat": "<|begin_of_text|><|start|>system<|message|>You are an open source large language model trained by Meta Superintelligence Labs\n\nKnowledge cutoff: 2026-02-28.\n\nReasoning strength: 8.\n\nUse the appropriate recipient for each message:\n\n- \"self\": private reasoning and tool planning.\n- \"commentary\": user-visible intermediate updates while the assistant will continue working, including messages sent to the user before or between tool calls.\n- \"user\": messages that end the assistant turn, such as a completed response or clarification question that waits for the user's reply; do not use for pre-tool updates or partial responses.\n\n# Valid recipients: \"self\", \"commentary\", \"user\".<|eot|><|start|>user<|message|>Write a concise C++20 function to check if a number is prime.<|eot|><|start|>assistant",
+      "prompt": "Write a concise C++20 function to check if a number is prime.",
+      "prompt_sha256": "133da918d2d179cd216f74624f26022a3dc4ba692233b33deeea741e8bdab14e",
+      "prompt_tokens": 156
+    },
+    "math": {
+      "chat": "<|begin_of_text|><|start|>system<|message|>You are an open source large language model trained by Meta Superintelligence Labs\n\nKnowledge cutoff: 2026-02-28.\n\nReasoning strength: 8.\n\nUse the appropriate recipient for each message:\n\n- \"self\": private reasoning and tool planning.\n- \"commentary\": user-visible intermediate updates while the assistant will continue working, including messages sent to the user before or between tool calls.\n- \"user\": messages that end the assistant turn, such as a completed response or clarification question that waits for the user's reply; do not use for pre-tool updates or partial responses.\n\n# Valid recipients: \"self\", \"commentary\", \"user\".<|eot|><|start|>user<|message|>A train travels 60 km at 30 km/h and returns at 60 km/h. What is its average speed for the round trip? Explain.<|eot|><|start|>assistant",
+      "prompt": "A train travels 60 km at 30 km/h and returns at 60 km/h. What is its average speed for the round trip? Explain.",
+      "prompt_sha256": "9851d5d4fa5fe156cd86b79d55c49511fff0adb685ba2ad40372d8bbc7357bce",
+      "prompt_tokens": 172
+    },
+    "prose": {
+      "chat": "<|begin_of_text|><|start|>system<|message|>You are an open source large language model trained by Meta Superintelligence Labs\n\nKnowledge cutoff: 2026-02-28.\n\nReasoning strength: 8.\n\nUse the appropriate recipient for each message:\n\n- \"self\": private reasoning and tool planning.\n- \"commentary\": user-visible intermediate updates while the assistant will continue working, including messages sent to the user before or between tool calls.\n- \"user\": messages that end the assistant turn, such as a completed response or clarification question that waits for the user's reply; do not use for pre-tool updates or partial responses.\n\n# Valid recipients: \"self\", \"commentary\", \"user\".<|eot|><|start|>user<|message|>Write four lines of dialogue between a lighthouse keeper and a sailor about a bell heard in the fog.<|eot|><|start|>assistant",
+      "prompt": "Write four lines of dialogue between a lighthouse keeper and a sailor about a bell heard in the fog.",
+      "prompt_sha256": "9b7d41f22858af2fd96679781601a2e78befbe4507d60961a13fd88ea6677f5f",
+      "prompt_tokens": 162
+    },
+    "tool": {
+      "chat": "<|begin_of_text|><|start|>system<|message|>You are an open source large language model trained by Meta Superintelligence Labs\n\nKnowledge cutoff: 2026-02-28.\n\nIn this environment you have access to a set of tools you can use to answer the user's question.\n\nYou can invoke a function by writing a \"<atem:function_calls>\" block like the following:\n<atem:function_calls>\n<atem:invoke name=\"$FUNCTION_NAME\">\n<atem:parameter name=\"$PARAMETER_NAME\">$PARAMETER_VALUE</atem:parameter>\n...\n</atem:invoke>\n</atem:function_calls>\n\nString and scalar parameters should be specified as is, while lists and objects should use JSON format. Note that spaces for string values are not stripped. The output is not expected to be valid XML and is parsed with regular expressions.\nHere are the functions available in JSONSchema format:\n// Tool metadata\n{\"name\": \"\", \"description\": \"\"}\n// Function schemas\n{\"name\": \"weather\", \"description\": \"Look up current weather in a city.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"], \"additionalProperties\": false}}\n\nHere are examples of how to call functions in the tool set. To make parallel tool calls, emit each call as its own message (one tool call per message) in consecutive messages, as shown below:\n(If the tool namespace is not specified, invoke the function directly as `example_function_name_1` rather than `example_tool_name_1.example_function_name_1`)\n\nto=example_tool_name_1.example_function_name_1\n\n<atem:function_calls>\n<atem:invoke name=\"example_tool_name_1.example_function_name_1\">\n<atem:parameter name=\"example_parameter_1\">value_1</atem:parameter>\n</atem:invoke>\n</atem:function_calls>\n\nto=example_tool_name_2.example_function_name_2\n\n<atem:function_calls>\n<atem:invoke name=\"example_tool_name_2.example_function_name_2\">\n<atem:parameter name=\"example_parameter_2\">This is the value for the second parameter\nthat can span\n\"multiple\" lines\n</atem:parameter>\n<atem:parameter name=\"example_parameter_3\">value_3</atem:parameter>\n</atem:invoke>\n</atem:function_calls>\n\nTool Use Constraints:\nYou can only invoke one tool call in a single message. To invoke multiple tools in parallel, emit them across separate messages in the same assistant turn, one per message.\n\nReasoning strength: 8.\n\nUse the appropriate recipient for each message:\n\n- \"self\": private reasoning and tool planning.\n- \"commentary\": user-visible intermediate updates while the assistant will continue working, including messages sent to the user before or between tool calls.\n- \"tool\" or \"[tool name]\": the name of the tool to call.\n- \"user\": messages that end the assistant turn, such as a completed response or clarification question that waits for the user's reply; do not use for pre-tool updates or partial responses.\n\n# Valid recipients: \"self\", \"commentary\", \"[func_name] (e.g., weather)\", \"user\".<|eot|><|start|>user<|message|>Call weather for Kyoto using <atem:function_calls>. Do not guess the result.<|eot|><|start|>assistant",
+      "prompt": "Call weather for Kyoto using <atem:function_calls>. Do not guess the result.",
+      "prompt_sha256": "9a600459ab3aaf21021722cede7f3e1b0d3144b6555986552eb3ab786638b2af",
+      "prompt_tokens": 664
+    }
+  },
+  "schema": "ce.p3.4.v1",
+  "tokenizer_sha256": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d",
+  "weights": {
+    "bf16": {
+      "aggregate": {
+        "delta_nll": {
+          "mean": 0,
+          "median": 0.0
+        },
+        "gpu_mhz": {
+          "mean": 2800.0,
+          "median": 2800.0
+        },
+        "kl": {
+          "mean": 0,
+          "median": 0.0
+        },
+        "parity": {
+          "mean": 1,
+          "median": 1.0
+        },
+        "peak_bytes": 31528960000,
+        "peak_vram_bytes": {
+          "mean": 31528950784,
+          "median": 31528947712.0
+        },
+        "pooled_tok_s": 0.5897096777888675,
+        "power_w": {
+          "mean": 92.59145364100611,
+          "median": 92.89985759828505
+        },
+        "temp_c": {
+          "mean": 52.75,
+          "median": 53.5
+        },
+        "tokens_per_s_median": {
+          "mean": 0.5965521991596086,
+          "median": 0.5962683459880648
+        },
+        "tokens_per_s_pooled": {
+          "mean": 0.5897679564839317,
+          "median": 0.5918987942770579
+        },
+        "top1": {
+          "mean": 1,
+          "median": 1.0
+        },
+        "top5": {
+          "mean": 1,
+          "median": 1.0
+        }
+      },
+      "checkpoint": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-BF16",
+      "kv": "BF16",
+      "prompts": {
+        "coding": {
+          "decode_s": 53.447543415000005,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "parity": true,
+          "peak_vram_bytes": 31528960000,
+          "positions": 32,
+          "power_w": 90.26556982223742,
+          "prefill_s": 44.582864319,
+          "samples": 296,
+          "temp_c": 46.0,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+          "tokens_per_s_median": 0.5965525711314998,
+          "tokens_per_s_pooled": 0.5800079483409873,
+          "top1": 1,
+          "top5": 1
+        },
+        "math": {
+          "decode_s": 52.454400895000006,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "parity": true,
+          "peak_vram_bytes": 31528947712,
+          "positions": 32,
+          "power_w": 92.50527799429348,
+          "prefill_s": 22.810944108,
+          "samples": 291,
+          "temp_c": 52.0,
+          "token_sha256": "ce15da3003cc22ff58408138c1ff0fb879b81b8a3a0f5cd86793d4817b74ec5a",
+          "tokens_per_s_median": 0.5984186837745264,
+          "tokens_per_s_pooled": 0.5909894969929005,
+          "top1": 1,
+          "top5": 1
+        },
+        "prose": {
+          "decode_s": 52.293483239,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "parity": true,
+          "peak_vram_bytes": 31528947712,
+          "positions": 32,
+          "power_w": 93.29443720227661,
+          "prefill_s": 21.35474095,
+          "samples": 290,
+          "temp_c": 55.0,
+          "token_sha256": "1b6b5ea5a19bc60603dc3b2545bba0376f619376aaf749e61eea8ca466b2625e",
+          "tokens_per_s_median": 0.5959841208446297,
+          "tokens_per_s_pooled": 0.5928080915612155,
+          "top1": 1,
+          "top5": 1
+        },
+        "tool": {
+          "decode_s": 52.07753331699999,
+          "delta_nll": 0,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0,
+          "parity": true,
+          "peak_vram_bytes": 31528947712,
+          "positions": 32,
+          "power_w": 94.30052954521693,
+          "prefill_s": 82.012231923,
+          "samples": 288,
+          "temp_c": 58.0,
+          "token_sha256": "fe9a320934b736fe8c7cb969148953181f7da0561c42bca1bc1d1c19f9caf94c",
+          "tokens_per_s_median": 0.595253420887778,
+          "tokens_per_s_pooled": 0.5952662890406232,
+          "top1": 1,
+          "top5": 1
+        }
+      }
+    },
+    "exl4": {
+      "aggregate": {
+        "delta_nll": {
+          "mean": 0.00186631333448245,
+          "median": 0.0020560932062603787
+        },
+        "gpu_mhz": {
+          "mean": 2800.0,
+          "median": 2800.0
+        },
+        "kl": {
+          "mean": 0.005321711677537508,
+          "median": 0.004679367732664426
+        },
+        "parity": {
+          "mean": 0.75,
+          "median": 1.0
+        },
+        "peak_bytes": 18096979968,
+        "peak_vram_bytes": {
+          "mean": 18096979968,
+          "median": 18096979968.0
+        },
+        "pooled_tok_s": 21.157067115193577,
+        "power_w": {
+          "mean": 226.3824585929023,
+          "median": 225.83479391418385
+        },
+        "temp_c": {
+          "mean": 60.25,
+          "median": 60.5
+        },
+        "tokens_per_s_median": {
+          "mean": 21.17402191100113,
+          "median": 21.200246937547337
+        },
+        "tokens_per_s_pooled": {
+          "mean": 21.15726592555537,
+          "median": 21.177716138640204
+        },
+        "top1": {
+          "mean": 0.9921875,
+          "median": 1.0
+        },
+        "top5": {
+          "mean": 0.8984375000000002,
+          "median": 0.9093750000000002
+        }
+      },
+      "checkpoint": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-4.0bpw",
+      "kv": "BF16",
+      "prompts": {
+        "coding": {
+          "decode_s": 1.460651368,
+          "delta_nll": -0.0003693922869778543,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.007145523569905119,
+          "parity": true,
+          "peak_vram_bytes": 18096979968,
+          "positions": 32,
+          "power_w": 225.71008342585347,
+          "prefill_s": 0.28828836,
+          "samples": 9,
+          "temp_c": 58.0,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+          "tokens_per_s_median": 21.243256036276513,
+          "tokens_per_s_pooled": 21.223408048730217,
+          "top1": 1.0,
+          "top5": 0.8562500000000003
+        },
+        "math": {
+          "decode_s": 1.4632846120000005,
+          "delta_nll": 0.002262155541885691,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0017058265717064332,
+          "parity": true,
+          "peak_vram_bytes": 18096979968,
+          "positions": 32,
+          "power_w": 225.88132012523036,
+          "prefill_s": 0.321318403,
+          "samples": 9,
+          "temp_c": 60.0,
+          "token_sha256": "ce15da3003cc22ff58408138c1ff0fb879b81b8a3a0f5cd86793d4817b74ec5a",
+          "tokens_per_s_median": 21.202651272806815,
+          "tokens_per_s_pooled": 21.185215607256033,
+          "top1": 1.0,
+          "top5": 0.9187500000000001
+        },
+        "prose": {
+          "decode_s": 1.4643213380000002,
+          "delta_nll": 0.003722459212386897,
+          "first_diff": 21,
+          "gpu_mhz": 2800.0,
+          "kl": 0.010222284673114746,
+          "parity": false,
+          "peak_vram_bytes": 18096979968,
+          "positions": 32,
+          "power_w": 225.78826770313734,
+          "prefill_s": 0.317730462,
+          "samples": 9,
+          "temp_c": 61.0,
+          "token_sha256": "262eb4e84b2a9d397b845041567b31dca6396d126b676a80c8e5c77aa29d50d9",
+          "tokens_per_s_median": 21.19784260228786,
+          "tokens_per_s_pooled": 21.170216670024374,
+          "top1": 0.96875,
+          "top5": 0.9187500000000001
+        },
+        "tool": {
+          "decode_s": 1.472668458,
+          "delta_nll": 0.0018500308706350665,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.002213211895423734,
+          "parity": true,
+          "peak_vram_bytes": 18096979968,
+          "positions": 32,
+          "power_w": 228.1501631173881,
+          "prefill_s": 1.212236211,
+          "samples": 9,
+          "temp_c": 62.0,
+          "token_sha256": "fe9a320934b736fe8c7cb969148953181f7da0561c42bca1bc1d1c19f9caf94c",
+          "tokens_per_s_median": 21.052337732633333,
+          "tokens_per_s_pooled": 21.05022337621086,
+          "top1": 1.0,
+          "top5": 0.9000000000000002
+        }
+      }
+    },
+    "exl5": {
+      "aggregate": {
+        "delta_nll": {
+          "mean": 0.0006236598331533505,
+          "median": 0.00013819668240874772
+        },
+        "gpu_mhz": {
+          "mean": 2800.0,
+          "median": 2800.0
+        },
+        "kl": {
+          "mean": 0.0015784015976930603,
+          "median": 0.0014432396477788323
+        },
+        "parity": {
+          "mean": 1,
+          "median": 1.0
+        },
+        "peak_bytes": 21318225920,
+        "peak_vram_bytes": {
+          "mean": 21318225920,
+          "median": 21318225920.0
+        },
+        "pooled_tok_s": 21.020866095221947,
+        "power_w": {
+          "mean": 250.7946888087735,
+          "median": 250.56527646699885
+        },
+        "temp_c": {
+          "mean": 57.25,
+          "median": 57.5
+        },
+        "tokens_per_s_median": {
+          "mean": 21.029318551974292,
+          "median": 21.065635989946728
+        },
+        "tokens_per_s_pooled": {
+          "mean": 21.02131899439942,
+          "median": 21.051747772995377
+        },
+        "top1": {
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "top5": {
+          "mean": 0.9359375000000001,
+          "median": 0.9343750000000002
+        }
+      },
+      "checkpoint": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw",
+      "kv": "BF16",
+      "prompts": {
+        "coding": {
+          "decode_s": 1.4677880410000002,
+          "delta_nll": 0.004146094875615514,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0013898502930010162,
+          "parity": true,
+          "peak_vram_bytes": 21318225920,
+          "positions": 32,
+          "power_w": 250.56025751164017,
+          "prefill_s": 0.300381853,
+          "samples": 9,
+          "temp_c": 54.0,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+          "tokens_per_s_median": 21.123315529124373,
+          "tokens_per_s_pooled": 21.12021568105963,
+          "top1": 1.0,
+          "top5": 0.9187500000000002
+        },
+        "math": {
+          "decode_s": 1.471176765,
+          "delta_nll": 0.006428034458803189,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0014966290025566484,
+          "parity": true,
+          "peak_vram_bytes": 21318225920,
+          "positions": 32,
+          "power_w": 250.57029542235753,
+          "prefill_s": 0.335078594,
+          "samples": 9,
+          "temp_c": 57.0,
+          "token_sha256": "ce15da3003cc22ff58408138c1ff0fb879b81b8a3a0f5cd86793d4817b74ec5a",
+          "tokens_per_s_median": 21.092305984479903,
+          "tokens_per_s_pooled": 21.07156715461041,
+          "top1": 1.0,
+          "top5": 0.95625
+        },
+        "prose": {
+          "decode_s": 1.4739494839999998,
+          "delta_nll": -0.003869701510798018,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.002082917402399538,
+          "parity": true,
+          "peak_vram_bytes": 21318225920,
+          "positions": 32,
+          "power_w": 250.07926998435664,
+          "prefill_s": 0.331576006,
+          "samples": 9,
+          "temp_c": 58.0,
+          "token_sha256": "1b6b5ea5a19bc60603dc3b2545bba0376f619376aaf749e61eea8ca466b2625e",
+          "tokens_per_s_median": 21.038965995413548,
+          "tokens_per_s_pooled": 21.03192839138034,
+          "top1": 1.0,
+          "top5": 0.9312500000000001
+        },
+        "tool": {
+          "decode_s": 1.4859863279999996,
+          "delta_nll": -0.0042097884910072825,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0013442096928150387,
+          "parity": true,
+          "peak_vram_bytes": 21318225920,
+          "positions": 32,
+          "power_w": 251.9689323167396,
+          "prefill_s": 1.275748215,
+          "samples": 9,
+          "temp_c": 60.0,
+          "token_sha256": "fe9a320934b736fe8c7cb969148953181f7da0561c42bca1bc1d1c19f9caf94c",
+          "tokens_per_s_median": 20.86268669887935,
+          "tokens_per_s_pooled": 20.86156475054729,
+          "top1": 1.0,
+          "top5": 0.9375000000000001
+        }
+      }
+    },
+    "exl6": {
+      "aggregate": {
+        "delta_nll": {
+          "mean": 0.0011085026662786268,
+          "median": 0.0007499987703429301
+        },
+        "gpu_mhz": {
+          "mean": 2800.0,
+          "median": 2800.0
+        },
+        "kl": {
+          "mean": 0.0005368763644836043,
+          "median": 0.0005560005053756381
+        },
+        "parity": {
+          "mean": 1,
+          "median": 1.0
+        },
+        "peak_bytes": 24539455488,
+        "peak_vram_bytes": {
+          "mean": 24539455488,
+          "median": 24539455488.0
+        },
+        "pooled_tok_s": 15.960473029765366,
+        "power_w": {
+          "mean": 231.33146569733094,
+          "median": 231.2983537129977
+        },
+        "temp_c": {
+          "mean": 61.0,
+          "median": 61.0
+        },
+        "tokens_per_s_median": {
+          "mean": 15.966274422130013,
+          "median": 15.987699612973518
+        },
+        "tokens_per_s_pooled": {
+          "mean": 15.960589451690485,
+          "median": 15.982526160736121
+        },
+        "top1": {
+          "mean": 1.0,
+          "median": 1.0
+        },
+        "top5": {
+          "mean": 0.9515625000000001,
+          "median": 0.9468750000000001
+        }
+      },
+      "checkpoint": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-6.0bpw",
+      "kv": "BF16",
+      "prompts": {
+        "coding": {
+          "decode_s": 1.9387325290000006,
+          "delta_nll": 0.002728565101086766,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0005855975720723042,
+          "parity": true,
+          "peak_vram_bytes": 24539455488,
+          "positions": 32,
+          "power_w": 231.1998717786613,
+          "prefill_s": 0.365004763,
+          "samples": 11,
+          "temp_c": 58.0,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+          "tokens_per_s_median": 15.994598432174271,
+          "tokens_per_s_pooled": 15.989828166750685,
+          "top1": 1.0,
+          "top5": 0.9437500000000001
+        },
+        "math": {
+          "decode_s": 1.9405048529999998,
+          "delta_nll": 0.00029758512281713445,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 6.023516224253968e-05,
+          "parity": true,
+          "peak_vram_bytes": 24539455488,
+          "positions": 32,
+          "power_w": 230.2534944649143,
+          "prefill_s": 0.419944539,
+          "samples": 11,
+          "temp_c": 60.0,
+          "token_sha256": "ce15da3003cc22ff58408138c1ff0fb879b81b8a3a0f5cd86793d4817b74ec5a",
+          "tokens_per_s_median": 15.980800793772767,
+          "tokens_per_s_pooled": 15.975224154721557,
+          "top1": 1.0,
+          "top5": 0.9875
+        },
+        "prose": {
+          "decode_s": 1.938649292,
+          "delta_nll": 0.00020544802334188095,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0009752692849406013,
+          "parity": true,
+          "peak_vram_bytes": 24539455488,
+          "positions": 32,
+          "power_w": 232.47566089841413,
+          "prefill_s": 0.416131894,
+          "samples": 11,
+          "temp_c": 62.0,
+          "token_sha256": "1b6b5ea5a19bc60603dc3b2545bba0376f619376aaf749e61eea8ca466b2625e",
+          "tokens_per_s_median": 16.000305669839516,
+          "tokens_per_s_pooled": 15.990514699035105,
+          "top1": 1.0,
+          "top5": 0.9250000000000002
+        },
+        "tool": {
+          "decode_s": 1.9513066179999998,
+          "delta_nll": 0.0012024124178687257,
+          "first_diff": null,
+          "gpu_mhz": 2800.0,
+          "kl": 0.0005264034386789719,
+          "parity": true,
+          "peak_vram_bytes": 24539455488,
+          "positions": 32,
+          "power_w": 231.3968356473341,
+          "prefill_s": 1.56292511,
+          "samples": 11,
+          "temp_c": 64.0,
+          "token_sha256": "fe9a320934b736fe8c7cb969148953181f7da0561c42bca1bc1d1c19f9caf94c",
+          "tokens_per_s_median": 15.889392792733501,
+          "tokens_per_s_pooled": 15.886790786254588,
+          "top1": 1.0,
+          "top5": 0.9500000000000002
+        }
+      }
+    }
+  }
+}

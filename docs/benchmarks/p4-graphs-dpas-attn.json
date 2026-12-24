@@ -1,0 +1,390 @@
+{
+  "schema": "ce.p4.graphs-dpas-attn.v1",
+  "host": "compute-b70",
+  "date": "2026-12-22",
+  "gpu": "Intel Arc Pro B70 / BMG-G31",
+  "kv": "BF16",
+  "method": {
+    "prompt": "Write a concise C++20 function to check if a number is prime.",
+    "prefill_tokens": 156,
+    "decode_calls": 31,
+    "generated_ids": 32,
+    "decode": "One warm generation per mode, first token from prefill. Pooled and median over timed steps.",
+    "full": "--no-graph --full-logits",
+    "direct": "--no-graph, top-64",
+    "graph": "automatic replay, top-64",
+    "prefill_4096": "Repeat the rendered coding token IDs to 4096. One timed prefill after warmup, pooled equals median. Hash is the first prediction.",
+    "attention": "11 timed replays after conditioning. Includes QK preparation, KV writes, attention and local ring publication. Synthetic, no token hash.",
+    "sensors": "One live sensor sample per generation or prefill and one during conditioning per attention case."
+  },
+  "state_upload_bytes": 208,
+  "top64_bytes_per_row": 512,
+  "argmax_bytes_per_row": 8,
+  "exl3_bpw": {
+    "4.0": {
+      "phase3_token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+      "all_decode_hashes_match": true,
+      "decode": {
+        "full": {
+          "prefill_tokens": 156,
+          "generated_tokens": 32,
+          "prefill_tok_s": 571.94847259,
+          "tokens_per_s_pooled": 21.2279262727,
+          "tokens_per_s_median": 21.2509192085,
+          "gpu_mhz": 2800,
+          "power_w": 222.568245494,
+          "temp_c": 40,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1"
+        },
+        "direct": {
+          "prefill_tokens": 156,
+          "generated_tokens": 32,
+          "prefill_tok_s": 573.208225494,
+          "tokens_per_s_pooled": 21.4145264154,
+          "tokens_per_s_median": 21.4146583251,
+          "gpu_mhz": 2800,
+          "power_w": 223.529374764,
+          "temp_c": 41,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1"
+        },
+        "graph": {
+          "prefill_tokens": 156,
+          "generated_tokens": 32,
+          "prefill_tok_s": 573.274117204,
+          "tokens_per_s_pooled": 22.4292811783,
+          "tokens_per_s_median": 22.4274966132,
+          "gpu_mhz": 2800,
+          "power_w": 229.141298985,
+          "temp_c": 43,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1"
+        }
+      },
+      "speedup_full_to_graph": 1.056593135390007,
+      "speedup_direct_to_graph": 1.0473862808458023,
+      "prefill_4096": {
+        "prefill_tokens": 4096,
+        "generated_tokens": 1,
+        "tokens_per_s_pooled": 1334.40265812,
+        "tokens_per_s_median": 1334.40265812,
+        "gpu_mhz": 2800,
+        "power_w": 257.301508896,
+        "temp_c": 48,
+        "token_sha256": "f0add6bf19ea0b35cb961f16a304ce9811d8e372bb1016ea5df4722b90576f9a"
+      }
+    },
+    "5.0": {
+      "phase3_token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+      "all_decode_hashes_match": true,
+      "decode": {
+        "full": {
+          "prefill_tokens": 156,
+          "generated_tokens": 32,
+          "prefill_tok_s": 546.272246246,
+          "tokens_per_s_pooled": 21.2303135882,
+          "tokens_per_s_median": 21.2376549229,
+          "gpu_mhz": 2800,
+          "power_w": 248.734698939,
+          "temp_c": 45,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1"
+        },
+        "direct": {
+          "prefill_tokens": 156,
+          "generated_tokens": 32,
+          "prefill_tok_s": 547.523324046,
+          "tokens_per_s_pooled": 21.3144363006,
+          "tokens_per_s_median": 21.3165724819,
+          "gpu_mhz": 2800,
+          "power_w": 254.772428205,
+          "temp_c": 44,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1"
+        },
+        "graph": {
+          "prefill_tokens": 156,
+          "generated_tokens": 32,
+          "prefill_tok_s": 547.297925239,
+          "tokens_per_s_pooled": 22.3807089424,
+          "tokens_per_s_median": 22.3809609283,
+          "gpu_mhz": 2800,
+          "power_w": 258.691372557,
+          "temp_c": 45,
+          "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1"
+        }
+      },
+      "speedup_full_to_graph": 1.0541864513409447,
+      "speedup_direct_to_graph": 1.0500258428964402,
+      "prefill_4096": {
+        "prefill_tokens": 4096,
+        "generated_tokens": 1,
+        "tokens_per_s_pooled": 1317.91720787,
+        "tokens_per_s_median": 1317.91720787,
+        "gpu_mhz": 2800,
+        "power_w": 256.352723668,
+        "temp_c": 47,
+        "token_sha256": "f0add6bf19ea0b35cb961f16a304ce9811d8e372bb1016ea5df4722b90576f9a"
+      }
+    }
+  },
+  "attention_4096": {
+    "local": {
+      "fp32": {
+        "layer": 0,
+        "T": 4096,
+        "M": 4096,
+        "median_us": 33079.8,
+        "median_tok_s": 123822,
+        "pooled_tok_s": 123834,
+        "gpu_mhz": 2800,
+        "power_w": 209.861,
+        "temp_c": 38,
+        "token_sha256": null
+      },
+      "bf16_dpas": {
+        "layer": 0,
+        "T": 4096,
+        "M": 4096,
+        "median_us": 6840.68,
+        "median_tok_s": 598771,
+        "pooled_tok_s": 598994,
+        "gpu_mhz": 2800,
+        "power_w": 246.472,
+        "temp_c": 49,
+        "token_sha256": null
+      },
+      "speedup": 4.8357473233655135
+    },
+    "global": {
+      "fp32": {
+        "layer": 3,
+        "T": 4096,
+        "M": 4096,
+        "median_us": 45873.7,
+        "median_tok_s": 89288.7,
+        "pooled_tok_s": 89270.5,
+        "gpu_mhz": 2800,
+        "power_w": 209.365,
+        "temp_c": 40,
+        "token_sha256": null
+      },
+      "bf16_dpas": {
+        "layer": 3,
+        "T": 4096,
+        "M": 4096,
+        "median_us": 9168.64,
+        "median_tok_s": 446740,
+        "pooled_tok_s": 446687,
+        "gpu_mhz": 2800,
+        "power_w": 240.911,
+        "temp_c": 49,
+        "token_sha256": null
+      },
+      "speedup": 5.003326556610359
+    }
+  },
+  "audit": {
+    "attention_checks": [
+      {
+        "format": "SWA",
+        "rows": 4097,
+        "bitwise_chunk_parity": true,
+        "relative_l2_vs_serial": 0.0034807,
+        "max_abs_vs_serial": 0.00818045
+      },
+      {
+        "format": "BF16",
+        "rows": 4097,
+        "bitwise_chunk_parity": true,
+        "relative_l2_vs_serial": 0.0035195,
+        "max_abs_vs_serial": 0.00771403
+      },
+      {
+        "format": "Q8_0",
+        "rows": 128,
+        "bitwise_chunk_parity": true,
+        "relative_l2_vs_serial": 0.00423174,
+        "max_abs_vs_serial": 0.0110637
+      },
+      {
+        "format": "FP8",
+        "rows": 128,
+        "bitwise_chunk_parity": true,
+        "relative_l2_vs_serial": 0.00285287,
+        "max_abs_vs_serial": 0.00885908
+      },
+      {
+        "format": "Q4_g64",
+        "rows": 128,
+        "bitwise_chunk_parity": true,
+        "relative_l2_vs_serial": 0.00418017,
+        "max_abs_vs_serial": 0.0106875
+      },
+      {
+        "format": "Q4_gs32",
+        "rows": 128,
+        "bitwise_chunk_parity": true,
+        "relative_l2_vs_serial": 0.00435975,
+        "max_abs_vs_serial": 0.0111404
+      }
+    ],
+    "local_host_tests": {
+      "release": "9/9",
+      "diagnostic": "9/9"
+    },
+    "b70_tests": {
+      "release": "14/14",
+      "diagnostic": "14/14"
+    },
+    "build_warnings": 0,
+    "embedded_modules_byte_identical": true,
+    "production_spill_bytes": 0,
+    "gqa_attn_prefill_simd16_bf16_dpas_8x8_static_instructions": 18,
+    "modules_both_presets": {
+      "bf16_ref": {
+        "sha256": "3bea089fd6dda118d51612f8688f752aa4fa1219829a247072cacc037ec5c8ff",
+        "size": 8800,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "contract_dpas": {
+        "sha256": "52e326a65c74fd17225c0ef6d112695b8eb6190f95f0742c895e31656440ad9d",
+        "size": 33448,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "contract_planted": {
+        "sha256": "da03611d746aeb528623238341fcb47cfd9068e86b46ab592b402ca4543fd202",
+        "size": 22600,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "contract_smoke": {
+        "sha256": "6bdb6c855aac45bb424394ae94d17106912dbba25f7a07de084f47ebd782d18c",
+        "size": 17560,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "contract_spill": {
+        "sha256": "984d499ba5196505a7e8e7e8825620c6bf1d5e731be460cadee9274326b5fbb6",
+        "size": 19240,
+        "grf": 128,
+        "spill_bytes": 5056,
+        "slm_bytes": 0
+      },
+      "exl3_fixed": {
+        "sha256": "916c5438f55e31478f5107fbffa58408df8373cc71c2da7d21769b84eaedc881",
+        "size": 226104,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 16384
+      },
+      "exl3_gemv": {
+        "sha256": "949b0e061ffc379e1a75902f50747ada62d586a94a6c20dc85ce47f6fb7f082b",
+        "size": 165512,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "fwht_a8": {
+        "sha256": "ae93d44d7076d30dbd69364a06403a68ec2df4e92d7e90a1f511120e6b307eb3",
+        "size": 75152,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 16384
+      },
+      "glimmer_attn": {
+        "sha256": "cd758ac6ab6868240461155cbb4b93c2761a3eb259dc4431efd5d142c14b3590",
+        "size": 250024,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 8192
+      },
+      "glimmer_seams": {
+        "sha256": "ff3e86a145eb1ac0259dbe730489f59a20f668287ff6500ee3b70b35a2363a2d",
+        "size": 239712,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 80000
+      },
+      "int8_gemm": {
+        "sha256": "85ccf236b48041b71d104ea9bb9f7e28feb8349f113c7bd30ede3454835a6112",
+        "size": 37664,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 16384
+      },
+      "lm_head": {
+        "sha256": "8d8f3af0a00a5891c6aba42deff5cbc0eed4daf8c52397764555fea35145b488",
+        "size": 54496,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 128
+      },
+      "micro_lsc1": {
+        "sha256": "8b54d7c7eeb0547c13c47e47d952668dd1332fd7d9c620381520ff909d249633",
+        "size": 27584,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "micro_lsc5": {
+        "sha256": "c820fdff02320019d15c4b60bdb28b680d836aa2543885c2322d13f3df33906c",
+        "size": 27584,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "microbench": {
+        "sha256": "4fd5c4b4a634e7d2c7766b8a847defccfe10476758543db6a11c16fcd60e7e8d",
+        "size": 85408,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "qat_gemm": {
+        "sha256": "aa82982ce455bbd3955d8a4f0b807cc3311a02a20080ebb8325ab39f1a37563a",
+        "size": 45640,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 16384
+      },
+      "qat_gemv": {
+        "sha256": "b7d19a0666208c493788c0fd6d6ead96bcc84aafa108c441f59ee525126bf807",
+        "size": 93696,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "qat_stream": {
+        "sha256": "bf5d1f3bb947e5fe224b41e98fc0090e4727d1d72297391e5f5f22398a4b4ef3",
+        "size": 93736,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "repack_exl3": {
+        "sha256": "c78d9f5a0c907cf0475f868d4ad7b8adf5ceb293b72634bfaa78f63a0057eb6d",
+        "size": 13784,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "repack_qat": {
+        "sha256": "02538c52a5b4ae62573e8ed4646ebdeb515c5613452af6c9a98fcdcca0db5dae",
+        "size": 11728,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      }
+    },
+    "production_trace_4bpw": {
+      "sha256": "0dc4a3d1ec4edf9a1233277125506e540f0773d4de7e0996d745c1cec34c1703",
+      "byte_identical": true,
+      "token_sha256": "1f2da547049f5ef31a1ff75c6c9115260d6d000023a073970345aa8d739fbfd1",
+      "recorded_launches_after_prefill_marker": 12192,
+      "capture_capacity": 0
+    }
+  }
+}

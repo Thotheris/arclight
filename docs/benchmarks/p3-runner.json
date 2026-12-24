@@ -1,0 +1,232 @@
+{
+  "host": "compute-b70",
+  "model": "Muse-Glimmer-1.5-30B-exl3-4.0bpw",
+  "kv": "bf16",
+  "generation": {
+    "preset": "release",
+    "prompt": "Write a concise C++20 function to check if a number is prime.",
+    "max_tokens": 64,
+    "text": " to=self<|message|>Write concise C++20 function to check if number is prime.\n\nProbably provide code.<|eom|><|start|>assistant to=user<|message|>```cpp\n#include <cstdint>\n\nbool is_prime(std::int64_t n) {\n    if (n < 2) return false;\n    if (n % 2 ==",
+    "prefill_tokens": 156,
+    "generated_tokens": 64,
+    "prefill_tok_s": 541.126656084,
+    "tokens_per_s_pooled": 21.2881445523,
+    "tokens_per_s_median": 21.2926626443,
+    "gpu_mhz": 2800,
+    "power_w": 220.495211718,
+    "temp_c": 48,
+    "token_sha256": "31eb5a72452c56d92a92eff39191f21f30dd3c434581d07ef162c8a1e2100f86"
+  },
+  "chunk_parity": [
+    "chunk=16 token_sha256=51b84507bf12d1ba3239b3d9992be8257028e2352266a9cab32cc6d82bb578f9",
+    "chunk=3 token_sha256=51b84507bf12d1ba3239b3d9992be8257028e2352266a9cab32cc6d82bb578f9",
+    "chunk=1 token_sha256=51b84507bf12d1ba3239b3d9992be8257028e2352266a9cab32cc6d82bb578f9"
+  ],
+  "faults": [
+    "first divergence layer=0 op=PostAttnNorm",
+    "first divergence layer=1 op=QPostScaleRope",
+    "first divergence layer=3 op=QPostScaleRope",
+    "first divergence layer=2 op=AttnPostGate",
+    "4/4 localized"
+  ],
+  "abc": {
+    "preset": "diagnostic",
+    "prompt": "Hello",
+    "bf16": "Muse-Glimmer-1.5-30B-BF16",
+    "timing": [
+      "free VRAM 34192134144/34242297856",
+      "BF16 seconds=28.3218",
+      "EXL3 seconds=20.6213"
+    ],
+    "summary": [
+      "A/C vocab=202048 KL=0.0196793286726 ref_token=24 NLL_ref=1.26571270653 NLL_candidate=1.27161790774 top1=24/24 top1_overlap=1 top5_overlap=4/5 max_abs=2.03844088316 rel_l2=0.125577372809 cosine=0.994019399344 unequal=202048",
+      "B/C fixed_input fp32_seams layer=0 op=MlpResidual max_abs=0 rel_l2=0 cosine=1 unequal=0",
+      "B/C fixed_input fp64 layer=0 op=MlpResidual max_abs=5.96046447754e-08 rel_l2=2.08173729729e-10 cosine=1 unequal=1",
+      "B/C fixed_input fp32_seams layer=3 op=MlpResidual max_abs=0 rel_l2=0 cosine=1 unequal=0",
+      "B/C fixed_input fp64 layer=3 op=MlpResidual max_abs=0.03125 rel_l2=0.000629600377504 cosine=0.999999801804 unequal=3953",
+      "B/C vocab=202048 KL=0.00136373297345 ref_token=24 NLL_ref=1.27614604215 NLL_candidate=1.27161790774 top1=24/24 top1_overlap=1 top5_overlap=4/5 max_abs=0.554098846385 rel_l2=0.0275718357735 cosine=0.999706108365 unequal=202048",
+      "A/B vocab=202048 KL=0.0190988583965 ref_token=24 NLL_ref=1.26571270653 NLL_candidate=1.27614604215 top1=24/24 top1_overlap=1 top5_overlap=4/5 max_abs=2.02839494801 rel_l2=0.134985744924 cosine=0.993803350152 unequal=202048",
+      "A token_sha256=17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "B token_sha256=17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "C token_sha256=17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865"
+    ]
+  },
+  "modules": [
+    {
+      "name": "bf16_ref",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "3bea089fd6dda118d51612f8688f752aa4fa1219829a247072cacc037ec5c8ff"
+    },
+    {
+      "name": "contract_dpas",
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "52e326a65c74fd17225c0ef6d112695b8eb6190f95f0742c895e31656440ad9d"
+    },
+    {
+      "name": "contract_planted",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "da03611d746aeb528623238341fcb47cfd9068e86b46ab592b402ca4543fd202"
+    },
+    {
+      "name": "contract_smoke",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "6bdb6c855aac45bb424394ae94d17106912dbba25f7a07de084f47ebd782d18c"
+    },
+    {
+      "name": "contract_spill",
+      "grf": 128,
+      "spill_bytes": 5056,
+      "slm_bytes": 0,
+      "sha256": "984d499ba5196505a7e8e7e8825620c6bf1d5e731be460cadee9274326b5fbb6"
+    },
+    {
+      "name": "exl3_fixed",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 16384,
+      "sha256": "916c5438f55e31478f5107fbffa58408df8373cc71c2da7d21769b84eaedc881"
+    },
+    {
+      "name": "exl3_gemv",
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "949b0e061ffc379e1a75902f50747ada62d586a94a6c20dc85ce47f6fb7f082b"
+    },
+    {
+      "name": "fwht_a8",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 16384,
+      "sha256": "ae93d44d7076d30dbd69364a06403a68ec2df4e92d7e90a1f511120e6b307eb3"
+    },
+    {
+      "name": "glimmer_attn",
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "f4482c0d99c2697eb58ffa603f0362296bd5a66e34c2c59bd49b73b3ed5285e7"
+    },
+    {
+      "name": "glimmer_seams",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 80000,
+      "sha256": "ff3e86a145eb1ac0259dbe730489f59a20f668287ff6500ee3b70b35a2363a2d"
+    },
+    {
+      "name": "int8_gemm",
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 16384,
+      "sha256": "85ccf236b48041b71d104ea9bb9f7e28feb8349f113c7bd30ede3454835a6112"
+    },
+    {
+      "name": "lm_head",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 128,
+      "sha256": "5b54f17cdbec75da0cdcfd769f7dde85be7f40f10ee1aa889af8be8f5e2440b9"
+    },
+    {
+      "name": "microbench",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "4fd5c4b4a634e7d2c7766b8a847defccfe10476758543db6a11c16fcd60e7e8d"
+    },
+    {
+      "name": "micro_lsc1",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "8b54d7c7eeb0547c13c47e47d952668dd1332fd7d9c620381520ff909d249633"
+    },
+    {
+      "name": "micro_lsc5",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "c820fdff02320019d15c4b60bdb28b680d836aa2543885c2322d13f3df33906c"
+    },
+    {
+      "name": "qat_gemm",
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 16384,
+      "sha256": "aa82982ce455bbd3955d8a4f0b807cc3311a02a20080ebb8325ab39f1a37563a"
+    },
+    {
+      "name": "qat_gemv",
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "b7d19a0666208c493788c0fd6d6ead96bcc84aafa108c441f59ee525126bf807"
+    },
+    {
+      "name": "qat_stream",
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "bf5d1f3bb947e5fe224b41e98fc0090e4727d1d72297391e5f5f22398a4b4ef3"
+    },
+    {
+      "name": "repack_exl3",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "c78d9f5a0c907cf0475f868d4ad7b8adf5ceb293b72634bfaa78f63a0057eb6d"
+    },
+    {
+      "name": "repack_qat",
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0,
+      "sha256": "02538c52a5b4ae62573e8ed4646ebdeb515c5613452af6c9a98fcdcca0db5dae"
+    }
+  ],
+  "checkpoint_smoke": {
+    "4.0": [
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-4.0bpw BF16 top=5787 all 202048 finite logits equal",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-4.0bpw Q8_0 top=5787 all 202048 finite logits equal",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-4.0bpw Q4_g64 top=5787 all 202048 finite logits equal",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-4.0bpw Q4_gs32 top=5787 all 202048 finite logits equal"
+    ],
+    "5.0": [
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw BF16 top=5787 all 202048 finite logits equal",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw Q8_0 top=5787 all 202048 finite logits equal",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw Q4_g64 top=5787 all 202048 finite logits equal",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw Q4_gs32 top=5787 all 202048 finite logits equal"
+    ],
+    "6.0": [
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-6.0bpw BF16 top=5787 all 202048 finite logits equal",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-6.0bpw Q8_0 top=5787 all 202048 finite logits equal",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-6.0bpw Q4_g64 top=5787 all 202048 finite logits equal",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-6.0bpw Q4_gs32 top=5787 all 202048 finite logits equal"
+    ]
+  },
+  "tests": {
+    "release": {
+      "host": 8,
+      "b70": 12
+    },
+    "diagnostic": {
+      "host": 8,
+      "b70": 12
+    },
+    "failed": 0,
+    "byte_identical_modules": 20,
+    "synthetic_production_logits_sha256": {
+      "EXL3": "fed395260a06f6e08a4aee016a06e1296074ca9a3442756d697ca9e041dbce4d",
+      "FRAC_Q4_256": "206b6869e0a0da902d8d9eaa19c7e3e90ddd6127318a9d151a57f0b2c9f2bfda"
+    }
+  }
+}

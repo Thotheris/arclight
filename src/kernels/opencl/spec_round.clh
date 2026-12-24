@@ -1,0 +1,31 @@
+// Mirrors ze_graph.hpp. Both modules consume the same pinned round ABI.
+#pragma OPENCL EXTENSION cl_khr_fp64 : enable
+#define SIMD16 __attribute__((intel_reqd_sub_group_size(16)))
+typedef struct {
+    int draft_ids[16], copy_tokens[16];
+    ulong seed, request_id, pos;
+    double top_p;
+    int anchor;
+    uint width, m, split_k, scoring_mode;
+    float tree_temp, ze_beta, temperature;
+    uint top_k, remaining, copy_count, pad;
+} DeviceRoundState;
+typedef struct {
+    int emitted[32];
+    uchar path[32];
+    uint keep, eos, err, needs_compact;
+} DeviceRoundResult;
+typedef struct { float value; int id; } Candidate;
+typedef char check_round_state[sizeof(DeviceRoundState) == 208 ? 1 : -1];
+typedef char check_round_result[sizeof(DeviceRoundResult) == 176 ? 1 : -1];
+
+inline ulong mix64(ulong x) {
+    x+=0x9e3779b97f4a7c15UL;
+    x=(x^(x>>30))*0xbf58476d1ce4e5b9UL;
+    x=(x^(x>>27))*0x94d049bb133111ebUL;
+    return x^(x>>31);
+}
+inline double uniform01(ulong seed, ulong req, ulong pos, uint token) {
+    ulong x=mix64(mix64(mix64(seed)^req)^pos);
+    return ((double)(mix64(x^token)>>12)+0.5)*0x1p-52;
+}

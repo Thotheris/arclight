@@ -1,0 +1,37 @@
+# Build directories
+build/
+out/
+.cache/
+
+# Compiled binaries & kernel artifacts
+*.o
+*.obj
+*.a
+*.so
+*.bin
+*.zebin
+*.spv
+*.ir
+
+# Model weights, caches, dumps
+*.safetensors
+*.fitq
+*.gguf
+*.pt
+*.pth
+*.npy
+*.npz
+dumps/
+
+# Editor / IDE / OS
+.deltabox/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+compile_commands.json
+
+# Python
+__pycache__/
+*.py[cod]

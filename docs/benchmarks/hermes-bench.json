@@ -1,0 +1,228 @@
+{
+  "project": "Arclight",
+  "base_url": "http://<b70-host>:8000/v1",
+  "model": "Muse-Glimmer-1.5-30B-INT4",
+  "utc": "2026-12-22T21:24:23.630953+00:00",
+  "checks": {
+    "catalog": {
+      "status": "pass"
+    },
+    "agent": {
+      "status": "pass",
+      "deployment_key": "juniper-47b9-cedar"
+    },
+    "SDK": {
+      "status": "pass"
+    },
+    "C++20": {
+      "status": "pass",
+      "code": "```cpp\nbool is_prime(int n) {\n    if (n < 2) return false;\n    if (n % 2 == 0) return n == 2;\n    for (int i = 3; i <= n / i; i += 2) {\n        if (n % i == 0) return false;\n    }\n    return true;\n}\n```"
+    },
+    "JSON": {
+      "status": "pass",
+      "config": {
+        "service": "indexer",
+        "workers": 8,
+        "retry_seconds": 15,
+        "enabled": true,
+        "paths": [
+          "src/serve",
+          "tests",
+          "docs/benchmarks"
+        ],
+        "excluded": [
+          "build",
+          ".cache"
+        ]
+      }
+    },
+    "prefix": {
+      "status": "pass",
+      "needle": "spruce-de71f931",
+      "ttft_speedup": 7.486406831018013
+    },
+    "Anthropic": {
+      "status": "pass",
+      "input_tokens": 749,
+      "tool": "read_file"
+    },
+    "Hermes CLI": {
+      "status": "pass",
+      "exit_code": 0,
+      "build_tag": "iris-925"
+    }
+  },
+  "streams": {
+    "tool call": {
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 937,
+      "cached_tokens": 0,
+      "completion_tokens": 76,
+      "ttft_ms": 764.9559120181948,
+      "elapsed_ms": 1117.6329090958461,
+      "server_ttft_ms": 700.9949,
+      "decode_tok_s": 180.7746571516432,
+      "accept_tau": 10.714285714285714,
+      "decode_steps": 7,
+      "token_sha256": "88499d968225c95e905b25b45e45a84db0afe5718b60e0bb966a2bf92f42542d",
+      "gpu_mhz": 2723.1521739130435,
+      "power_w": 210.9134722766591,
+      "temp_c": 48.0,
+      "samples": 46,
+      "vram_c": 44.0,
+      "peak_vram_bytes": 18489131008
+    },
+    "tool result": {
+      "finish_reason": "stop",
+      "prompt_tokens": 1049,
+      "cached_tokens": 768,
+      "completion_tokens": 38,
+      "ttft_ms": 428.4001300111413,
+      "elapsed_ms": 611.3198369275779,
+      "server_ttft_ms": 364.937527,
+      "decode_tok_s": 150.70989042617052,
+      "accept_tau": 9.25,
+      "decode_steps": 4,
+      "token_sha256": "494cb0e056848a4eab563817fac82b77883027e269d809d03ab6d83bf3fe84f1",
+      "gpu_mhz": 2644.230769230769,
+      "power_w": 175.08161411900468,
+      "temp_c": 46.0,
+      "samples": 26,
+      "vram_c": 46.0,
+      "peak_vram_bytes": 18489131008
+    },
+    "SDK nulls": {
+      "finish_reason": "stop",
+      "prompt_tokens": 178,
+      "cached_tokens": 0,
+      "completion_tokens": 34,
+      "ttft_ms": 320.86283701937646,
+      "elapsed_ms": 457.9392400337383,
+      "server_ttft_ms": 270.531945,
+      "decode_tok_s": 176.5857240159699,
+      "accept_tau": 8.25,
+      "decode_steps": 4,
+      "token_sha256": "ddc11762aede6c3019f48052cc3cf61e955e47670d6864d069412b059cd7d08e",
+      "gpu_mhz": 2660,
+      "power_w": 196.45812238188174,
+      "temp_c": 46.0,
+      "samples": 20,
+      "vram_c": 46.0,
+      "peak_vram_bytes": 18495332352
+    },
+    "C++20": {
+      "finish_reason": "stop",
+      "prompt_tokens": 183,
+      "cached_tokens": 0,
+      "completion_tokens": 198,
+      "ttft_ms": 318.3797571109608,
+      "elapsed_ms": 1630.9106789994985,
+      "server_ttft_ms": 272.87914,
+      "decode_tok_s": 145.11775290560658,
+      "accept_tau": 6.793103448275862,
+      "decode_steps": 29,
+      "token_sha256": "152702388f2006b3d2a33b8d873ac8ae33dec58f7bf2f033ad75c368dc24b14c",
+      "gpu_mhz": 2749.242424242424,
+      "power_w": 198.7382163871779,
+      "temp_c": 46.0,
+      "samples": 66,
+      "vram_c": 48.0,
+      "peak_vram_bytes": 18501525504
+    },
+    "JSON edit": {
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 738,
+      "cached_tokens": 0,
+      "completion_tokens": 147,
+      "ttft_ms": 626.8803050043061,
+      "elapsed_ms": 1281.1926899012178,
+      "server_ttft_ms": 567.699093,
+      "decode_tok_s": 204.84520906151974,
+      "accept_tau": 11.23076923076923,
+      "decode_steps": 13,
+      "token_sha256": "8ecf05a72ad0ee305f6bde96257b516ae04437c1d824e3d85c676a83e0edd8f4",
+      "gpu_mhz": 2733.653846153846,
+      "power_w": 202.20124806418306,
+      "temp_c": 49.0,
+      "samples": 52,
+      "vram_c": 48.0,
+      "peak_vram_bytes": 18520072192
+    },
+    "cold prefix": {
+      "finish_reason": "stop",
+      "prompt_tokens": 3906,
+      "cached_tokens": 0,
+      "completion_tokens": 82,
+      "ttft_ms": 2863.3177189622074,
+      "elapsed_ms": 3618.319089990109,
+      "server_ttft_ms": 2785.636998,
+      "decode_tok_s": 97.4599538042466,
+      "accept_tau": 7.363636363636363,
+      "decode_steps": 11,
+      "token_sha256": "59ca4e92b2629ccd099429f0bd026b55ee420f38e5f87e47f62c47092ad365b9",
+      "gpu_mhz": 2775.6068965517243,
+      "power_w": 228.34731263476155,
+      "temp_c": 52.0,
+      "samples": 145,
+      "vram_c": 48.0,
+      "peak_vram_bytes": 18520088576
+    },
+    "warm prefix": {
+      "finish_reason": "stop",
+      "prompt_tokens": 3906,
+      "cached_tokens": 3840,
+      "completion_tokens": 74,
+      "ttft_ms": 382.4688910972327,
+      "elapsed_ms": 1192.0160920126364,
+      "server_ttft_ms": 304.559499,
+      "decode_tok_s": 82.40453739972769,
+      "accept_tau": 6.083333333333333,
+      "decode_steps": 12,
+      "token_sha256": "eb02c605af3634085f5b1df38a5d6cf9383863c09028ae7a9246e140db57bb26",
+      "gpu_mhz": 2615.3061224489797,
+      "power_w": 179.5515329922368,
+      "temp_c": 50.0,
+      "samples": 49,
+      "vram_c": 48.0,
+      "peak_vram_bytes": 18489597952
+    }
+  },
+  "health": {
+    "status": "ok",
+    "loaded": true,
+    "model": "Muse-Glimmer-1.5-30B-INT4"
+  },
+  "models": [
+    {
+      "id": "Muse-Glimmer-1.5-30B-INT4",
+      "object": "model",
+      "created": 0,
+      "owned_by": "local"
+    }
+  ],
+  "decisions": {
+    "loaded": true,
+    "model_id": "Muse-Glimmer-1.5-30B-INT4",
+    "quant_format": "FRAC_Q4_256",
+    "kv_format": "q4_g64",
+    "drafter_id": "DBlaze-P8",
+    "tree_width": 23,
+    "last_ttft_ms": 0.0,
+    "last_decode_tok_s": 0.0,
+    "last_token_sha256": "",
+    "last_accept_tau": 1.0,
+    "mean_accept_tau": 1.0,
+    "vram_used_bytes": 18004185088,
+    "device_vram_used_bytes": 18048020480,
+    "last_completion_tokens": 0,
+    "last_decode_steps": 0,
+    "vram_total_bytes": 34242297856,
+    "requests_served": 0,
+    "prefix_ram_hits": 0,
+    "prefix_spill_hits": 0,
+    "prefix_misses": 0
+  },
+  "pooled_tok_s": 138.52627861328145,
+  "median_tok_s": 150.70989042617052,
+  "ok": true
+}

@@ -1,0 +1,58 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "release",
+      "displayName": "Release (Production, zero telemetry)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CE_ENABLE_TELEMETRY": "0",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "diagnostic",
+      "displayName": "Diagnostic (Telemetry & verification enabled)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/diagnostic",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CE_ENABLE_TELEMETRY": "1",
+        "BUILD_TESTING": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "diagnostic",
+      "configurePreset": "diagnostic"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "diagnostic",
+      "configurePreset": "diagnostic",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

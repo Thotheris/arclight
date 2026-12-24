@@ -1,0 +1,1740 @@
+{
+  "schema": "ce.p6.final-serve.v1",
+  "date": "2026-12-22",
+  "timezone": "America/Los_Angeles",
+  "host": "compute-b70",
+  "gpu": "Intel Arc Pro B70 (BMG-G31)",
+  "driver": "26.44.40734.8-1.1",
+  "level_zero_loader": "1.34.0-1",
+  "build": {
+    "local": "Unix Makefiles",
+    "remote": "Ninja 1.13.2, CMake 4.5.2, GCC 16.2.1, ocloc 26.44.40734",
+    "warnings": 0
+  },
+  "tests": {
+    "local": {
+      "release": {
+        "passed": 14,
+        "failed": 0,
+        "time_s": 1.44,
+        "test_seconds": {
+          "test_telemetry": 0.0,
+          "test_serve_api": 0.0,
+          "test_logit_metrics": 0.0,
+          "test_tokenizer": 0.0,
+          "test_loaders_and_ref": 0.01,
+          "test_contracts": 0.0,
+          "test_xpu_budget": 0.0,
+          "test_xe2_dpas": 0.01,
+          "test_attn_b70": 0.0,
+          "test_scratch": 0.0,
+          "test_prefix_cache": 0.01,
+          "test_session_pool_b70": 0.0,
+          "test_dflash2_b70": 0.03,
+          "test_runner_b70": 1.37
+        }
+      },
+      "diagnostic": {
+        "passed": 14,
+        "failed": 0,
+        "time_s": 1.47,
+        "test_seconds": {
+          "test_telemetry": 0.01,
+          "test_serve_api": 0.0,
+          "test_logit_metrics": 0.0,
+          "test_tokenizer": 0.0,
+          "test_loaders_and_ref": 0.01,
+          "test_contracts": 0.0,
+          "test_xpu_budget": 0.0,
+          "test_xe2_dpas": 0.01,
+          "test_attn_b70": 0.0,
+          "test_scratch": 0.0,
+          "test_prefix_cache": 0.01,
+          "test_session_pool_b70": 0.0,
+          "test_dflash2_b70": 0.03,
+          "test_runner_b70": 1.39
+        }
+      }
+    },
+    "compute-b70": {
+      "release": {
+        "passed": 19,
+        "failed": 0,
+        "time_s": 40.28,
+        "test_seconds": {
+          "test_telemetry": 0.0,
+          "test_serve_api": 0.01,
+          "test_logit_metrics": 0.0,
+          "test_tokenizer": 0.0,
+          "test_loaders_and_ref": 0.02,
+          "test_contracts": 0.0,
+          "test_xpu_budget": 0.0,
+          "test_xe2_dpas": 0.01,
+          "test_5gates_b70": 0.73,
+          "test_micro_b70": 0.22,
+          "test_exl3_b70": 1.58,
+          "test_qat_b70": 9.12,
+          "test_attn_b70": 8.85,
+          "test_graph_b70": 3.57,
+          "test_seams_b70": 1.58,
+          "test_prefix_cache": 0.01,
+          "test_session_pool_b70": 11.61,
+          "test_dflash2_b70": 0.67,
+          "test_runner_b70": 2.29
+        }
+      },
+      "diagnostic": {
+        "passed": 19,
+        "failed": 0,
+        "time_s": 40.58,
+        "test_seconds": {
+          "test_telemetry": 0.01,
+          "test_serve_api": 0.01,
+          "test_logit_metrics": 0.0,
+          "test_tokenizer": 0.0,
+          "test_loaders_and_ref": 0.02,
+          "test_contracts": 0.0,
+          "test_xpu_budget": 0.0,
+          "test_xe2_dpas": 0.01,
+          "test_5gates_b70": 0.65,
+          "test_micro_b70": 0.22,
+          "test_exl3_b70": 1.74,
+          "test_qat_b70": 9.16,
+          "test_attn_b70": 8.86,
+          "test_graph_b70": 3.55,
+          "test_seams_b70": 1.68,
+          "test_prefix_cache": 0.02,
+          "test_session_pool_b70": 11.6,
+          "test_dflash2_b70": 0.68,
+          "test_runner_b70": 2.35
+        }
+      }
+    }
+  },
+  "zero_cost": {
+    "zebins": {
+      "bf16_ref": {
+        "sha256": "3bea089fd6dda118d51612f8688f752aa4fa1219829a247072cacc037ec5c8ff",
+        "bytes": 8800,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "contract_dpas": {
+        "sha256": "52e326a65c74fd17225c0ef6d112695b8eb6190f95f0742c895e31656440ad9d",
+        "bytes": 33448,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "contract_planted": {
+        "sha256": "da03611d746aeb528623238341fcb47cfd9068e86b46ab592b402ca4543fd202",
+        "bytes": 22600,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "contract_smoke": {
+        "sha256": "6bdb6c855aac45bb424394ae94d17106912dbba25f7a07de084f47ebd782d18c",
+        "bytes": 17560,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "contract_spill": {
+        "sha256": "984d499ba5196505a7e8e7e8825620c6bf1d5e731be460cadee9274326b5fbb6",
+        "bytes": 19240,
+        "grf": 128,
+        "spill_bytes": 5056,
+        "slm_bytes": 0
+      },
+      "dflash2_kernels": {
+        "sha256": "c9999ac199da1de0bcaa3c69c51769c4d94dc4e7671d8b3bccd729403db55ab2",
+        "bytes": 204160,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 4480
+      },
+      "exl3_fixed": {
+        "sha256": "916c5438f55e31478f5107fbffa58408df8373cc71c2da7d21769b84eaedc881",
+        "bytes": 226104,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 16384
+      },
+      "exl3_gemv": {
+        "sha256": "949b0e061ffc379e1a75902f50747ada62d586a94a6c20dc85ce47f6fb7f082b",
+        "bytes": 165512,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "fwht_a8": {
+        "sha256": "ae93d44d7076d30dbd69364a06403a68ec2df4e92d7e90a1f511120e6b307eb3",
+        "bytes": 75152,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 16384
+      },
+      "glimmer_attn": {
+        "sha256": "cd758ac6ab6868240461155cbb4b93c2761a3eb259dc4431efd5d142c14b3590",
+        "bytes": 250024,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 8192
+      },
+      "glimmer_seams": {
+        "sha256": "489dd64f4965768cb36be2b10add308ee8946ff32ae2e9e21dd306c7cb14b35d",
+        "bytes": 241608,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 80000
+      },
+      "int8_gemm": {
+        "sha256": "85ccf236b48041b71d104ea9bb9f7e28feb8349f113c7bd30ede3454835a6112",
+        "bytes": 37664,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 16384
+      },
+      "lm_head": {
+        "sha256": "8d8f3af0a00a5891c6aba42deff5cbc0eed4daf8c52397764555fea35145b488",
+        "bytes": 54496,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 128
+      },
+      "micro_lsc1": {
+        "sha256": "8b54d7c7eeb0547c13c47e47d952668dd1332fd7d9c620381520ff909d249633",
+        "bytes": 27584,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "micro_lsc5": {
+        "sha256": "c820fdff02320019d15c4b60bdb28b680d836aa2543885c2322d13f3df33906c",
+        "bytes": 27584,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "microbench": {
+        "sha256": "4fd5c4b4a634e7d2c7766b8a847defccfe10476758543db6a11c16fcd60e7e8d",
+        "bytes": 85408,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "qat_gemm": {
+        "sha256": "aa82982ce455bbd3955d8a4f0b807cc3311a02a20080ebb8325ab39f1a37563a",
+        "bytes": 45640,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 16384
+      },
+      "qat_gemv": {
+        "sha256": "b7d19a0666208c493788c0fd6d6ead96bcc84aafa108c441f59ee525126bf807",
+        "bytes": 93696,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "qat_stream": {
+        "sha256": "bf5d1f3bb947e5fe224b41e98fc0090e4727d1d72297391e5f5f22398a4b4ef3",
+        "bytes": 93736,
+        "grf": 256,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "repack_exl3": {
+        "sha256": "c78d9f5a0c907cf0475f868d4ad7b8adf5ceb293b72634bfaa78f63a0057eb6d",
+        "bytes": 13784,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      },
+      "repack_qat": {
+        "sha256": "02538c52a5b4ae62573e8ed4646ebdeb515c5613452af6c9a98fcdcca0db5dae",
+        "bytes": 11728,
+        "grf": 128,
+        "spill_bytes": 0,
+        "slm_bytes": 0
+      }
+    },
+    "executable_sha256": {
+      "build/release/ce-serve": "bbbf959893efeb21750587f999762fbc25586a26078592b2e429f47a773b79ef",
+      "build/release/ce-verify": "c1a8180040c895d4d35da0657cf2cd437f2b1d678ef4cf4de7761f93ad839144",
+      "build/diagnostic/ce-serve": "b4508cbae610b264e233bff76f04b9cb094f9f6c310dcc114fcab55a194fd404",
+      "build/diagnostic/ce-verify": "1c5c3690df6b254d93b30f68285e50f4792916b1cceb4c1dda9b31d31fa69e0f"
+    },
+    "nm_counts": {
+      "build/release/ce-serve": {
+        "TapRecorder": 0,
+        "LiveTap": 0,
+        "Autobrane": 0
+      },
+      "build/release/ce-verify": {
+        "TapRecorder": 0,
+        "LiveTap": 0,
+        "Autobrane": 0
+      },
+      "build/diagnostic/ce-serve": {
+        "TapRecorder": 46,
+        "LiveTap": 14,
+        "Autobrane": 0
+      },
+      "build/diagnostic/ce-verify": {
+        "TapRecorder": 46,
+        "LiveTap": 16,
+        "Autobrane": 18
+      }
+    },
+    "trace_production": {
+      "release": {
+        "sha256": "c3e5f73ca483bffc0ac198bd511208e01c2a695dfbf9f5220912da1c47bd2df1",
+        "bytes": 473536,
+        "counts": {
+          "alloc": 80,
+          "group": 45,
+          "launch": 14283,
+          "token": 32
+        },
+        "stderr": ""
+      },
+      "diagnostic": {
+        "sha256": "c3e5f73ca483bffc0ac198bd511208e01c2a695dfbf9f5220912da1c47bd2df1",
+        "bytes": 473536,
+        "counts": {
+          "alloc": 80,
+          "group": 45,
+          "launch": 14283,
+          "token": 32
+        },
+        "stderr": "capture_capacity 0"
+      }
+    },
+    "checkpoint": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw"
+  },
+  "http": {
+    "standby": {
+      "idle_device_bytes": 43835392,
+      "initial": {
+        "loaded": false,
+        "model_id": "",
+        "quant_format": "",
+        "kv_format": "",
+        "drafter_id": "",
+        "tree_width": 0,
+        "last_ttft_ms": 0.0,
+        "last_decode_tok_s": 0.0,
+        "last_token_sha256": "",
+        "last_accept_tau": 1.0,
+        "mean_accept_tau": 1.0,
+        "vram_used_bytes": 0,
+        "device_vram_used_bytes": 43835392,
+        "last_completion_tokens": 0,
+        "last_decode_steps": 0,
+        "vram_total_bytes": 34242297856,
+        "requests_served": 0,
+        "prefix_ram_hits": 0,
+        "prefix_spill_hits": 0,
+        "prefix_misses": 0
+      },
+      "loaded": {
+        "loaded": true,
+        "model_id": "Muse-Glimmer-1.5-30B-INT4",
+        "quant_format": "FRAC_Q4_256",
+        "kv_format": "q4_g64",
+        "drafter_id": "DBlaze-P8",
+        "tree_width": 23,
+        "last_ttft_ms": 0.0,
+        "last_decode_tok_s": 0.0,
+        "last_token_sha256": "",
+        "last_accept_tau": 1.0,
+        "mean_accept_tau": 1.0,
+        "vram_used_bytes": 18004185088,
+        "device_vram_used_bytes": 18048020480,
+        "last_completion_tokens": 0,
+        "last_decode_steps": 0,
+        "vram_total_bytes": 34242297856,
+        "requests_served": 0,
+        "prefix_ram_hits": 0,
+        "prefix_spill_hits": 0,
+        "prefix_misses": 0
+      },
+      "before_unload": {
+        "loaded": true,
+        "model_id": "Muse-Glimmer-1.5-30B-INT4",
+        "quant_format": "FRAC_Q4_256",
+        "kv_format": "q4_g64",
+        "drafter_id": "DBlaze-P8",
+        "tree_width": 23,
+        "last_ttft_ms": 64.307184,
+        "last_decode_tok_s": 260.2466484242543,
+        "last_token_sha256": "391c32598764a879df884c4f8c92df76f90f706fab942c837151d7fc6bc48627",
+        "last_accept_tau": 14.166666666666666,
+        "mean_accept_tau": 5.968945868945869,
+        "vram_used_bytes": 18660282368,
+        "device_vram_used_bytes": 18704117760,
+        "last_completion_tokens": 86,
+        "last_decode_steps": 6,
+        "vram_total_bytes": 34242297856,
+        "requests_served": 13,
+        "prefix_ram_hits": 8,
+        "prefix_spill_hits": 0,
+        "prefix_misses": 5
+      },
+      "loaded_device_bytes": 18704117760,
+      "unload": {
+        "status": "unloaded",
+        "vram_used_bytes": 0
+      },
+      "unloaded": {
+        "loaded": false,
+        "model_id": "Muse-Glimmer-1.5-30B-INT4",
+        "quant_format": "FRAC_Q4_256",
+        "kv_format": "q4_g64",
+        "drafter_id": "DBlaze-P8",
+        "tree_width": 23,
+        "last_ttft_ms": 64.307184,
+        "last_decode_tok_s": 260.2466484242543,
+        "last_token_sha256": "391c32598764a879df884c4f8c92df76f90f706fab942c837151d7fc6bc48627",
+        "last_accept_tau": 14.166666666666666,
+        "mean_accept_tau": 5.968945868945869,
+        "vram_used_bytes": 0,
+        "device_vram_used_bytes": 43835392,
+        "last_completion_tokens": 86,
+        "last_decode_steps": 6,
+        "vram_total_bytes": 34242297856,
+        "requests_served": 13,
+        "prefix_ram_hits": 8,
+        "prefix_spill_hits": 0,
+        "prefix_misses": 5
+      },
+      "standby_device_bytes": 43835392,
+      "standby_delta_bytes": 0,
+      "standby_error": {
+        "error": {
+          "type": "server_error",
+          "message": "No model loaded"
+        }
+      },
+      "reload": {
+        "status": "loaded",
+        "model": "Muse-Glimmer-1.5-30B-INT4"
+      },
+      "reloaded": {
+        "loaded": true,
+        "model_id": "Muse-Glimmer-1.5-30B-INT4",
+        "quant_format": "FRAC_Q4_256",
+        "kv_format": "q4_g64",
+        "drafter_id": "DBlaze-P8",
+        "tree_width": 23,
+        "last_ttft_ms": 0.0,
+        "last_decode_tok_s": 0.0,
+        "last_token_sha256": "",
+        "last_accept_tau": 1.0,
+        "mean_accept_tau": 1.0,
+        "vram_used_bytes": 18004180992,
+        "device_vram_used_bytes": 18048016384,
+        "last_completion_tokens": 0,
+        "last_decode_steps": 0,
+        "vram_total_bytes": 34242297856,
+        "requests_served": 0,
+        "prefix_ram_hits": 0,
+        "prefix_spill_hits": 0,
+        "prefix_misses": 0
+      },
+      "reloaded_device_bytes": 18048016384,
+      "reloaded_text": "Paris"
+    },
+    "api": {
+      "health": {
+        "status": "ok",
+        "loaded": true,
+        "model": "Muse-Glimmer-1.5-30B-INT4"
+      },
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "Muse-Glimmer-1.5-30B-INT4",
+            "object": "model",
+            "created": 0,
+            "owned_by": "local"
+          }
+        ]
+      },
+      "chat_text": "Paris",
+      "chat_sse": {
+        "ttft_ms": 85.28549992479384,
+        "decode_s": 0.22831087105441839,
+        "chunks": 28,
+        "usage": {
+          "prompt_tokens": 161,
+          "completion_tokens": 38,
+          "total_tokens": 199,
+          "prompt_tokens_details": {
+            "cached_tokens": 160
+          }
+        },
+        "done": true,
+        "finish_reason": "stop"
+      },
+      "dynamic_temperature": {
+        "prompt_tokens": 161,
+        "completion_tokens": 25,
+        "total_tokens": 186,
+        "prompt_tokens_details": {
+          "cached_tokens": 160
+        }
+      },
+      "dynamic_zero_matches_greedy_sha256": "f2eada39eec96c42d8e276e1c542a73ae1b4c65a7376f636f31b8d426860d847",
+      "seeded_serial_spec_parity": {
+        "token_sha256": "1d7d4b224c06a3e244c826ddf9261d1e598ec11947bfbdb1c32a8d35d5c192a4",
+        "tokens": 16,
+        "cross_token_stop": true
+      },
+      "anthropic": {
+        "usage": {
+          "input_tokens": 161,
+          "output_tokens": 38
+        },
+        "count_tokens": 161
+      },
+      "anthropic_sse": {
+        "blocks": [
+          {
+            "type": "thinking",
+            "deltas": 123
+          },
+          {
+            "type": "text",
+            "deltas": 56
+          }
+        ],
+        "events": 186,
+        "stop_reason": "end_turn"
+      },
+      "openai_tool_call": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Paris\"}"
+      },
+      "anthropic_tool_use": {
+        "type": "tool_use",
+        "id": "toolu_15",
+        "name": "get_weather",
+        "input": {
+          "city": "Paris"
+        }
+      }
+    },
+    "sse": {
+      "rows": [
+        {
+          "domain": "math",
+          "temperature": 0,
+          "decoded_tokens": 215,
+          "steps": 23,
+          "tau": 9.347826086956522,
+          "token_sha256": "295663078271f40a2f0ebb5306a5481fc7ab1daddb4c18aea111049406ff4a91",
+          "prompt_sha256": "3682a9be276cf091163d10c6102698bc75a802af6440b2c0d0a3ef625cf4d216",
+          "tok_s": 197.1061906797293,
+          "ttft_ms": 271.2150460574776,
+          "decode_s": 1.0907825840404257,
+          "chunks": 215,
+          "usage": {
+            "prompt_tokens": 193,
+            "completion_tokens": 216,
+            "total_tokens": 409,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 55,
+          "gpu_mhz": 2800,
+          "power_w": 200.91177737060664,
+          "temp_c": 52.0,
+          "vram_c": 52.0,
+          "peak_vram_bytes": 18177540096
+        },
+        {
+          "domain": "coding",
+          "temperature": 0,
+          "decoded_tokens": 144,
+          "steps": 11,
+          "tau": 13.090909090909092,
+          "token_sha256": "f82462c9139dee981fb36a875b410f80e39c33489fe6f2a95de7f1e053ba28a2",
+          "prompt_sha256": "d92b9c79521097cfd0bdd4a517efe9ffdac77399f259494b93592809dcfe9ee4",
+          "tok_s": 281.6070386749138,
+          "ttft_ms": 230.82193301524967,
+          "decode_s": 0.5113508549984545,
+          "chunks": 144,
+          "usage": {
+            "prompt_tokens": 156,
+            "completion_tokens": 145,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 31,
+          "gpu_mhz": 2800,
+          "power_w": 201.91873910041565,
+          "temp_c": 52.0,
+          "vram_c": 52.0,
+          "peak_vram_bytes": 18177540096
+        },
+        {
+          "domain": "edit",
+          "temperature": 0,
+          "decoded_tokens": 126,
+          "steps": 12,
+          "tau": 10.5,
+          "token_sha256": "3cd4299a92738582556f54ed02f5f42953acb88034d7990834c7433ca48f4162",
+          "prompt_sha256": "e579f3bcd828e8659d80ad3fec1e753c860073c4d8062d8156b2a80e666f992c",
+          "tok_s": 223.72851214894686,
+          "ttft_ms": 348.62045606132597,
+          "decode_s": 0.56318257690873,
+          "chunks": 126,
+          "usage": {
+            "prompt_tokens": 243,
+            "completion_tokens": 127,
+            "total_tokens": 370,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 38,
+          "gpu_mhz": 2800,
+          "power_w": 203.58014795168017,
+          "temp_c": 53.0,
+          "vram_c": 54.0,
+          "peak_vram_bytes": 18183712768
+        },
+        {
+          "domain": "prose",
+          "temperature": 0,
+          "decoded_tokens": 255,
+          "steps": 62,
+          "tau": 4.112903225806452,
+          "token_sha256": "0f15eefa685cadcad1cdce638911ab2d0dfd5ea23d43e928b8b15d856cec28f6",
+          "prompt_sha256": "5759c43f997d8bed16bea94cc01c4074650867818effbc72d3450f52a5a2e5da",
+          "tok_s": 87.49408335644361,
+          "ttft_ms": 264.34218196664006,
+          "decode_s": 2.9144827880663797,
+          "chunks": 256,
+          "usage": {
+            "prompt_tokens": 171,
+            "completion_tokens": 256,
+            "total_tokens": 427,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "done": true,
+          "finish_reason": "length",
+          "samples": 127,
+          "gpu_mhz": 2800,
+          "power_w": 202.44391280577483,
+          "temp_c": 54.0,
+          "vram_c": 54.0,
+          "peak_vram_bytes": 18183729152
+        },
+        {
+          "domain": "math",
+          "temperature": 1,
+          "decoded_tokens": 215,
+          "steps": 27,
+          "tau": 7.962962962962963,
+          "token_sha256": "250af898b56e5b01eaefba27453b874bfa4a98ec1e819ce65da4c5b587db4c97",
+          "prompt_sha256": "3682a9be276cf091163d10c6102698bc75a802af6440b2c0d0a3ef625cf4d216",
+          "tok_s": 168.7698866807682,
+          "ttft_ms": 41.02924605831504,
+          "decode_s": 1.2739239459624514,
+          "chunks": 215,
+          "usage": {
+            "prompt_tokens": 193,
+            "completion_tokens": 216,
+            "total_tokens": 409,
+            "prompt_tokens_details": {
+              "cached_tokens": 192
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 54,
+          "gpu_mhz": 2800,
+          "power_w": 200.60841201122452,
+          "temp_c": 54.0,
+          "vram_c": 56.0,
+          "peak_vram_bytes": 18183712768
+        },
+        {
+          "domain": "coding",
+          "temperature": 1,
+          "decoded_tokens": 118,
+          "steps": 17,
+          "tau": 6.9411764705882355,
+          "token_sha256": "85f15407341ac9f62dc56a577b1876aed0cdd26cf56e648d28730035f2959b90",
+          "prompt_sha256": "d92b9c79521097cfd0bdd4a517efe9ffdac77399f259494b93592809dcfe9ee4",
+          "tok_s": 150.97100146249926,
+          "ttft_ms": 35.399928921833634,
+          "decode_s": 0.7816070560365915,
+          "chunks": 118,
+          "usage": {
+            "prompt_tokens": 156,
+            "completion_tokens": 119,
+            "total_tokens": 275,
+            "prompt_tokens_details": {
+              "cached_tokens": 155
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 34,
+          "gpu_mhz": 2800,
+          "power_w": 200.29639002082448,
+          "temp_c": 54.0,
+          "vram_c": 56.0,
+          "peak_vram_bytes": 18183663616
+        },
+        {
+          "domain": "edit",
+          "temperature": 1,
+          "decoded_tokens": 132,
+          "steps": 14,
+          "tau": 9.428571428571429,
+          "token_sha256": "6aecab7fe8d197fe5dc2790a50279318f337d60999a235aef50ae5aa29095a1e",
+          "prompt_sha256": "e579f3bcd828e8659d80ad3fec1e753c860073c4d8062d8156b2a80e666f992c",
+          "tok_s": 201.58689569638145,
+          "ttft_ms": 37.03318606130779,
+          "decode_s": 0.6548044680384919,
+          "chunks": 132,
+          "usage": {
+            "prompt_tokens": 243,
+            "completion_tokens": 133,
+            "total_tokens": 376,
+            "prompt_tokens_details": {
+              "cached_tokens": 242
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 29,
+          "gpu_mhz": 2800,
+          "power_w": 201.6545531363834,
+          "temp_c": 55.0,
+          "vram_c": 56.0,
+          "peak_vram_bytes": 18183647232
+        },
+        {
+          "domain": "prose",
+          "temperature": 1,
+          "decoded_tokens": 255,
+          "steps": 78,
+          "tau": 3.269230769230769,
+          "token_sha256": "860f9ea173310199cd87e5d989064a5c6cb2336b9c275f410ebbb1a96f3178bd",
+          "prompt_sha256": "5759c43f997d8bed16bea94cc01c4074650867818effbc72d3450f52a5a2e5da",
+          "tok_s": 69.49205770815855,
+          "ttft_ms": 39.71296001691371,
+          "decode_s": 3.66948408796452,
+          "chunks": 256,
+          "usage": {
+            "prompt_tokens": 171,
+            "completion_tokens": 256,
+            "total_tokens": 427,
+            "prompt_tokens_details": {
+              "cached_tokens": 170
+            }
+          },
+          "done": true,
+          "finish_reason": "length",
+          "samples": 149,
+          "gpu_mhz": 2800,
+          "power_w": 202.62138929611234,
+          "temp_c": 56.0,
+          "vram_c": 58.0,
+          "peak_vram_bytes": 18183663616
+        }
+      ],
+      "summary": [
+        {
+          "temperature": 0,
+          "pooled_tok_s": 145.6750608735255,
+          "median_tok_s": 210.4173514143381,
+          "median_ttft_ms": 267.7786140120588,
+          "tau": 6.851851851851852,
+          "peak_vram_bytes": 18183729152,
+          "http_e2e_pooled_tok_s": 120.10076025462112,
+          "decoded_tokens": 740,
+          "steps": 108,
+          "cache": "cold"
+        },
+        {
+          "temperature": 1,
+          "pooled_tok_s": 112.8558564163341,
+          "median_tok_s": 159.87044407163373,
+          "median_ttft_ms": 38.37307303911075,
+          "tau": 5.294117647058823,
+          "peak_vram_bytes": 18183712768,
+          "http_e2e_pooled_tok_s": 110.82206758198556,
+          "decoded_tokens": 720,
+          "steps": 136,
+          "cache": "warm"
+        }
+      ],
+      "options": {
+        "stream": true,
+        "seed": 42,
+        "max_tokens": 256,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "prefix": {
+        "cold": {
+          "domain": "cold",
+          "temperature": 0,
+          "decoded_tokens": 15,
+          "steps": 6,
+          "tau": 2.5,
+          "token_sha256": "f91a0e865ea3aa2c0d96d50c5095d1b3a21a0bf2bc7b33ee5bba26a9f7fb4ed3",
+          "prompt_sha256": "de7792b27f65608c61f24b424ad6ee4cc0081445d44d015cb97aaa7750e8e46e",
+          "tok_s": 24.042485149104607,
+          "ttft_ms": 12922.133146086708,
+          "decode_s": 0.6238955709850416,
+          "chunks": 16,
+          "usage": {
+            "prompt_tokens": 16384,
+            "completion_tokens": 16,
+            "total_tokens": 16400,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "done": true,
+          "finish_reason": "length",
+          "samples": 538,
+          "gpu_mhz": 2799.620817843866,
+          "power_w": 233.53167010109496,
+          "temp_c": 62.0,
+          "vram_c": 60.0,
+          "peak_vram_bytes": 18720702464
+        },
+        "warm": {
+          "domain": "warm",
+          "temperature": 0,
+          "decoded_tokens": 15,
+          "steps": 6,
+          "tau": 2.5,
+          "token_sha256": "f91a0e865ea3aa2c0d96d50c5095d1b3a21a0bf2bc7b33ee5bba26a9f7fb4ed3",
+          "prompt_sha256": "de7792b27f65608c61f24b424ad6ee4cc0081445d44d015cb97aaa7750e8e46e",
+          "tok_s": 24.13767364358763,
+          "ttft_ms": 199.016681057401,
+          "decode_s": 0.6214351980015635,
+          "chunks": 16,
+          "usage": {
+            "prompt_tokens": 16384,
+            "completion_tokens": 16,
+            "total_tokens": 16400,
+            "prompt_tokens_details": {
+              "cached_tokens": 16383
+            }
+          },
+          "done": true,
+          "finish_reason": "length",
+          "samples": 34,
+          "gpu_mhz": 2635.294117647059,
+          "power_w": 174.77833619258956,
+          "temp_c": 61.0,
+          "vram_c": 60.0,
+          "peak_vram_bytes": 18754256896
+        },
+        "speedup": 64.92989973217203
+      }
+    },
+    "final": {
+      "loaded": true,
+      "model_id": "Muse-Glimmer-1.5-30B-INT4",
+      "quant_format": "FRAC_Q4_256",
+      "kv_format": "q4_g64",
+      "drafter_id": "DBlaze-P8",
+      "tree_width": 23,
+      "last_ttft_ms": 196.818261,
+      "last_decode_tok_s": 24.13859772590464,
+      "last_token_sha256": "f91a0e865ea3aa2c0d96d50c5095d1b3a21a0bf2bc7b33ee5bba26a9f7fb4ed3",
+      "last_accept_tau": 2.5,
+      "mean_accept_tau": 6.892749700153829,
+      "vram_used_bytes": 18710409216,
+      "device_vram_used_bytes": 18754244608,
+      "last_completion_tokens": 16,
+      "last_decode_steps": 6,
+      "vram_total_bytes": 34242297856,
+      "requests_served": 11,
+      "prefix_ram_hits": 5,
+      "prefix_spill_hits": 0,
+      "prefix_misses": 6
+    },
+    "statuses": {
+      "GET /health": [
+        200
+      ],
+      "GET /v1/decisions": [
+        200
+      ],
+      "POST /v1/load": [
+        200
+      ],
+      "GET /v1/models": [
+        200
+      ],
+      "POST /v1/chat/completions": [
+        200,
+        503
+      ],
+      "POST /v1/completions": [
+        200
+      ],
+      "POST /v1/messages": [
+        200
+      ],
+      "POST /v1/messages/count_tokens": [
+        200
+      ],
+      "POST /v1/unload": [
+        200
+      ]
+    },
+    "command": [
+      "build/release/ce-serve",
+      "--start-unloaded",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18080",
+      "--checkpoint",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-INT4",
+      "--drafter",
+      "~/llm/models/muse-glimmer/DBlaze-P8",
+      "--tree-width",
+      "23",
+      "--tree-temp",
+      "1.4",
+      "--kv",
+      "q4_g64",
+      "--prefix-ram-gb",
+      "6",
+      "--suffix-copy"
+    ],
+    "server_exit": 0,
+    "before_start_bytes": 43835392,
+    "after_exit_bytes": 43835392
+  },
+  "reverse_order": {
+    "sse": {
+      "rows": [
+        {
+          "domain": "math",
+          "temperature": 1,
+          "decoded_tokens": 215,
+          "steps": 27,
+          "tau": 7.962962962962963,
+          "token_sha256": "250af898b56e5b01eaefba27453b874bfa4a98ec1e819ce65da4c5b587db4c97",
+          "prompt_sha256": "3682a9be276cf091163d10c6102698bc75a802af6440b2c0d0a3ef625cf4d216",
+          "tok_s": 167.83887720394182,
+          "ttft_ms": 281.0375280678272,
+          "decode_s": 1.2809904569294304,
+          "chunks": 215,
+          "usage": {
+            "prompt_tokens": 193,
+            "completion_tokens": 216,
+            "total_tokens": 409,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 63,
+          "gpu_mhz": 2746.031746031746,
+          "power_w": 197.7784146546174,
+          "temp_c": 47.0,
+          "vram_c": 46.0,
+          "peak_vram_bytes": 18177548288,
+          "serial_token_sha256": "250af898b56e5b01eaefba27453b874bfa4a98ec1e819ce65da4c5b587db4c97"
+        },
+        {
+          "domain": "coding",
+          "temperature": 1,
+          "decoded_tokens": 118,
+          "steps": 17,
+          "tau": 6.9411764705882355,
+          "token_sha256": "85f15407341ac9f62dc56a577b1876aed0cdd26cf56e648d28730035f2959b90",
+          "prompt_sha256": "d92b9c79521097cfd0bdd4a517efe9ffdac77399f259494b93592809dcfe9ee4",
+          "tok_s": 151.16292499637478,
+          "ttft_ms": 231.95170192047954,
+          "decode_s": 0.7806146910879761,
+          "chunks": 118,
+          "usage": {
+            "prompt_tokens": 156,
+            "completion_tokens": 119,
+            "total_tokens": 275,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 42,
+          "gpu_mhz": 2800,
+          "power_w": 199.2006078269146,
+          "temp_c": 47.0,
+          "vram_c": 48.0,
+          "peak_vram_bytes": 18177548288,
+          "serial_token_sha256": "85f15407341ac9f62dc56a577b1876aed0cdd26cf56e648d28730035f2959b90"
+        },
+        {
+          "domain": "edit",
+          "temperature": 1,
+          "decoded_tokens": 132,
+          "steps": 14,
+          "tau": 9.428571428571429,
+          "token_sha256": "6aecab7fe8d197fe5dc2790a50279318f337d60999a235aef50ae5aa29095a1e",
+          "prompt_sha256": "e579f3bcd828e8659d80ad3fec1e753c860073c4d8062d8156b2a80e666f992c",
+          "tok_s": 201.09843992834544,
+          "ttft_ms": 354.10830401815474,
+          "decode_s": 0.6563949479022995,
+          "chunks": 132,
+          "usage": {
+            "prompt_tokens": 243,
+            "completion_tokens": 133,
+            "total_tokens": 376,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 41,
+          "gpu_mhz": 2800,
+          "power_w": 201.23501132387656,
+          "temp_c": 48.0,
+          "vram_c": 48.0,
+          "peak_vram_bytes": 18183733248,
+          "serial_token_sha256": "6aecab7fe8d197fe5dc2790a50279318f337d60999a235aef50ae5aa29095a1e"
+        },
+        {
+          "domain": "prose",
+          "temperature": 1,
+          "decoded_tokens": 255,
+          "steps": 78,
+          "tau": 3.269230769230769,
+          "token_sha256": "860f9ea173310199cd87e5d989064a5c6cb2336b9c275f410ebbb1a96f3178bd",
+          "prompt_sha256": "5759c43f997d8bed16bea94cc01c4074650867818effbc72d3450f52a5a2e5da",
+          "tok_s": 69.65780261300104,
+          "ttft_ms": 264.06260300427675,
+          "decode_s": 3.6607528580352664,
+          "chunks": 256,
+          "usage": {
+            "prompt_tokens": 171,
+            "completion_tokens": 256,
+            "total_tokens": 427,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "done": true,
+          "finish_reason": "length",
+          "samples": 157,
+          "gpu_mhz": 2800,
+          "power_w": 200.77303049904026,
+          "temp_c": 49.0,
+          "vram_c": 50.0,
+          "peak_vram_bytes": 18183737344,
+          "serial_token_sha256": "860f9ea173310199cd87e5d989064a5c6cb2336b9c275f410ebbb1a96f3178bd"
+        },
+        {
+          "domain": "math",
+          "temperature": 0,
+          "decoded_tokens": 215,
+          "steps": 23,
+          "tau": 9.347826086956522,
+          "token_sha256": "295663078271f40a2f0ebb5306a5481fc7ab1daddb4c18aea111049406ff4a91",
+          "prompt_sha256": "3682a9be276cf091163d10c6102698bc75a802af6440b2c0d0a3ef625cf4d216",
+          "tok_s": 196.93453732484096,
+          "ttft_ms": 41.38468694873154,
+          "decode_s": 1.0917333390098065,
+          "chunks": 215,
+          "usage": {
+            "prompt_tokens": 193,
+            "completion_tokens": 216,
+            "total_tokens": 409,
+            "prompt_tokens_details": {
+              "cached_tokens": 192
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 46,
+          "gpu_mhz": 2800,
+          "power_w": 197.69991371428586,
+          "temp_c": 50.0,
+          "vram_c": 50.0,
+          "peak_vram_bytes": 18183720960,
+          "serial_token_sha256": "295663078271f40a2f0ebb5306a5481fc7ab1daddb4c18aea111049406ff4a91"
+        },
+        {
+          "domain": "coding",
+          "temperature": 0,
+          "decoded_tokens": 144,
+          "steps": 11,
+          "tau": 13.090909090909092,
+          "token_sha256": "f82462c9139dee981fb36a875b410f80e39c33489fe6f2a95de7f1e053ba28a2",
+          "prompt_sha256": "d92b9c79521097cfd0bdd4a517efe9ffdac77399f259494b93592809dcfe9ee4",
+          "tok_s": 280.17276635108806,
+          "ttft_ms": 35.06945597473532,
+          "decode_s": 0.5139685840113088,
+          "chunks": 144,
+          "usage": {
+            "prompt_tokens": 156,
+            "completion_tokens": 145,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 155
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 23,
+          "gpu_mhz": 2800,
+          "power_w": 196.74679744205542,
+          "temp_c": 50.0,
+          "vram_c": 50.0,
+          "peak_vram_bytes": 18183671808,
+          "serial_token_sha256": "f82462c9139dee981fb36a875b410f80e39c33489fe6f2a95de7f1e053ba28a2"
+        },
+        {
+          "domain": "edit",
+          "temperature": 0,
+          "decoded_tokens": 126,
+          "steps": 12,
+          "tau": 10.5,
+          "token_sha256": "3cd4299a92738582556f54ed02f5f42953acb88034d7990834c7433ca48f4162",
+          "prompt_sha256": "e579f3bcd828e8659d80ad3fec1e753c860073c4d8062d8156b2a80e666f992c",
+          "tok_s": 223.98424826240384,
+          "ttft_ms": 36.9331450201571,
+          "decode_s": 0.5625395579263568,
+          "chunks": 126,
+          "usage": {
+            "prompt_tokens": 243,
+            "completion_tokens": 127,
+            "total_tokens": 370,
+            "prompt_tokens_details": {
+              "cached_tokens": 242
+            }
+          },
+          "done": true,
+          "finish_reason": "stop",
+          "samples": 25,
+          "gpu_mhz": 2800,
+          "power_w": 199.17923634455883,
+          "temp_c": 50.0,
+          "vram_c": 52.0,
+          "peak_vram_bytes": 18183671808,
+          "serial_token_sha256": "3cd4299a92738582556f54ed02f5f42953acb88034d7990834c7433ca48f4162"
+        },
+        {
+          "domain": "prose",
+          "temperature": 0,
+          "decoded_tokens": 255,
+          "steps": 62,
+          "tau": 4.112903225806452,
+          "token_sha256": "0f15eefa685cadcad1cdce638911ab2d0dfd5ea23d43e928b8b15d856cec28f6",
+          "prompt_sha256": "5759c43f997d8bed16bea94cc01c4074650867818effbc72d3450f52a5a2e5da",
+          "tok_s": 87.3194999811133,
+          "ttft_ms": 35.071135964244604,
+          "decode_s": 2.920309897046536,
+          "chunks": 256,
+          "usage": {
+            "prompt_tokens": 171,
+            "completion_tokens": 256,
+            "total_tokens": 427,
+            "prompt_tokens_details": {
+              "cached_tokens": 170
+            }
+          },
+          "done": true,
+          "finish_reason": "length",
+          "samples": 119,
+          "gpu_mhz": 2800,
+          "power_w": 200.41365639903174,
+          "temp_c": 51.0,
+          "vram_c": 52.0,
+          "peak_vram_bytes": 18183671808,
+          "serial_token_sha256": "0f15eefa685cadcad1cdce638911ab2d0dfd5ea23d43e928b8b15d856cec28f6"
+        }
+      ],
+      "summary": [
+        {
+          "temperature": 1,
+          "pooled_tok_s": 112.8747272699413,
+          "median_tok_s": 159.5009011001583,
+          "median_ttft_ms": 272.550065536052,
+          "tau": 5.294117647058823,
+          "peak_vram_bytes": 18183737344,
+          "http_e2e_pooled_tok_s": 96.40590926024949,
+          "decoded_tokens": 720,
+          "steps": 136,
+          "cache": "cold"
+        },
+        {
+          "temperature": 0,
+          "pooled_tok_s": 145.42449216494308,
+          "median_tok_s": 210.45939279362238,
+          "median_ttft_ms": 36.00214049220085,
+          "tau": 6.851851851851852,
+          "peak_vram_bytes": 18183720960,
+          "http_e2e_pooled_tok_s": 142.06580246036742,
+          "decoded_tokens": 740,
+          "steps": 108,
+          "cache": "warm"
+        }
+      ],
+      "options": {
+        "stream": true,
+        "seed": 42,
+        "max_tokens": 256,
+        "top_k": 64,
+        "top_p": 0.95
+      }
+    },
+    "command": [
+      "build/release/ce-serve",
+      "--start-unloaded",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18080",
+      "--checkpoint",
+      "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-INT4",
+      "--drafter",
+      "~/llm/models/muse-glimmer/DBlaze-P8",
+      "--tree-width",
+      "23",
+      "--tree-temp",
+      "1.4",
+      "--kv",
+      "q4_g64",
+      "--prefix-ram-gb",
+      "6",
+      "--suffix-copy"
+    ],
+    "server_exit": 0,
+    "before_start_bytes": 43835392,
+    "after_exit_bytes": 43835392
+  },
+  "diagnostic_server": {
+    "decisions": {
+      "loaded": true,
+      "model_id": "Muse-Glimmer-1.5-30B-exl3-5.0bpw",
+      "quant_format": "EXL3",
+      "kv_format": "q4_gs32",
+      "drafter_id": "",
+      "tree_width": 0,
+      "last_ttft_ms": 73.80683,
+      "last_decode_tok_s": 19.253461233232823,
+      "last_token_sha256": "f1d5ce0dba35ba16724f1153326a7e03132a2771e41a204bf686dfbf1a5973fa",
+      "last_accept_tau": 1.0,
+      "mean_accept_tau": 1.0,
+      "vram_used_bytes": 21277724672,
+      "device_vram_used_bytes": 21321560064,
+      "last_completion_tokens": 8,
+      "last_decode_steps": 7,
+      "vram_total_bytes": 34242297856,
+      "requests_served": 2,
+      "prefix_ram_hits": 0,
+      "prefix_spill_hits": 1,
+      "prefix_misses": 1
+    },
+    "itok": 16,
+    "itap": 64,
+    "token_sha256": "f1d5ce0dba35ba16724f1153326a7e03132a2771e41a204bf686dfbf1a5973fa",
+    "server_exit": 0,
+    "idle_bytes": 43835392,
+    "after_exit_bytes": 43835392
+  },
+  "tap_bcs": {
+    "copy_group": 1,
+    "itap_verified": 128,
+    "itok_verified": 32,
+    "verified_token_sha256": "7918877a10f88ee1c76164bd7a11ed7183e3dd5035c57efa4aa60f06c718eb7a",
+    "finite_bf16_values_matched": 851968,
+    "production": {
+      "tokens": 64,
+      "token_sha256": "338dac3d7fc51b8992aecf64d43e75ea3b3c1ee9f79f8594d2584891df23ff5f",
+      "tokens_per_s_pooled": 34.76075170173351,
+      "tokens_per_s_median": 34.757370010034606,
+      "decode_ms": 1841.1569619999998,
+      "gpu_mhz": 2800.0,
+      "power_w": 172.59254874391024,
+      "temp_c": 43.0,
+      "vram_c": 44.0
+    },
+    "stalled": {
+      "tokens": 64,
+      "token_sha256": "338dac3d7fc51b8992aecf64d43e75ea3b3c1ee9f79f8594d2584891df23ff5f",
+      "tokens_per_s_pooled": 34.758755084381704,
+      "tokens_per_s_median": 34.75752768198093,
+      "decode_ms": 1841.262722,
+      "gpu_mhz": 2800.0,
+      "power_w": 174.5504482901256,
+      "temp_c": 44.0,
+      "vram_c": 46.0
+    },
+    "stalled_speed_ratio": 0.999942561157223,
+    "elapsed_delta_ms": 0.1057600000000658,
+    "dropped_socket_backpressure": 301,
+    "dropped_ring_full": 0,
+    "dropped_dma": 0,
+    "completed_dma": 384
+  },
+  "autobrane": {
+    "bf16": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-BF16",
+    "qat_path": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-INT4",
+    "exl3_path": "~/llm/models/muse-glimmer/Muse-Glimmer-1.5-30B-exl3-5.0bpw",
+    "ceab_blake3": "dcd66eaea4f0cead8ba6d121db481056f19f1d77e219a0e5e7541b5a0ff51af0",
+    "kv": "BF16",
+    "point": "MlpResidual",
+    "position": "last_prompt_token",
+    "width": 6656,
+    "batches": 1,
+    "prompts": [
+      {
+        "text": "Explain recursion",
+        "token_ids": [
+          200000,
+          51015,
+          71685
+        ]
+      },
+      {
+        "text": "Explain pointers",
+        "token_ids": [
+          200000,
+          51015,
+          56519
+        ]
+      },
+      {
+        "text": "Explain threads",
+        "token_ids": [
+          200000,
+          51015,
+          29838
+        ]
+      },
+      {
+        "text": "Explain fractions",
+        "token_ids": [
+          200000,
+          51015,
+          17546
+        ]
+      },
+      {
+        "text": "Explain derivatives",
+        "token_ids": [
+          200000,
+          51015,
+          31856
+        ]
+      },
+      {
+        "text": "Explain probability",
+        "token_ids": [
+          200000,
+          51015,
+          6833
+        ]
+      },
+      {
+        "text": "Explain gravity",
+        "token_ids": [
+          200000,
+          51015,
+          19560
+        ]
+      },
+      {
+        "text": "Explain photosynthesis",
+        "token_ids": [
+          200000,
+          51015,
+          114348
+        ]
+      },
+      {
+        "text": "Explain molecules",
+        "token_ids": [
+          200000,
+          51015,
+          20614
+        ]
+      },
+      {
+        "text": "Check weather",
+        "token_ids": [
+          200000,
+          5280,
+          15040
+        ]
+      },
+      {
+        "text": "Check calendar",
+        "token_ids": [
+          200000,
+          5280,
+          23280
+        ]
+      },
+      {
+        "text": "Search flights",
+        "token_ids": [
+          200000,
+          7190,
+          29934
+        ]
+      },
+      {
+        "text": "Explain contradiction",
+        "token_ids": [
+          200000,
+          51015,
+          73041
+        ]
+      },
+      {
+        "text": "Explain deduction",
+        "token_ids": [
+          200000,
+          51015,
+          81444
+        ]
+      },
+      {
+        "text": "Write poetry",
+        "token_ids": [
+          200000,
+          10064,
+          59603
+        ]
+      },
+      {
+        "text": "Write dialogue",
+        "token_ids": [
+          200000,
+          10064,
+          43058
+        ]
+      }
+    ],
+    "qat": {
+      "mnn_k": 3,
+      "layers": [
+        {
+          "layer": 14,
+          "delta_ij_mean_abs": 0.003445035313892658,
+          "delta_ij_rms": 0.004453332844999746,
+          "mnn_at_k": 0.9583333333333334,
+          "linear_cka": 0.999668282679546,
+          "ref_effective_rank": 14.580665622596152,
+          "cand_effective_rank": 14.597918772026565,
+          "mean_cosine_sim": 0.9902886226871925,
+          "min_cosine_sim": 0.9873326664144684,
+          "non_finite_count": 0
+        },
+        {
+          "layer": 15,
+          "delta_ij_mean_abs": 0.0043498292077799195,
+          "delta_ij_rms": 0.005338636822910643,
+          "mnn_at_k": 0.9166666666666666,
+          "linear_cka": 0.9996403960072663,
+          "ref_effective_rank": 14.58692187162804,
+          "cand_effective_rank": 14.601586141974831,
+          "mean_cosine_sim": 0.9906637319483886,
+          "min_cosine_sim": 0.9868049862222195,
+          "non_finite_count": 0
+        },
+        {
+          "layer": 19,
+          "delta_ij_mean_abs": 0.016287836789924567,
+          "delta_ij_rms": 0.017896409926815432,
+          "mnn_at_k": 0.9583333333333334,
+          "linear_cka": 0.9992034551233944,
+          "ref_effective_rank": 14.536019070965555,
+          "cand_effective_rank": 14.562980911351936,
+          "mean_cosine_sim": 0.9894558461025486,
+          "min_cosine_sim": 0.9852982869720069,
+          "non_finite_count": 0
+        },
+        {
+          "layer": 51,
+          "delta_ij_mean_abs": 0.024124738254680336,
+          "delta_ij_rms": 0.027749744726513086,
+          "mnn_at_k": 0.9375,
+          "linear_cka": 0.9929090124098245,
+          "ref_effective_rank": 14.257703004655298,
+          "cand_effective_rank": 14.359893049429301,
+          "mean_cosine_sim": 0.9718484599754771,
+          "min_cosine_sim": 0.964240417046223,
+          "non_finite_count": 0
+        }
+      ],
+      "four_layer_mean": {
+        "delta_ij_mean_abs": 0.01205185989156937,
+        "delta_ij_rms": 0.013859531080309727,
+        "mnn_at_k": 0.9427083333333334,
+        "linear_cka": 0.9978552865550078,
+        "mean_cosine_sim": 0.9855641651784017
+      }
+    },
+    "exl3": {
+      "mnn_k": 3,
+      "layers": [
+        {
+          "layer": 14,
+          "delta_ij_mean_abs": 0.001101300355162683,
+          "delta_ij_rms": 0.0013475475140440442,
+          "mnn_at_k": 0.9791666666666666,
+          "linear_cka": 0.999982373402677,
+          "ref_effective_rank": 14.580665622596152,
+          "cand_effective_rank": 14.580233340790498,
+          "mean_cosine_sim": 0.9993219834384081,
+          "min_cosine_sim": 0.9989823120791169,
+          "non_finite_count": 0
+        },
+        {
+          "layer": 15,
+          "delta_ij_mean_abs": 0.0013151885881354107,
+          "delta_ij_rms": 0.0015788457113459589,
+          "mnn_at_k": 1,
+          "linear_cka": 0.9999770104566177,
+          "ref_effective_rank": 14.58692187162804,
+          "cand_effective_rank": 14.586141780452376,
+          "mean_cosine_sim": 0.9993409755665057,
+          "min_cosine_sim": 0.9990101366030704,
+          "non_finite_count": 0
+        },
+        {
+          "layer": 19,
+          "delta_ij_mean_abs": 0.001830033070615247,
+          "delta_ij_rms": 0.0022966126277694653,
+          "mnn_at_k": 1,
+          "linear_cka": 0.9999474827370269,
+          "ref_effective_rank": 14.536019070965555,
+          "cand_effective_rank": 14.53448051741591,
+          "mean_cosine_sim": 0.9993131648835322,
+          "min_cosine_sim": 0.9989749019616438,
+          "non_finite_count": 0
+        },
+        {
+          "layer": 51,
+          "delta_ij_mean_abs": 0.0019281733825335656,
+          "delta_ij_rms": 0.002347977208278748,
+          "mnn_at_k": 1,
+          "linear_cka": 0.9998340719269315,
+          "ref_effective_rank": 14.257703004655298,
+          "cand_effective_rank": 14.26472312678679,
+          "mean_cosine_sim": 0.9990711390927568,
+          "min_cosine_sim": 0.997903308440273,
+          "non_finite_count": 0
+        }
+      ],
+      "four_layer_mean": {
+        "delta_ij_mean_abs": 0.0015436738491117266,
+        "delta_ij_rms": 0.001892745765359554,
+        "mnn_at_k": 0.9947916666666666,
+        "linear_cka": 0.9999352346308132,
+        "mean_cosine_sim": 0.9992618157453007
+      }
+    }
+  },
+  "reference": {
+    "phase4_source": "p4-speculative.json",
+    "phase4_bf16_kv": [
+      {
+        "target": "qat",
+        "drafter": "DBlaze-P8",
+        "width": 23,
+        "temperature": 0,
+        "scoring": "BestFirstTemp",
+        "suffix_copy": false,
+        "decoded_tokens": 800,
+        "steps": 118,
+        "decode_s": 5.544200657999999,
+        "tokens_per_s_pooled": 144.29492172972505,
+        "tokens_per_s_median": 187.85815202,
+        "tau": 6.779661016949152,
+        "peak_vram_bytes": 18486140928,
+        "bypasses": 0,
+        "speedup": 4.184297524752395,
+        "draft_ms": 7.986556262714491,
+        "verify_ms": 37.269485533917795,
+        "commit_ms": 1.7285500508461864,
+        "gpu_mhz": 2800.0,
+        "power_w": 207.30846250000002,
+        "temp_c": 66.0,
+        "vram_c": 74.0
+      },
+      {
+        "target": "qat",
+        "drafter": "DBlaze-P8",
+        "width": 23,
+        "temperature": 0,
+        "scoring": "BestFirstTemp",
+        "suffix_copy": true,
+        "decoded_tokens": 800,
+        "steps": 118,
+        "decode_s": 5.526102987,
+        "tokens_per_s_pooled": 144.76747933977657,
+        "tokens_per_s_median": 187.222647838,
+        "tau": 6.779661016949152,
+        "peak_vram_bytes": 18486140928,
+        "bypasses": 3,
+        "speedup": 4.198000859660779,
+        "draft_ms": 7.776228745761271,
+        "verify_ms": 37.287160161011016,
+        "commit_ms": 1.7678346186442375,
+        "gpu_mhz": 2800.0,
+        "power_w": 206.0252845,
+        "temp_c": 66.0,
+        "vram_c": 74.0
+      },
+      {
+        "target": "qat",
+        "drafter": "DBlaze-P8",
+        "width": 23,
+        "temperature": 1,
+        "scoring": "BestFirstTemp",
+        "suffix_copy": false,
+        "decoded_tokens": 837,
+        "steps": 131,
+        "decode_s": 6.179019762,
+        "tokens_per_s_pooled": 135.458378875468,
+        "tokens_per_s_median": 180.480973892,
+        "tau": 6.3893129770992365,
+        "peak_vram_bytes": 18486140928,
+        "bypasses": 0,
+        "speedup": 3.9286794030486547,
+        "draft_ms": 7.987929732822597,
+        "verify_ms": 37.405828748072516,
+        "commit_ms": 1.774169320607252,
+        "gpu_mhz": 2800.0,
+        "power_w": 203.30600475,
+        "temp_c": 65.75,
+        "vram_c": 74.0
+      },
+      {
+        "target": "qat",
+        "drafter": "DBlaze-P8",
+        "width": 23,
+        "temperature": 1,
+        "scoring": "BestFirstTemp",
+        "suffix_copy": true,
+        "decoded_tokens": 837,
+        "steps": 131,
+        "decode_s": 6.159392894,
+        "tokens_per_s_pooled": 135.8900161760001,
+        "tokens_per_s_median": 160.9519570595,
+        "tau": 6.3893129770992365,
+        "peak_vram_bytes": 18486140928,
+        "bypasses": 4,
+        "speedup": 3.941198116075237,
+        "draft_ms": 7.736221221377175,
+        "verify_ms": 37.4792480839687,
+        "commit_ms": 1.8026346946569465,
+        "gpu_mhz": 2800.0,
+        "power_w": 205.95372,
+        "temp_c": 65.75,
+        "vram_c": 74.0
+      }
+    ],
+    "b_line": {
+      "source": "https://huggingface.co/nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-DBlaze-P8/blob/ff85d86097ee20a480f9c28984e6dc101acdf048/README.md",
+      "on_disk_readme_sha256": "caa8d8b38467372795b33702b9ebb6debf7f16a48c939f643814297349576ba5",
+      "setup": "Published v1.4.0-rc2, 1 B70, GSM8K 20 prompts, 600 ID cap, W23, INT8 KV, copy off. No reference server launched.",
+      "results": [
+        {
+          "temperature": 0,
+          "e2e_pooled_tok_s": 196.8,
+          "e2e_median_tok_s": 198.8,
+          "tau": 7.82
+        },
+        {
+          "temperature": 1,
+          "e2e_pooled_tok_s": 165.4,
+          "e2e_median_tok_s": 164.7,
+          "tau": 6.58
+        }
+      ]
+    }
+  },
+  "prompts": {
+    "math": "A bakery makes 8 trays of 24 rolls each. It sells three quarters of them at $2 each and donates half the remaining rolls. How many rolls are left, and how much money did the bakery take in? Show the arithmetic briefly.",
+    "coding": "Write a concise C++20 function to check if a number is prime.",
+    "edit": "Copy this JSON tool call exactly, changing only \"dry_run\":true to \"dry_run\":false. Return only the JSON. {\"tool\":\"apply_patch\",\"arguments\":{\"path\":\"src/storage/cache.cpp\",\"action\":\"replace\",\"before\":\"return cache.lookup(request.key, request.region, options.timeout);\",\"after\":\"return cache.lookup(request.key, request.region, options.timeout, options.retry);\",\"dry_run\":true,\"metadata\":{\"owner\":\"storage\",\"service\":\"inventory\",\"priority\":\"normal\",\"review_required\":true}}}",
+    "prose": "Write a vivid paragraph of about 90 words about a lighthouse keeper who hears a piano playing at sea. Use first person and end with a question."
+  },
+  "method": {
+    "sse": "One request per domain and temperature via /v1/completions with Phase 4 low-strength chat rendering. T=0 then T=1, one loaded cache. Reverse-order control uses a fresh server, T=1 then T=0, followed by all eight serial controls. See usage for actual cache hits.",
+    "ttft": "Client time from before connection through first nonempty text delta. Decode ends at [DONE]. Excludes first draw. E2E includes TTFT and all output IDs.",
+    "throughput": "Sum of decoded IDs divided by sum of decode times. Median over four per-request rates. Tau is decoded IDs divided by committed rounds.",
+    "hash": "SHA-256 over all output IDs as little-endian int32 including first token and any EOS.",
+    "sensors": "HTTP interval. Mean GT0 actual MHz, board energy delta per second, maximum package and VRAM temperatures and device-wide Sysman bytes sampled about every 25 ms. Tap trials use driver sensor helper during decode.",
+    "standby": "Independent standalone Sysman and /v1/decisions. Loaded engine bytes estimated from device-wide change since load. No context is retained in standby.",
+    "taps": "Decode only enqueues samples. BCS copy queue 1 runs on drain thread. Compare 64 identical steps after warmup with a nonreading AF_UNIX viewer, SO_RCVBUF request 1024. Elapsed difference includes scheduling and measurement noise.",
+    "autobrane": "16 distinct BOS-rooted paths with ancestor masking and logical depth. Last-token BF16 residuals widened to FP32. One BLAKE3-verified CEAB v1 reference, no alignment fit. Delta over 120 unordered pairs, cosine neighbor overlap k=3, centered linear CKA and effective rank from centered singular values."
+  },
+  "reproduction": [
+    "for p in release diagnostic; do cmake --preset \"$p\" -G \"Unix Makefiles\" -B build/p6-$p && cmake --build build/p6-$p -j8 && ctest --test-dir build/p6-$p --output-on-failure; done  # local",
+    "rsync -az --exclude build --exclude .git --exclude dumps ./ <user>@<b70-host>:~/work/ce-p6-wave2/",
+    "cd ~/work/ce-p6-wave2  # remaining commands on compute-b70",
+    "if pgrep -x xe-serve || ss -lnt | grep -E \":(8000|18080) \" || fuser /dev/dri/renderD128; then exit 1; fi",
+    "for p in release diagnostic; do cmake --preset \"$p\" -DCE_REQUIRE_OCLOC=ON && cmake --build --preset \"$p\" --clean-first -j10 && ctest --preset \"$p\" --output-on-failure; done",
+    "M=$HOME/llm/models/muse-glimmer; Q=$M/Muse-Glimmer-1.5-30B-INT4; E=$M/Muse-Glimmer-1.5-30B-exl3-5.0bpw; B=$M/Muse-Glimmer-1.5-30B-BF16",
+    "python3 scripts/p6-audit.py \"$E\"",
+    "python3 scripts/p6-http.py",
+    "python3 scripts/p6-http.py --diagnostic-smoke",
+    "python3 scripts/p6-http.py --reverse-order",
+    "build/diagnostic/ce-verify --test-tap-bcs --qat \"$Q\"",
+    "build/diagnostic/ce-verify --autobrane --bf16 \"$B\" --qat \"$Q\" --quant \"$E\""
+  ],
+  "cleanup": {
+    "xe_serve_running": false,
+    "ce_serve_running": false,
+    "ports_closed": [
+      8000,
+      18080
+    ],
+    "render_device_users": 0,
+    "remaining_tap_sockets": 0,
+    "remaining_ceab_files": 0,
+    "device_used_bytes": 43835392,
+    "gt0_actual_mhz": 0,
+    "services_modified": false,
+    "packages_installed": false
+  },
+  "parity": {
+    "distinct_domain_temperature_cases": 8,
+    "serial_matches_cold": 8,
+    "serial_matches_warm": 8,
+    "prefix_16k_equal_hash": true,
+    "tap_stalled_equal_hash": true
+  }
+}

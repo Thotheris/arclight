@@ -1,0 +1,725 @@
+{
+  "zebins": {
+    "bf16_ref": {
+      "sha256": "3bea089fd6dda118d51612f8688f752aa4fa1219829a247072cacc037ec5c8ff",
+      "bytes": 8800,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "contract_dpas": {
+      "sha256": "52e326a65c74fd17225c0ef6d112695b8eb6190f95f0742c895e31656440ad9d",
+      "bytes": 33448,
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "contract_planted": {
+      "sha256": "da03611d746aeb528623238341fcb47cfd9068e86b46ab592b402ca4543fd202",
+      "bytes": 22600,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "contract_smoke": {
+      "sha256": "6bdb6c855aac45bb424394ae94d17106912dbba25f7a07de084f47ebd782d18c",
+      "bytes": 17560,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "contract_spill": {
+      "sha256": "984d499ba5196505a7e8e7e8825620c6bf1d5e731be460cadee9274326b5fbb6",
+      "bytes": 19240,
+      "grf": 128,
+      "spill_bytes": 5056,
+      "slm_bytes": 0
+    },
+    "dflash2_kernels": {
+      "sha256": "d97417102f0bc7aa2929b15fbc7a1235f671536f977700a1b0be0e4f3c80d480",
+      "bytes": 886888,
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 24576
+    },
+    "exl3_fixed": {
+      "sha256": "916c5438f55e31478f5107fbffa58408df8373cc71c2da7d21769b84eaedc881",
+      "bytes": 226104,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 16384
+    },
+    "exl3_gemv": {
+      "sha256": "949b0e061ffc379e1a75902f50747ada62d586a94a6c20dc85ce47f6fb7f082b",
+      "bytes": 165512,
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "fwht_a8": {
+      "sha256": "ae93d44d7076d30dbd69364a06403a68ec2df4e92d7e90a1f511120e6b307eb3",
+      "bytes": 75152,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 16384
+    },
+    "glimmer_attn": {
+      "sha256": "945c565b0b82608082368a04c870eec036480251a6b06cfdd64642c27138dfd6",
+      "bytes": 502960,
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 65536
+    },
+    "glimmer_seams": {
+      "sha256": "45787a209a409c5554949597ed163b1f08a37d36f711380088b06b4b136a0959",
+      "bytes": 429776,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 2048
+    },
+    "int8_gemm": {
+      "sha256": "85ccf236b48041b71d104ea9bb9f7e28feb8349f113c7bd30ede3454835a6112",
+      "bytes": 37664,
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 16384
+    },
+    "lm_head": {
+      "sha256": "dfa3587d64ffe51cbdc34cd22b84c1fc1b99dd1be3424c153ef8445cd83a824c",
+      "bytes": 190504,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 1184
+    },
+    "micro_lsc1": {
+      "sha256": "8b54d7c7eeb0547c13c47e47d952668dd1332fd7d9c620381520ff909d249633",
+      "bytes": 27584,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "micro_lsc5": {
+      "sha256": "c820fdff02320019d15c4b60bdb28b680d836aa2543885c2322d13f3df33906c",
+      "bytes": 27584,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "microbench": {
+      "sha256": "4fd5c4b4a634e7d2c7766b8a847defccfe10476758543db6a11c16fcd60e7e8d",
+      "bytes": 85408,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "qat_gemm": {
+      "sha256": "222d3ad966357e6eef9eec1d3274c05c80280e7175be1eab1ad5f348815d61a0",
+      "bytes": 91760,
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 34304
+    },
+    "qat_gemv": {
+      "sha256": "b7d19a0666208c493788c0fd6d6ead96bcc84aafa108c441f59ee525126bf807",
+      "bytes": 93696,
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "qat_stream": {
+      "sha256": "bf5d1f3bb947e5fe224b41e98fc0090e4727d1d72297391e5f5f22398a4b4ef3",
+      "bytes": 93736,
+      "grf": 256,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "repack_exl3": {
+      "sha256": "c78d9f5a0c907cf0475f868d4ad7b8adf5ceb293b72634bfaa78f63a0057eb6d",
+      "bytes": 13784,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "repack_qat": {
+      "sha256": "02538c52a5b4ae62573e8ed4646ebdeb515c5613452af6c9a98fcdcca0db5dae",
+      "bytes": 11728,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 0
+    },
+    "spec_round": {
+      "sha256": "42d2a89bb8093c75407b1bb7a44302953da2989819bac5f2426aac696a27b7e5",
+      "bytes": 79600,
+      "grf": 128,
+      "spill_bytes": 0,
+      "slm_bytes": 1280
+    }
+  },
+  "zebin_count": 22,
+  "all_zebins_byte_identical": true,
+  "dflash2_kernel_count": 37,
+  "dflash2_max_spill_bytes": 0,
+  "dflash2_max_slm_bytes": 24576,
+  "d1_kernels": [
+    {
+      "name": "dflash_d1_cond_s1",
+      "grf_count": 256,
+      "slm_bytes": 1408,
+      "spill_bytes": 0
+    },
+    {
+      "name": "dflash_d1_cond_s1_round",
+      "grf_count": 256,
+      "slm_bytes": 1408,
+      "spill_bytes": 0
+    },
+    {
+      "name": "dflash_d1_cond_merge",
+      "grf_count": 256,
+      "slm_bytes": 128,
+      "spill_bytes": 0
+    }
+  ],
+  "nm_telemetry_symbol_counts": {
+    "release/ce-serve": {
+      "TapRecorder": 0,
+      "LiveTap": 0,
+      "Autobrane": 0
+    },
+    "release/ce-verify": {
+      "TapRecorder": 0,
+      "LiveTap": 0,
+      "Autobrane": 0
+    },
+    "release/libce_model.a": {
+      "TapRecorder": 0,
+      "LiveTap": 0,
+      "Autobrane": 0
+    },
+    "diagnostic/ce-serve": {
+      "TapRecorder": 28,
+      "LiveTap": 11,
+      "Autobrane": 0
+    },
+    "diagnostic/ce-verify": {
+      "TapRecorder": 28,
+      "LiveTap": 13,
+      "Autobrane": 14
+    },
+    "diagnostic/libce_model.a": {
+      "TapRecorder": 37,
+      "LiveTap": 15,
+      "Autobrane": 0
+    }
+  },
+  "trace_production": {
+    "serial_default": {
+      "release": {
+        "sha256": "f5e48d953d4fbd006668a5525dadde7a541a2728c6efe3ea206cb6703d30a21c",
+        "bytes": 112670,
+        "launches": 2969,
+        "stderr": ""
+      },
+      "diagnostic": {
+        "sha256": "f5e48d953d4fbd006668a5525dadde7a541a2728c6efe3ea206cb6703d30a21c",
+        "bytes": 112670,
+        "launches": 2969,
+        "stderr": "capture_capacity 0"
+      },
+      "identical_release_diagnostic": true
+    },
+    "spec_default": {
+      "release": {
+        "sha256": "2ef7423bb37b16f8c9ca64cdc631fe099d0837da85a3638dfd8ca63c8346fbbb",
+        "bytes": 208446,
+        "launches": 5104,
+        "stderr": ""
+      },
+      "diagnostic": {
+        "sha256": "2ef7423bb37b16f8c9ca64cdc631fe099d0837da85a3638dfd8ca63c8346fbbb",
+        "bytes": 208446,
+        "launches": 5104,
+        "stderr": "capture_capacity 0"
+      },
+      "identical_release_diagnostic": true
+    },
+    "spec_s1a_on": {
+      "release": {
+        "sha256": "91d4d5effcea66592da9b4b6a44985bbfd3036031a7e217476b72feb884e8859",
+        "bytes": 208527,
+        "launches": 5106,
+        "stderr": ""
+      },
+      "diagnostic": {
+        "sha256": "91d4d5effcea66592da9b4b6a44985bbfd3036031a7e217476b72feb884e8859",
+        "bytes": 208527,
+        "launches": 5106,
+        "stderr": "capture_capacity 0"
+      },
+      "identical_release_diagnostic": true
+    }
+  },
+  "port_8000_standby_listeners": [
+    "LISTEN 0      64                                    0.0.0.0:8000       0.0.0.0:*"
+  ],
+  "xe_serve_absent": true,
+  "post_audit_remediation": {
+    "audit_document": "docs/research/post-track4-astra-synthesis.md",
+    "status": "PASS",
+    "all_findings_resolved": true,
+    "fixes": {
+      "P1.1": "PrefixCache root sub-block secondary bucket now keyed by BLAKE3 of fingerprint header (root_bucket_key), plus explicit snapshot->fingerprint == fp check before any RAM tail comparison. Tests cover m/serial 194 vs m/dpas 520 in both directions, has_drafter flip, model/quant/kv/block changes across RAM and spill, 511/512 and N-1 probes, 16-entry quota isolation and reopen.",
+      "P1.2": "GlimmerRunner publishes has_prediction only for PredictionOutput::Top64; Argmax restoring a prediction hit returns top[0] with top[1..63] zero-initialized. Strict valid_prediction (vocab 0..202047, unique IDs, finite |value|<=20, NaN only after all finite, strict lm_head.cl key() order with canonical +-0 and ascending token_id ties) enforced on insert (InvalidArgument) and CEPC v2 load (IntegrityError -> corrupt_rejects + unlink). Cross-mode Argmax/Top64 RAM+CEPC tests and valid-digest malformed CEPC v2 controls pass.",
+      "P1.3_P1.4": "writer_mutex serializes all writers/disk lifecycle (admit, promotion, spill_all, clear, corrupt removal); RAM hits take only mutex. Lock order writer_mutex->mutex; temps staged then renamed under writer_mutex before disk generation publication; unlinks happen before releasing writer_mutex. Monotonic clear_epoch and per-entry generation re-checked before promotion or corrupt removal; removal_failures tracked. Pre-drain RAM budget <=1 slot and spill_all+clear(true) empty-dir stress tests pass under ThreadSanitizer locally and CTest on B70. clear(false) oversized disk-only unaligned discovery limitation documented.",
+      "P1.5": "dflash_attn_dpas_splitkv_impl (plain/_round/_pair): fringe tiles (t0 < first_min+16 && pos_s+15 > 2047) compute per-lane P*V with explicit (pk>=first_l && pk<right) guard before reading s_v; interior tiles use BF16 XMX DPAS unconditionally (subgroup/lane uniform); any_nan propagates NaN to peak/sum/acc; dflash_attn_dpas_merge uses w!=0 || isnan(w). 0 B spill across all 37 dflash2 kernels; N6 gqa_attn_prefill SLM union aligned(32).",
+      "P1.6": "5-gate coverage completed: DPAS Gate 1 non-finite classes vs independent FP64 oracle (50 configs), Gate 3 FP64 oracle + Gate 4 on splitkv/_round acc and 2^20-term merge + real-kernel planted controls; stacked S8 qkv/commit_kv/gate_up 5 gates; copy_bf16 bitwise/order/non-aliasing; rope_commit_all5_round; test_seams gbuf+F fix + both wide variants Gate 4; test_attn G6 and N2 (M=32) 2^20 cancellation + device planted controls; test_runner 52-layer restore + non-final Layer-51 kv_only + S4 across 194->300, 256->511, 511/512, ring wrap in bf16 and q4_g64 verifying full FP32 logits/top-64/KV/draft rings/next decode.",
+      "P2.1_P2.6": "P2.1 duplicate context_id rejected pre-enqueue in propose_batch/commit_batch (unchanged cursors/ring bytes/launches); P2.2 GraphKey includes DFlash2Drafter* and s1a (off/on/off and two drafter instances tested); P2.3 HTTP lookup retry at N-1 for predictionless full-N hit, saves N-1 for needs_logits with accurate draft_earliest and preserves complete N prediction (prefix_policy.hpp + test_serve_api); P2.4 DraftDebugSnapshot proj_rows/proj_off, rebuild proj_rows only, remap d-proj_off in debug_score_candidates and profile_track0, dot before raw logit; P2.5 profiler captures launch sliding/bytes (0-based args decode 5/4, prefill 7/6, merge bytes 4, kv_store_only sliding 6 bytes 5), fails/counts zeEventQueryKernelTimestamp errors, avg watts from energy delta / elapsed_us; P2.6 FusedSpecRound::run entry enforces supports(), remaining>0, top_k<=top_count for T>0 and Top64-or-greedy-Argmax output before submission. Nits: N6 SLM union 32B aligned, dflash2.hpp flush count comments corrected, SegmentCache accounted-payload comment clarified."
+    },
+    "local_ctest": {
+      "release": {
+        "build_dir": "fresh /tmp/ce-final-rel (Unix Makefiles, clang++, CE_ENABLE_TELEMETRY=0)",
+        "passed": 14,
+        "total": 14,
+        "build_warnings": 0
+      },
+      "diagnostic": {
+        "build_dir": "fresh /tmp/ce-final-diag (Unix Makefiles, clang++, CE_ENABLE_TELEMETRY=1)",
+        "passed": 14,
+        "total": 14,
+        "build_warnings": 0
+      }
+    },
+    "b70_ctest": {
+      "command": "scripts/remote-b70.sh build release && build diagnostic && test release && test diagnostic (after cmake --preset ... --target clean)",
+      "release": {
+        "passed": 19,
+        "total": 19,
+        "build_warnings": 0,
+        "exit_code": 0
+      },
+      "diagnostic": {
+        "passed": 19,
+        "total": 19,
+        "build_warnings": 0,
+        "exit_code": 0
+      }
+    },
+    "spill_and_zebin": {
+      "all_22_zebins_byte_identical": true,
+      "modules_with_nonzero_spill": [
+        "contract_spill"
+      ],
+      "contract_spill_control_bytes": 5056,
+      "dflash2_all_37_kernels_zero_spill": true,
+      "dflash2_dpas_attention_kernels": [
+        {
+          "name": "dflash_attn_dpas_splitkv",
+          "grf_count": 256,
+          "slm_bytes": 24576,
+          "spill_bytes": 0
+        },
+        {
+          "name": "dflash_attn_dpas_round",
+          "grf_count": 256,
+          "slm_bytes": 24576,
+          "spill_bytes": 0
+        },
+        {
+          "name": "dflash_attn_dpas_pair",
+          "grf_count": 256,
+          "slm_bytes": 24576,
+          "spill_bytes": 0
+        },
+        {
+          "name": "dflash_attn_dpas_merge",
+          "grf_count": 256,
+          "slm_bytes": 0,
+          "spill_bytes": 0
+        }
+      ],
+      "glimmer_attn_prefill_kernel": {
+        "name": "gqa_attn_prefill",
+        "grf_count": 256,
+        "slm_bytes": 65536,
+        "spill_bytes": 0
+      },
+      "release_nm_all_zero": true,
+      "nm_count_method": "nm -C <file> lines containing symbol name (TapRecorder, LiveTap, Autobrane)"
+    },
+    "trace_production_all_identical": true,
+    "parity": {
+      "check_spec_parity": {
+        "passed": 18,
+        "total": 18,
+        "exit_code": 0
+      },
+      "check_spec_parity_s1a_on": {
+        "passed": 18,
+        "total": 18,
+        "exit_code": 0
+      },
+      "check_prefix_parity": {
+        "passed": 112,
+        "total": 112,
+        "compared_cases": 80,
+        "exit_code": 0
+      },
+      "token_sha256_samples": {
+        "serial_t0": "3a28ed824991b7bb54edf3367f7e8b10c37ebe2d1e1fa8e75a76416a0023ae4d",
+        "serial_t1": "6b7aa7886812fe39e1575cadf7cfa8c7feee8b05d427c2ea90f413674098ce6a"
+      },
+      "tokenizer_hf": {
+        "exit_code": 0,
+        "tail": [
+          "Synthetic BPE, chat and ATEM tests passed",
+          "HF parity 50/50, load 315.637 ms, median encode 3.76 us/prompt"
+        ]
+      },
+      "live_dflash2_smoke_dblaze_p8": {
+        "default": {
+          "exit_code": 0,
+          "pass": true,
+          "last_line": "DBlaze-P8 ms=5.79404 VRAM_GiB=3.11328 norm2=12967.4 first=584",
+          "propose_eq_propose_batch_checked_in_smoke": true
+        },
+        "s1a_on": {
+          "exit_code": 0,
+          "pass": true,
+          "last_line": "DBlaze-P8 ms=5.89522 VRAM_GiB=3.11328 norm2=12967.4 first=584",
+          "propose_eq_propose_batch_checked_in_smoke": true
+        }
+      }
+    },
+    "draft_dpas_pos_2048_latency_and_attribution": {
+      "exit_code": 0,
+      "splitkv_per_iter_ms": 0.364451,
+      "merge_per_iter_ms": 0.026173,
+      "attention_sum_ms": 0.390624,
+      "target_window_ms": [
+        0.35,
+        0.4
+      ],
+      "within_target_window": true,
+      "propose_gpu_ms": 5.24999,
+      "propose_wall_ms": 6.46385,
+      "track3_pre_audit_baseline_splitkv_ms": 0.32344,
+      "track3_pre_audit_baseline_attention_sum_ms": 0.3555067,
+      "attribution_counts_over_3_iters_pos_2048_m1": {
+        "gqa_attn_split_merge_swa@32x1": 117,
+        "gqa_attn_decode_splitkv_swa@8x128": 117,
+        "gqa_attn_split_merge_global@32x1": 39,
+        "gqa_attn_decode_splitkv_g64_coop_global@2x128": 39
+      },
+      "attribution_counts_over_3_iters_pos_2048_m32_n2": {
+        "gqa_attn_swa_fused_slm_swa@256x1": 117,
+        "gqa_attn_decode_splitkv_g64_coop_global@64x128": 39,
+        "gqa_attn_split_merge_global@1024x1": 39
+      },
+      "timestamp_query_errors_total": 0,
+      "untimed_launches_total": 0,
+      "overflow_launches_total": 0,
+      "power_and_sensors": {
+        "gpu_mhz": 2800,
+        "avg_board_w": 204.406,
+        "energy_start_uj": 7643698308837,
+        "energy_end_uj": 7647442466064,
+        "energy_window_us": 18317273,
+        "package_c": 56,
+        "vram_c": 56,
+        "section_avg_board_w": {
+          "kernels": 204.406
+        }
+      }
+    },
+    "production_decode_receipts": {
+      "serial_q4_g64": {
+        "prefill_tokens": 141,
+        "generated_tokens": 33,
+        "prefill_tok_s": 1460.23025615,
+        "tokens_per_s_pooled": 36.524833153,
+        "tokens_per_s_median": 36.5958590619,
+        "gpu_mhz": 2800,
+        "power_w": 181.459445712,
+        "temp_c": 46,
+        "vram_c": 46,
+        "token_sha256": "3fdafbd6916d7dffe2560aebdd520ecf7fe272e2e7f52fde2d99a06273014128"
+      },
+      "spec_w23_q4_g64": {
+        "prefill_tokens": 141,
+        "prefill_tok_s": 808.503785475,
+        "generated_tokens": 33,
+        "steps": 6,
+        "width": 23,
+        "temperature": 0,
+        "ze": 0,
+        "suffix_copy": 0,
+        "bypasses": 0,
+        "tau": 5.33333333333,
+        "decode_s": 0.235006051,
+        "tokens_per_s_pooled": 136.166706618,
+        "tokens_per_s_median": 102.939607253,
+        "draft_ms": 0,
+        "verify_ms": 39.1675568333,
+        "fused_round": true,
+        "round_ms": 39.1675568333,
+        "commit_ms": 0,
+        "peak_vram_bytes": 19171934208,
+        "gpu_mhz": 2800.0,
+        "power_w": 205.960563,
+        "temp_c": 47.0,
+        "vram_c": 48.0,
+        "token_sha256": "3fdafbd6916d7dffe2560aebdd520ecf7fe272e2e7f52fde2d99a06273014128"
+      },
+      "serial_spec_token_sha256_identical": true
+    },
+    "standby_hygiene": {
+      "ce_serve_pid_before": 1194977,
+      "ce_serve_pid_after": 1194977,
+      "ce_serve_dri_fds": 0,
+      "port_8000_listening": true,
+      "xe_serve_absent": true,
+      "sysman_vram_used_bytes_before": 43835392,
+      "sysman_vram_used_bytes_after_all_jobs_and_smokes": 43835392,
+      "standby_delta_bytes": 0
+    }
+  },
+  "post_audit_recheck_closure": {
+    "date_utc": "2026-12-24",
+    "b70_ctest_release": "19/19 passed (0 warnings)",
+    "b70_ctest_diagnostic": "19/19 passed (0 warnings)",
+    "host_ctest_release_and_diagnostic": "14/14 + 14/14 passed (0 warnings)",
+    "zebin_identical_release_vs_diagnostic": "22/22",
+    "non_planted_spill_bytes": 0,
+    "release_telemetry_symbols": 0,
+    "trace_production_identical": {
+      "serial_lines": 3130,
+      "spec_lines": 5551,
+      "spec_s1a_lines": 5553,
+      "diag_capture_capacity": 0
+    },
+    "parity": {
+      "check_spec_parity": "18/18 exact",
+      "check_prefix_parity": "112/112 exact"
+    },
+    "profiler_window_valid": {
+      "kernels": true,
+      "batch": true
+    },
+    "packed_batch_profile_ms": [
+      {
+        "B": 1,
+        "width": 23,
+        "propose_ms": 5.508,
+        "batch_forward_ms": 34.421,
+        "compact_ms": 0.009,
+        "draft_commit_ms": 1.283,
+        "total_round_ms": 41.244,
+        "pooled_tok_per_s": 293.47
+      },
+      {
+        "B": 2,
+        "width": 15,
+        "propose_ms": 7.06,
+        "batch_forward_ms": 38.606,
+        "compact_ms": 0.01,
+        "draft_commit_ms": 1.878,
+        "total_round_ms": 47.782,
+        "pooled_tok_per_s": 395.97
+      },
+      {
+        "B": 4,
+        "width": 7,
+        "propose_ms": 12.073,
+        "batch_forward_ms": 39.773,
+        "compact_ms": 0.01,
+        "draft_commit_ms": 2.435,
+        "total_round_ms": 54.25,
+        "pooled_tok_per_s": 515.25
+      }
+    ],
+    "kernel_by_gate_matrix": [
+      {
+        "kernel": "kv_store_only",
+        "module": "glimmer_attn",
+        "grf": 256,
+        "slm_b": 0,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (byte parity vs qk_norm_rope_kv_store + planted damage)",
+        "g4_fp32_accum": "n/a (per-head RMSNorm/RoPE store, no long sum)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "gqa_attn_decode_splitkv_g64_coop",
+        "module": "glimmer_attn",
+        "grf": 256,
+        "slm_b": 8192,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (0-ULP memcmp vs baseline)",
+        "g4_fp32_accum": "pass (2^20 cancellation + planted control)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "gqa_attn_swa_fused_slm",
+        "module": "glimmer_attn",
+        "grf": 256,
+        "slm_b": 16640,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (0-ULP memcmp vs split+merge)",
+        "g4_fp32_accum": "pass (M=32 2^20 cancellation + planted control)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "gqa_attn_prefill (N6 WG=256)",
+        "module": "glimmer_attn",
+        "grf": 256,
+        "slm_b": 65536,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (0-ULP memcmp vs gqa_attn_prefill_ref, 29 shapes)",
+        "g4_fp32_accum": "pass (1M cancellation)",
+        "g5_hw": "pass (aligned(32) union)"
+      },
+      {
+        "kernel": "swiglu_qat_prequant_prefill",
+        "module": "glimmer_seams",
+        "grf": 128,
+        "slm_b": 2048,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (memcmp==0 vs swiglu_bf16+prepare_input)",
+        "g4_fp32_accum": "pass (gbuf+F 2^20 cancellation + planted control)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "attn_gate_qat_prequant_prefill",
+        "module": "glimmer_seams",
+        "grf": 128,
+        "slm_b": 2048,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (memcmp==0 vs attn_gate_apply+prepare_input)",
+        "g4_fp32_accum": "pass (2^20 cancellation + planted control)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "logit_softcap_top1 / logit_top1_merge",
+        "module": "lm_head",
+        "grf": 128,
+        "slm_b": 128,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (exact key/tie/NaN/\u00b10)",
+        "g4_fp32_accum": "n/a (selection/comparison only)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "logit_softcap_topk64_cert (4 kernels)",
+        "module": "lm_head",
+        "grf": 128,
+        "slm_b": 1184,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (memcmp==0 vs logit_softcap_topk64)",
+        "g4_fp32_accum": "n/a (selection/comparison only)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "dflash_linear_s8_{1,2,4} (stacked qkv/commit_kv/gate_up)",
+        "module": "dflash2",
+        "grf": 256,
+        "slm_b": 0,
+        "spill_b": 0,
+        "g1_nonfinite": "pass (_1/_2/_4 all 3 shapes & non-finite kinds)",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (bitwise _1/_2/_4 + slice equivalence)",
+        "g4_fp32_accum": "pass (_1/_2/_4 2^20 cancellation + planted control)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "dflash_copy_bf16",
+        "module": "dflash2",
+        "grf": 256,
+        "slm_b": 0,
+        "spill_b": 0,
+        "g1_nonfinite": "pass (bitwise NaN/\u00b1Inf/\u00b10 payload preservation)",
+        "g2_repeat_guard": "pass (non-aliasing)",
+        "g3_oracle": "pass (exact bitwise copy)",
+        "g4_fp32_accum": "n/a (pure copy)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "dflash_rope_pair / commit_all5 / commit_all5_round / commit_batch",
+        "module": "dflash2",
+        "grf": 256,
+        "slm_b": 0,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (bitwise vs legacy per-slot rope)",
+        "g4_fp32_accum": "n/a (head-128 RMSNorm/RoPE)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "dflash_attn_dpas_splitkv / _round / _pair + merge",
+        "module": "dflash2",
+        "grf": 256,
+        "slm_b": 24576,
+        "spill_b": 0,
+        "g1_nonfinite": "pass (50+ configs incl. active -Inf fringe + NaN V vs FP64 oracle)",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (FP64 oracle + bit-identical plain/pair/round)",
+        "g4_fp32_accum": "pass (splitkv/_round/_pair + 2^20 merge cancellation + planted controls)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "dflash_topk16_cert (4 kernels)",
+        "module": "dflash2",
+        "grf": 256,
+        "slm_b": 1184,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (memcmp==0 vs dflash_topk16)",
+        "g4_fp32_accum": "n/a (selection/comparison only)",
+        "g5_hw": "pass"
+      },
+      {
+        "kernel": "dflash_d1_cond_s1 / _round / merge (S1-A, default OFF)",
+        "module": "dflash2",
+        "grf": 256,
+        "slm_b": 1408,
+        "spill_b": 0,
+        "g1_nonfinite": "pass",
+        "g2_repeat_guard": "pass",
+        "g3_oracle": "pass (memcmp==0 vs FP64 oracle)",
+        "g4_fp32_accum": "pass (2^20 cancellation + planted controls)",
+        "g5_hw": "pass"
+      }
+    ],
+    "final_zebin_digests": {
+      "dflash2_kernels": "d97417102f0bc7aa2929b15fbc7a1235f671536f977700a1b0be0e4f3c80d480",
+      "glimmer_attn": "945c565b0b82608082368a04c870eec036480251a6b06cfdd64642c27138dfd6",
+      "glimmer_seams": "45787a209a409c5554949597ed163b1f08a37d36f711380088b06b4b136a0959",
+      "lm_head": "dfa3587d64ffe51cbdc34cd22b84c1fc1b99dd1be3424c153ef8445cd83a824c"
+    },
+    "pos2048_drafter_ms": {
+      "propose_gpu_ms": 5.245,
+      "dpas_attn_plus_merge_ms": 0.393
+    },
+    "p1_5_per_channel_active_neginf": "pass (all-NaN, 1-NaN-channel, 0-NaN-finite-V, all-keys--Inf on fringe & interior across splitkv/_round/_pair, 0 B spill)",
+    "p1_6_stacked_s8_g1_oracle": "FP64 double",
+    "p2_3_unreadable_disk_preserve": "pass (IoError preserves complete disk prediction)",
+    "p2_4_butterfly_stride_order": "8,4,2,1 (exact Xe2 SIMD16 sub_group_reduce_add) + raw S1-A slice membership"
+  }
+}
