@@ -1,4 +1,4 @@
-"""Validate ce-verify run files and emit one deterministic P3.4 JSON receipt."""
+"""Validate arclight-verify run files and emit one deterministic P3.4 JSON receipt."""
 import hashlib
 import json
 import re
@@ -33,7 +33,7 @@ def modules(preset):
     cache = (build / "CMakeCache.txt").read_text()
     enabled = int(preset == "diagnostic")
     require(f"CE_ENABLE_TELEMETRY:BOOL={enabled}" in cache, "unexpected telemetry flag")
-    symbols = subprocess.check_output(["nm", "-C", build / "ce-verify"], text=True)
+    symbols = subprocess.check_output(["nm", "-C", build / "arclight-verify"], text=True)
     for name in ("ce::shootout(", "ce::replay_abc(", "ce::GlimmerRunner::captures()"):
         require((name in symbols) == enabled, f"{preset}: {name}")
     result = {}
@@ -172,7 +172,7 @@ def main():
     receipt = dict(schema="ce.p3.4.v1", host=socket.gethostname(), gpu="Arc Pro B70 / BMG-G31",
         tokenizer_sha256=tokenizer.pop(), official_int4=dict(path=str(qat), present=qat.is_dir(),
             status="measured" if "qat" in weights else "not on disk" if not qat.is_dir() else "not run",
-            option="ce-verify --shootout --qat <dir> --reference <gold> --output <new_dir>"),
+            option="arclight-verify --shootout --qat <dir> --reference <gold> --output <new_dir>"),
         method=dict(template="Low, current date omitted, generation prompt, no second BOS",
             quality="KL(reference || candidate) and candidate minus reference NLL in nats over 202048 softcapped logits. Reference greedy prefixes. Top-5 is intersection / 5.",
             parity="Independent 32-ID greedy continuations. SHA-256 of uint32 LE. Zero-based first_diff, null if identical. NIAH comparisons cover only the first ID.",

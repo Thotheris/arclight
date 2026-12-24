@@ -516,6 +516,20 @@ void protocol(Client c) {
     auto result = c.wire(
         chunks + "\r\nA;ext=ok\r\n{\"prompt\":\r\nd\r\n\"raw prompt\"}\r\n0\r\nX-Test: done\r\n\r\n", 200);
     CHECK(choice(result.parse()).at("text").str() == "raw \"text\"\n");
+    auto chunked_ok = [&](View first_chunk) {
+        auto response = c.wire(chunks + "\r\n" + std::string(first_chunk) +
+                                   "\r\n{\"prompt\":\r\nd\r\n\"raw prompt\"}\r\n0\r\n\r\n",
+                               200);
+        CHECK(choice(response.parse()).at("text").str() == "raw \"text\"\n");
+    };
+    chunked_ok("A ; ext = ok");
+    chunked_ok("A\t;\text\t=\tok");
+    chunked_ok("A ; ext = \"ok ; value\"");
+    chunked_ok("A ; a = b ; c = \"d\" ; flag");
+    c.wire(chunks + "\r\nA \r\n{\"prompt\":\r\nd\r\n\"raw prompt\"}\r\n0\r\n\r\n", 400);
+    c.wire(chunks + "\r\nA\t\r\n{\"prompt\":\r\nd\r\n\"raw prompt\"}\r\n0\r\n\r\n", 400);
+    c.wire(chunks + "\r\nA ;\r\n{\"prompt\":\r\nd\r\n\"raw prompt\"}\r\n0\r\n\r\n", 400);
+    c.wire(chunks + "\r\nA ;ext=\"unterminated\r\n{\"prompt\":\r\nd\r\n\"raw prompt\"}\r\n0\r\n\r\n", 400);
     c.wire(chunks + "\r\nZ\r\n", 400);
     c.wire(chunks + "\r\n1\r\nxZZ", 400);
     c.wire(chunks + "Content-Length: 0\r\n\r\n", 400);
@@ -550,7 +564,7 @@ struct MockBatchBackend final : ISchedulerBackend {
     std::vector<uint64_t> released;
     std::vector<int> timeline; // positive prefill, negative decode
     std::binary_semaphore entered{0}, proceed{0};
-    bool pause = true, reject = false, pause_batch = false;
+    bool pause = true, reject = false, pause_batch = false, fail_decode = false;
     unsigned peak = 0, largest_batch = 0, singles = 0;
     unsigned max_resident = 8, attempts = 0;
     std::thread::id owner;
@@ -595,6 +609,11 @@ struct MockBatchBackend final : ISchedulerBackend {
     }
     SlotStepOutcome draw(SlotHandle h) {
         timeline.push_back(-int(h.id));
+        if (fail_decode) {
+            SlotStepOutcome out;
+            out.failed = true;
+            return out;
+        }
         return {{int32_t(slots.at(h.id).next++)}};
     }
     std::vector<SlotStepOutcome> step_batch(std::span<const SlotHandle> group,
@@ -755,6 +774,16 @@ void scheduler_concurrency() {
     Scheduler oom(denied, cfg);
     auto result = oom.run(req, {}, {});
     CHECK(!result && result.error().code == ErrorCode::OutOfMemory);
+    // A failed slot step without an error must fail closed and release the slot.
+    MockBatchBackend failing;
+    failing.pause = false;
+    failing.fail_decode = true;
+    Scheduler broken(failing, SchedulerConfig{1, 512, 1, 23, true});
+    auto failure = broken.run(req, {}, {});
+    CHECK(!failure && failure.error().code == ErrorCode::InternalError);
+    CHECK(failing.slots.empty() && failing.released.size() == 1);
+    broken.shutdown();
+    CHECK(!broken.stats().active_requests && !broken.stats().queued_requests);
 }
 
 void dynamic_prefill_chunk() {
@@ -1125,6 +1154,10 @@ int main() {
     CHECK(partial.push("O", true) == "STO" && !partial.stopped);
     StopBuffer first(stops);
     CHECK(first.push("STOP hidden", true).empty() && first.stopped);
+    const std::array<std::string, 1> stop_ab{"ab"};
+    StopBuffer shrunk(stop_ab);
+    CHECK(shrunk.push("ba", false) == "b" && shrunk.push("ab", false) == "a" && shrunk.stopped);
+    CHECK(shrunk.push("", false).empty() && shrunk.push("xyz", true).empty());
     Mock mock;
     mock.config.model.checkpoint_path = "/models/checkpoint/";
     CHECK(mock.config.model_id() == "checkpoint");

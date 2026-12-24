@@ -10,7 +10,7 @@ using namespace ce::contract;
 using namespace ce::xpu;
 using Words = std::vector<uint32_t>;
 
-// Exercise the same AOT bytes as ce-bench. Only these small contract fixtures
+// Exercise the same AOT bytes as arclight-bench. Only these small contract fixtures
 // use shared USM so both guard bands and every input byte are observable.
 template <class Bind>
 Words guarded(const Device &d, const Words &input, size_t count, Bind bind, bool counter = false) {

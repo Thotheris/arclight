@@ -68,7 +68,7 @@ def main():
     require(blobs == binaries(diagnostic), "zebin mismatch")
     symbols, binaries_sha = {}, {}
     for build in [release, diagnostic]:
-        for name in ["ce-serve", "ce-verify"]:
+        for name in ["arclight-serve", "arclight-verify"]:
             path = build / name
             binaries_sha[str(path)] = digest(path.read_bytes())
             output = subprocess.check_output(["nm", "-C", path], text=True)

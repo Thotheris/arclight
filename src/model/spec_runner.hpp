@@ -88,7 +88,7 @@ class SpecRunner {
     void verify();
     VerifiedPath commit(uint32_t remaining);
 #if CE_ENABLE_TELEMETRY
-    // Read-only diagnostic access for ce-profile-track0. Compiled out in release.
+    // Read-only diagnostic access for arclight-profile-track0. Compiled out in release.
     const DFlash2Drafter &debug_drafter() const { return drafter; }
     const WideTreePlan *debug_tree() const { return proposal.plan(); }
     VerifiedPath debug_accepted() const { return accepted; }

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(custom_engine VERSION 0.1.0 LANGUAGES CXX)
+project(arclight VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -52,10 +52,10 @@ add_library(ce_xpu STATIC
 target_include_directories(ce_xpu PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(ce_xpu PUBLIC ce_contracts PRIVATE ce_warnings ${CMAKE_DL_LIBS})
 
-add_executable(ce-inspect
+add_executable(arclight-inspect
     apps/inspect/main.cpp
 )
-target_link_libraries(ce-inspect PRIVATE ce_core ce_quant ce_xpu ce_warnings)
+target_link_libraries(arclight-inspect PRIVATE ce_core ce_quant ce_xpu ce_warnings)
 
 include(cmake/ce_ocloc.cmake)
 find_package(Threads REQUIRED)
@@ -120,20 +120,20 @@ if(BUILD_TESTING)
 endif()
 
 if(CE_HAS_OCLOC)
-    add_executable(ce-bench apps/bench/microbench.cpp apps/bench/bench_phase2.cpp)
-    target_include_directories(ce-bench PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
-    target_link_libraries(ce-bench PRIVATE ce_xpu ce_warnings Threads::Threads)
-    ce_add_ocloc_kernel(TARGET ce-bench SOURCE src/kernels/opencl/microbench.cl
+    add_executable(arclight-bench apps/bench/microbench.cpp apps/bench/bench_phase2.cpp)
+    target_include_directories(arclight-bench PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+    target_link_libraries(arclight-bench PRIVATE ce_xpu ce_warnings Threads::Threads)
+    ce_add_ocloc_kernel(TARGET arclight-bench SOURCE src/kernels/opencl/microbench.cl
         HEADER_OUT microbench.hpp SYMBOL microbench GRF_MODE 128)
     # LSC overrides are module-wide. Keep them away from compute and GEMM.
     foreach(mode IN ITEMS 1 5)
-        ce_add_ocloc_kernel(TARGET ce-bench SOURCE src/kernels/opencl/microbench.cl
+        ce_add_ocloc_kernel(TARGET arclight-bench SOURCE src/kernels/opencl/microbench.cl
             HEADER_OUT micro_lsc${mode}.hpp SYMBOL micro_lsc${mode} GRF_MODE 128
             EXTRA_OPTIONS "-DSTREAM_ONLY -igc_opts 'LscLoadCacheControlOverride=${mode}'")
     endforeach()
     if(BUILD_TESTING)
         add_executable(test_micro_b70 tests/contract/test_micro_b70.cpp)
-        add_dependencies(test_micro_b70 ce-bench)
+        add_dependencies(test_micro_b70 arclight-bench)
         target_include_directories(test_micro_b70 PRIVATE tests apps/bench "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(test_micro_b70 PRIVATE ce_xpu ce_warnings)
         add_test(NAME test_micro_b70 COMMAND test_micro_b70)
@@ -142,7 +142,7 @@ endif()
 
 if(CE_HAS_OCLOC)
     target_sources(ce_quant PRIVATE src/quant/qat_backend.cpp src/quant/exl3_backend.cpp)
-    target_link_libraries(ce-bench PRIVATE ce_quant)
+    target_link_libraries(arclight-bench PRIVATE ce_quant)
     # Compile a single prefill variant. Decode modules and dispatch stay identical.
     set(CE_QAT_TILE B1a CACHE STRING "QAT prefill: B1a (64x256 A), B1b (64x256 A+B), B2 (128x128 A+B)")
     set_property(CACHE CE_QAT_TILE PROPERTY STRINGS B1a B1b B2)
@@ -164,7 +164,7 @@ if(CE_HAS_OCLOC)
         string(APPEND qat_options " -DCE_QAT_SQUARE=1")
         target_compile_definitions(ce_quant PUBLIC CE_QAT_SQUARE=1)
     endif()
-    target_compile_definitions(ce-bench PRIVATE CE_QAT_TILE="${CE_QAT_TILE}"
+    target_compile_definitions(arclight-bench PRIVATE CE_QAT_TILE="${CE_QAT_TILE}"
         CE_QAT_INTERLEAVE=$<BOOL:${CE_QAT_INTERLEAVE}> CE_QAT_PREFETCH=$<BOOL:${CE_QAT_PREFETCH}>)
     ce_add_ocloc_kernel(TARGET ce_quant SOURCE src/kernels/opencl/qat_gemm.cl
         HEADER_OUT qat_gemm.hpp SYMBOL qat_gemm GRF_MODE 256 EXTRA_OPTIONS "${qat_options}")
@@ -193,7 +193,7 @@ if(CE_HAS_OCLOC)
         add_test(NAME test_exl3_b70 COMMAND test_exl3_b70)
 
         add_executable(test_qat_b70 tests/contract/test_qat_b70.cpp)
-        add_dependencies(test_qat_b70 ce-bench)
+        add_dependencies(test_qat_b70 arclight-bench)
         target_include_directories(test_qat_b70 PRIVATE tests apps/bench "${CMAKE_CURRENT_BINARY_DIR}")
         target_link_libraries(test_qat_b70 PRIVATE ce_quant ce_warnings Threads::Threads)
         ce_add_ocloc_kernel(TARGET test_qat_b70 SOURCE src/kernels/opencl/qat_gemv.cl
@@ -255,25 +255,25 @@ endif()
 
 if(CE_HAS_OCLOC)
     find_package(OpenSSL REQUIRED COMPONENTS Crypto)
-    add_executable(ce-serve apps/serve/main.cpp src/serve/engine_adapter.cpp)
-    target_link_libraries(ce-serve PRIVATE ce_serve ce_model ce_text ce_core OpenSSL::Crypto Threads::Threads ce_warnings)
-    add_executable(ce-verify apps/verify/main.cpp apps/verify/phase5.cpp)
+    add_executable(arclight-serve apps/serve/main.cpp src/serve/engine_adapter.cpp)
+    target_link_libraries(arclight-serve PRIVATE ce_serve ce_model ce_text ce_core OpenSSL::Crypto Threads::Threads ce_warnings)
+    add_executable(arclight-verify apps/verify/main.cpp apps/verify/phase5.cpp)
     if(BUILD_TESTING)
         add_executable(trace_production tests/contract/trace_production.cpp)
         target_link_libraries(trace_production PRIVATE ce_model ce_text ce_warnings Threads::Threads)
     endif()
-    target_link_libraries(ce-verify PRIVATE ce_model ce_text ce_warnings OpenSSL::Crypto Threads::Threads)
+    target_link_libraries(arclight-verify PRIVATE ce_model ce_text ce_warnings OpenSSL::Crypto Threads::Threads)
     if(CE_ENABLE_TELEMETRY)
         # Compile the GPU recorder once with the runner. Host-only tests
         # compile the same source without the Level Zero ring implementation.
         target_compile_definitions(ce_model PUBLIC CE_TELEMETRY_GPU)
         target_sources(ce_model PRIVATE src/telemetry/tap_recorder.cpp src/telemetry/live_tap.cpp)
         target_link_libraries(ce_model PRIVATE Threads::Threads)
-        target_sources(ce-verify PRIVATE apps/verify/phase6.cpp apps/verify/tap_bcs.cpp
+        target_sources(arclight-verify PRIVATE apps/verify/phase6.cpp apps/verify/tap_bcs.cpp
             src/telemetry/autobrane.cpp apps/verify/shootout.cpp src/telemetry/replay_abc.cpp src/quant/glimmer_ref.cpp)
         # Track 0 diagnostic profiler: diagnostic builds only. Never in release.
-        add_executable(ce-profile-track0 apps/verify/profile_track0.cpp)
-        target_link_libraries(ce-profile-track0 PRIVATE ce_model ce_text ce_warnings OpenSSL::Crypto Threads::Threads)
+        add_executable(arclight-profile-track0 apps/verify/profile_track0.cpp)
+        target_link_libraries(arclight-profile-track0 PRIVATE ce_model ce_text ce_warnings OpenSSL::Crypto Threads::Threads)
     endif()
 endif()
 

@@ -50,7 +50,7 @@ struct TapRecorder::Impl {
     std::atomic<bool> stopping{false};
     std::thread worker;
     int listener = -1, file = -1;
-    bool bound = false;
+    bool bound = false, capture_enabled = false;
     uint64_t file_bytes = 0;
     std::array<pollfd, 8> clients{};
 #ifdef CE_TELEMETRY_GPU
@@ -146,8 +146,29 @@ struct TapRecorder::Impl {
             addr.sun_family = AF_UNIX;
             std::memcpy(addr.sun_path, path.c_str(), path.size() + 1);
             listener = ::socket(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
-            if (listener < 0 || ::bind(listener, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) < 0)
+            if (listener < 0)
                 return io_error("tap socket bind");
+            if (::bind(listener, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) < 0) {
+                const int bind_errno = errno;
+                bool stale = false;
+                struct stat st{};
+                if (bind_errno == EADDRINUSE && ::lstat(path.c_str(), &st) == 0 && S_ISSOCK(st.st_mode)) {
+                    int probe = ::socket(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
+                    if (probe >= 0) {
+                        const int rc = ::connect(probe, reinterpret_cast<sockaddr *>(&addr), sizeof(addr));
+                        const int connect_errno = errno;
+                        ::close(probe);
+                        stale = rc < 0 && connect_errno == ECONNREFUSED;
+                    }
+                }
+                if (!stale) {
+                    errno = bind_errno;
+                    return io_error("tap socket bind");
+                }
+                if (::unlink(path.c_str()) < 0 ||
+                    ::bind(listener, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) < 0)
+                    return io_error("tap socket bind");
+            }
             bound = true;
             if (::chmod(path.c_str(), 0600) < 0 || ::listen(listener, clients.size()) < 0)
                 return io_error("tap socket listen");
@@ -160,6 +181,7 @@ struct TapRecorder::Impl {
             struct stat st{};
             if (::fstat(file, &st) < 0 || !S_ISREG(st.st_mode))
                 return Result<void>::err(ErrorCode::IoError, "TapRecorder", "expected regular capture file");
+            capture_enabled = true;
         }
         return {};
     }
@@ -257,7 +279,7 @@ struct TapRecorder::Impl {
     }
 
     void capture(const uint8_t *data, size_t size) {
-        if (size > config.max_capture_bytes - file_bytes) {
+        if (file < 0 || size > config.max_capture_bytes - file_bytes) {
             ++file_drops;
             return;
         }
@@ -306,7 +328,7 @@ struct TapRecorder::Impl {
                 std::memset(data + header_fields, 0, header_size - header_fields);
                 if (listener >= 0)
                     broadcast(data, size);
-                if (file >= 0)
+                if (capture_enabled)
                     capture(data, size);
             }
             tail.store(++seq, std::memory_order_release);

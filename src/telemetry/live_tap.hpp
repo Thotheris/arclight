@@ -3,6 +3,7 @@
 #if CE_ENABLE_TELEMETRY
 #include "telemetry/tap_recorder.hpp"
 #include "xpu/ze_memory.hpp"
+#include <atomic>
 
 namespace ce {
 // Borrowed by one serial runner. The drain thread must join before any
@@ -21,7 +22,8 @@ class LiveTap {
     ze::ZeContext &context;
     std::optional<ze::ZeBuffer> staging;
     std::array<uint64_t, 2> tickets{};
-    uint64_t submitted = 0, dropped = 0;
+    uint64_t submitted = 0;
+    std::atomic<uint64_t> dropped{0};
     TapRecorder recorder;
 };
 } // namespace ce

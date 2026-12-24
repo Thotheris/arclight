@@ -198,7 +198,9 @@ struct Scheduler::Impl {
             auto &out = outputs[i];
             try {
                 if (out.failed) {
-                    finish(r, out.error);
+                    finish(r, out.error.ok() ? Error::make(ErrorCode::InternalError, "scheduler",
+                                                          "decode step failed")
+                                             : out.error);
                     continue;
                 }
                 if (out.emitted_tokens.empty()) throw std::logic_error("empty decode step");

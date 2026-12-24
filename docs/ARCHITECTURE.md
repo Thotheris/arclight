@@ -144,7 +144,7 @@ Shallow Branch-B C++20 module tree (no monolithic `runtime.cpp`; see [ARCHITECTU
 
 ### fMRI-Inspired Observability & 5-Gate Kernel Contract
 - **`release` (`CE_ENABLE_TELEMETRY=0`) vs `diagnostic` (`CE_ENABLE_TELEMETRY=1`):** Production binaries contain zero probe arguments, branches, atomics, timestamps, or listener checks — enforced by automated `.zebin`/dispatch parity tests.
-- **3-Run A/B/C First-Fault Localization & Quality Shootout (`ce-verify`):**
+- **3-Run A/B/C First-Fault Localization & Quality Shootout (`arclight-verify`):**
   - **Run A:** Streamed on-disk BF16 Muse Glimmer 1.5 (`56G`).
   - **Run B:** Independent CPU/FP64 reference decode of the exact `FRAC_Q4_256` or `EXL3` artifact.
   - **Run C:** Live Intel B70 Level Zero kernels.

@@ -25,10 +25,10 @@
 
 | Task ID | Deliverable | Assigned Worker | Verification Gate |
 |---|---|---|---|
-| **P0.1** | *(Done — update contracts in P0.1b)* `CMakeLists.txt`, `CMakePresets.json`, `include/ce/{status,model_config,quant_backend,telemetry}.hpp` (adding `QuantFormat::FRAC_Q4_256`, `ComputeDomain::A8_W4_XMX`, wide-tree `TreePlan` up to `M=32`), `ce-inspect`, `test_contracts` | `gemini-helium` | `release` & `diagnostic` build 0 warnings, `ctest` 100% pass |
-| **P0.2** | `src/xpu/ze_loader.{h,cpp}` (`dlopen` + fail-closed symbols), `src/xpu/ze_device.{h,cpp}` (`cqg[0]`/`cqg[1]` + counter events), `src/xpu/ze_memory.{h,cpp}`, `src/core/budget.{h,cpp}`, live `ce-inspect`, `scripts/remote-b70.sh` | `gemini-helium` | `ce-inspect` enumerates BMG-G31 live on `compute-b70` (32 Xe2 cores, 128 KiB SLM, 63 L0 extensions, Sysman free VRAM + real-heap probe) |
+| **P0.1** | *(Done — update contracts in P0.1b)* `CMakeLists.txt`, `CMakePresets.json`, `include/ce/{status,model_config,quant_backend,telemetry}.hpp` (adding `QuantFormat::FRAC_Q4_256`, `ComputeDomain::A8_W4_XMX`, wide-tree `TreePlan` up to `M=32`), `arclight-inspect`, `test_contracts` | `gemini-helium` | `release` & `diagnostic` build 0 warnings, `ctest` 100% pass |
+| **P0.2** | `src/xpu/ze_loader.{h,cpp}` (`dlopen` + fail-closed symbols), `src/xpu/ze_device.{h,cpp}` (`cqg[0]`/`cqg[1]` + counter events), `src/xpu/ze_memory.{h,cpp}`, `src/core/budget.{h,cpp}`, live `arclight-inspect`, `scripts/remote-b70.sh` | `gemini-helium` | `arclight-inspect` enumerates BMG-G31 live on `compute-b70` (32 Xe2 cores, 128 KiB SLM, 63 L0 extensions, Sysman free VRAM + real-heap probe) |
 | **P0.3** | `ocloc` CMake AOT macro (`-device bmg_g31` + 0-spill parser + embed) + `src/xpu/xe2_dpas.hpp` (bit-accurate Xe2 DPAS model + 18 planted faults) + 5-Gate Contract harness (`tests/contract/`) | `gemini-helium` | All 5 gates pass on smoke kernel; all planted controls (incl. all 18 DPAS faults) **fail red** on `compute-b70` |
-| **P0.4** | `apps/bench/microbench.cpp` (`ce-bench --micro`): streaming GDDR6 BW (LSC cache-hint sweep), `dp4a`, `dpas.s8.s4` vs `dpas.s8.s8` vs `dpas.f16` across `M ∈ {1, 8, 15, 16, 17, 23, 24, 25, 31, 32, 33, 64, 512}`, L0 immediate vs record/replay latency | `gemini-helium` | Confirm empirical `~540 GB/s`, `~279 TOPS` INT8, exact `M=16..32` XMX tiling cliff-free behavior, saved to `docs/benchmarks/p0-roofline.json` |
+| **P0.4** | `apps/bench/microbench.cpp` (`arclight-bench --micro`): streaming GDDR6 BW (LSC cache-hint sweep), `dp4a`, `dpas.s8.s4` vs `dpas.s8.s8` vs `dpas.f16` across `M ∈ {1, 8, 15, 16, 17, 23, 24, 25, 31, 32, 33, 64, 512}`, L0 immediate vs record/replay latency | `gemini-helium` | Confirm empirical `~540 GB/s`, `~279 TOPS` INT8, exact `M=16..32` XMX tiling cliff-free behavior, saved to `docs/benchmarks/p0-roofline.json` |
 
 ---
 
@@ -38,7 +38,7 @@
 
 | Task ID | Deliverable | Assigned Worker | Verification Gate |
 |---|---|---|---|
-| **P1.1** | `src/core/safetensors.{h,cpp}` (~160 LOC mmap + `MADV_DONTNEED`), `src/core/manifest.{h,cpp}`, `src/core/qat_reader.{h,cpp}` (`meta-models/Muse-Glimmer-1.5-30B-INT4` `FRAC_Q4_256`, verifying `low_nibble_even_col`, `gs=256`, `scale`/`offset`, `qat_quantization_spec.json`), `src/core/exl3_reader.{h,cpp}` (per-tensor `bits`/half-bit/`mul1`/`mcg`/`3INST`/`suh`/`svh`) | `gemini-helium` | `ce-inspect` parses on-disk `BF16`, `exl3-4.0bpw`, `exl3-5.0bpw`, `assistant-shark`, and Meta `INT4` + `DBlaze-P8` (once downloaded) with byte-exact census |
+| **P1.1** | `src/core/safetensors.{h,cpp}` (~160 LOC mmap + `MADV_DONTNEED`), `src/core/manifest.{h,cpp}`, `src/core/qat_reader.{h,cpp}` (`meta-models/Muse-Glimmer-1.5-30B-INT4` `FRAC_Q4_256`, verifying `low_nibble_even_col`, `gs=256`, `scale`/`offset`, `qat_quantization_spec.json`), `src/core/exl3_reader.{h,cpp}` (per-tensor `bits`/half-bit/`mul1`/`mcg`/`3INST`/`suh`/`svh`) | `gemini-helium` | `arclight-inspect` parses on-disk `BF16`, `exl3-4.0bpw`, `exl3-5.0bpw`, `assistant-shark`, and Meta `INT4` + `DBlaze-P8` (once downloaded) with byte-exact census |
 | **P1.2** | `src/quant/ref_cpu.{h,cpp}`: bit-exact independent CPU/FP64 reference decoders for `FRAC_Q4_256` (`(q+o)*s` AND exact algebraic split `((q-8)+(o+8))*s`), `EXL3` (`mul1`/`mcg`/`3INST` + half-bits `1.5/2.5/3.5`), and `BF16` | `gemini-helium` | Algebraic split matches naive `(q+o)*s` to FP32 tolerance; EXL3 reference matches ExLlamaV3 vectors bit-exact |
 | **P1.3** | `src/text/tokenizer.{h,cpp}` (ByteLevel BPE, `202,048` vocab, Llama-3/4 regex) + `src/text/chat_template.{h,cpp}` (`to=self`/`to=user`, `<atem:function_calls>`, `Reasoning strength: {8|32|256|512}`) | `gemini-helium` | 100% token-ID parity vs HuggingFace `tokenizer.json` across 50 diverse prompts (code, tools, unicode, special tokens, escaping) |
 
@@ -65,7 +65,7 @@
 |---|---|---|---|
 | **P3.1** | `src/kernels/opencl/glimmer_seams.cl` (all 3 RMSNorm variants, QAT fused `pair_norm+prequant` / `gate+unrot128+prequant` / `swiglu+prequant`, EXL3's 3 fused Hadamard seams) + `src/kernels/opencl/lm_head.cl` (scale `0.19611613513818404` + `20*tanh` + on-device argmax/top-64) | `gemini-helium` | 5-Gate Contract passes; fused seams match unfused baseline to 0-ULP / calibrated FP32 bound |
 | **P3.2** | `src/model/kv_cache.{h,cpp}` (39× fixed 2,048-tok BF16 SWA rings + 13× elastic Global NoPE supporting **BF16, INT8, `Q4_g64` `H_128·D` rotated, and Meta `Q4_gs32`**) + `src/kernels/opencl/glimmer_attn.cl` (16:1 GQA, SIMD16 intra-lane NeoX RoPE, `qk_scale_factor=3.87`, sigmoid gate, `S = K·Qᵀ` DPAS FA2 + split-K tail parallelism + 32-bit `tree_ancm` mask support) | `gemini-helium` | Exact match vs FP32 reference across `T ∈ {1, 2047, 2048, 2049, 4097, 32768}` (incl. SWA wrap, NoPE global, tree mask `W=15/23`, and `kv_compact`) |
-| **P3.3** | `src/model/glimmer_weights.{h,cpp}`, `src/core/scratch.{h,cpp}`, `src/model/glimmer_runner.{h,cpp}`, `src/telemetry/replay_abc.{h,cpp}`, `apps/verify/main.cpp` (`ce-verify`) | `gemini-helium` | **A/B/C Exactness Gate:** Run C vs Run B exact per-layer parity + KL ≈ 0 for both `FRAC_Q4_256` and `EXL3`; planted faults localized to exact first op |
+| **P3.3** | `src/model/glimmer_weights.{h,cpp}`, `src/core/scratch.{h,cpp}`, `src/model/glimmer_runner.{h,cpp}`, `src/telemetry/replay_abc.{h,cpp}`, `apps/verify/main.cpp` (`arclight-verify`) | `gemini-helium` | **A/B/C Exactness Gate:** Run C vs Run B exact per-layer parity + KL ≈ 0 for both `FRAC_Q4_256` and `EXL3`; planted faults localized to exact first op |
 | **P3.4** | **Decisive Quality Shootout + Audit:** Run matched prompts (coding, math, prose, tool calling, 128K NIAH) comparing **Run A (on-disk BF16)** vs **Meta INT4 QAT** vs **EXL3 4.0 / 5.0 / 6.0**, and **`Q4_g64` rotated KV vs `Q4_gs32` KV**; full code & zero-cost build audit | `gemini-helium` (runs) + `codex/gpt-6.3-astra` High (audit) | Published shootout receipt in `docs/benchmarks/p3-quality-shootout.json`; `release` vs `diagnostic(Production)` `.zebin`/dispatch parity confirmed |
 
 ---
@@ -95,13 +95,13 @@
 
 ## Phase 6 — fMRI Observability, Frozen BF16 Autobrane & Production Serving
 
-**Goal:** Ship the complete `ce-serve` production server and zero-cost `diagnostic` fMRI observability suite.
+**Goal:** Ship the complete `arclight-serve` production server and zero-cost `diagnostic` fMRI observability suite.
 
 | Task ID | Deliverable | Assigned Worker | Verification Gate |
 |---|---|---|---|
 | **P6.1** | `src/telemetry/autobrane.{h,cpp}` (frozen BF16 bank across `0..51`, native `Δij`, `mNN@25`, CKA, effective rank) + `src/telemetry/tap_recorder.{h,cpp}` (bounded device ring → `cqg[1]` BCS DMA → `AF_UNIX` `ITAP`/`ITOK`, drop-on-full, preset `[14, 15, 19, 51]`) | `gemini-helium` + `codex/gpt-6.3-astra` High (review) | Stalled viewer causes **0 ms** decode stall; `release` vs `diagnostic(Production)` binary parity stays green |
-| **P6.2** | `apps/serve/main.cpp` (`ce-serve`): OpenAI (`/v1/chat/completions`, `/v1/completions`, `/v1/models`), Anthropic (`/v1/messages`, `/v1/messages/count_tokens`), `/v1/decisions`, `/v1/load` & `/v1/unload` (0 B VRAM standby), asymmetric Entropy–Varentropy dynamic temperature | `gemini-helium` | Full API + `<atem:function_calls>` tool-call + `Reasoning strength` conformance; 0 B VRAM after `/v1/unload` |
-| **P6.3** | Final comparative benchmark suite (`ce-bench`) vs `xe-serve` and `B-Line` across matched prompts (coding, math, prose, chat, tools, 4K–512K) | `gemini-helium` | Published canonical JSON receipts in `docs/benchmarks/` |
+| **P6.2** | `apps/serve/main.cpp` (`arclight-serve`): OpenAI (`/v1/chat/completions`, `/v1/completions`, `/v1/models`), Anthropic (`/v1/messages`, `/v1/messages/count_tokens`), `/v1/decisions`, `/v1/load` & `/v1/unload` (0 B VRAM standby), asymmetric Entropy–Varentropy dynamic temperature | `gemini-helium` | Full API + `<atem:function_calls>` tool-call + `Reasoning strength` conformance; 0 B VRAM after `/v1/unload` |
+| **P6.3** | Final comparative benchmark suite (`arclight-bench`) vs `xe-serve` and `B-Line` across matched prompts (coding, math, prose, chat, tools, 4K–512K) | `gemini-helium` | Published canonical JSON receipts in `docs/benchmarks/` |
 
 ---
 

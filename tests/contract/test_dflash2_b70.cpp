@@ -67,6 +67,69 @@ void precision_cases(auto test) {
     throw Violation("FP32 Gumbel control insensitive");
 }
 
+void nan_guard() {
+    const float nan = std::numeric_limits<float>::quiet_NaN();
+    WideTreePlan tree;
+    tree.m = 1;
+    tree.parent[0] = -1;
+    tree.anc_mask[0] = 1;
+    tree.tokens[0] = 0;
+    TargetSampling greedy{0.f, 0, 1, {7, 11}};
+    auto throws_msg = [](std::string_view message, auto &&fn) {
+        try {
+            fn();
+        } catch (const std::invalid_argument &e) {
+            ensure(std::string_view(e.what()) == message, "unexpected sampling error");
+            return;
+        }
+        throw Violation("sampling error not raised");
+    };
+    Prediction row;
+    for (int i = 0; i < 64; ++i)
+        row.top[i] = {2.f - i * .01f, 100 + i};
+    ensure(target_draw(row, 9, greedy) == 100, "finite greedy draw");
+    Prediction sparse;
+    sparse.top[0] = {-.5f, 42};
+    ensure(target_draw(sparse, 9, greedy) == 42, "greedy ignores zero sentinel tail");
+    // Trailing NaNs are valid prefix-cache top-tail sentinels; greedy uses top[0].
+    sparse.top[63] = {nan, 0};
+    ensure(target_draw(sparse, 9, greedy) == 42, "greedy ignores NaN sentinel tail");
+    auto rejects = [&](const Prediction &p, TargetSampling s) {
+        throws_msg("NaN target logit", [&] { (void)target_draw(p, 9, s); });
+    };
+    expect_planted_control_fails("greedy NaN guard", [&] { rejects(row, greedy); });
+    Prediction bad_top;
+    bad_top.top[0] = {nan, 7};
+    rejects(bad_top, greedy);
+    throws_msg("NaN target logit",
+               [&] { (void)verify_tree_exact(tree, std::span(&bad_top, 1), 9, greedy); });
+    // Non-empty full logits must fail closed anywhere in the greedy scan.
+    std::array<float, 4> raw{1.f, -2.f, nan, 3.f};
+    Prediction with_logits;
+    with_logits.top[0] = {3.f, 3};
+    with_logits.logits.assign(raw.begin(), raw.end());
+    rejects(with_logits, greedy);
+    throws_msg("NaN target logit", [&] { (void)verify_tree_exact(tree, raw, 4, 9, greedy); });
+    with_logits.logits[2] = -2.f;
+    ensure(target_draw(with_logits, 9, greedy) == 3, "finite full logits greedy draw");
+    // Temperature > 0: bounded top-k checks only selected entries; unbounded
+    // sampling requires full logits and rejects NaNs anywhere in them.
+    TargetSampling topk{1.f, 8, .95, {7, 11}};
+    Prediction selected;
+    for (int i = 0; i < 64; ++i)
+        selected.top[i] = {1.f - i * .01f, 200 + i};
+    selected.top[8] = {nan, 999};
+    (void)target_draw(selected, 9, topk);
+    selected.top[0].value = nan;
+    rejects(selected, topk);
+    selected.top[0].value = 1.f;
+    TargetSampling unbounded{1.f, 65, .95, {7, 11}};
+    throws_msg("full logits required for unbounded sampling",
+               [&] { (void)target_draw(selected, 9, unbounded); });
+    Prediction unbounded_row = selected;
+    unbounded_row.logits = {1.f, nan, -2.f};
+    throws_msg("NaN target logit", [&] { (void)target_draw(unbounded_row, 9, unbounded); });
+}
 void verification() {
     WideTreePlan tree;
     tree.m = 4;
@@ -1559,6 +1622,7 @@ void smoke(std::shared_ptr<ZeContext> ctx, const std::filesystem::path &root, st
 
 } // namespace
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) try {
+    nan_guard();
     precision_cases([](const Prediction &, TargetSampling) {});
     verification();
     ranked_sampling();

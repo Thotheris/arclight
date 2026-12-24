@@ -6,7 +6,7 @@ root=${1:?usage: scripts/p3-shootout.sh MODEL_ROOT NEW_RUN_DIR [QAT_DIR]}
 out=${2:?missing output directory}
 m="$root/Muse-Glimmer-1.5-30B"
 q="$m-exl3-4.0bpw"
-verify=build/diagnostic/ce-verify
+verify=build/diagnostic/arclight-verify
 idle() {
     if pgrep -x xe-serve || ss -lnt | grep -E ':8000[[:space:]]' || fuser /dev/dri/renderD128; then
         echo "GPU may be in use, stopping before next run" >&2
@@ -41,7 +41,7 @@ for i in 1 2 3; do
     for preset in release diagnostic; do
         idle
         echo "Warm pass $i $preset"
-        "build/$preset/ce-verify" --generate "$q" --warmup --max-tokens 32 \
+        "build/$preset/arclight-verify" --generate "$q" --warmup --max-tokens 32 \
             --prompt 'Write a concise C++20 function to check if a number is prime.' \
             >"$out/$preset-$i.txt" 2>"$out/$preset-$i.log"
     done

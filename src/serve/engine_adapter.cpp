@@ -548,14 +548,17 @@ Result<void> ServeEngine::load(const ServeLoadRequest &req) try {
     if (!next.tap_socket.empty()) next.max_concurrent = 1;
 #endif
     auto loaded = std::make_unique<Model>(next, manifest, std::move(loader), stats, stats_mutex);
-    stats = {};
-    stats.loaded = true;
-    stats.model_id = next.model_id();
-    stats.quant_format = loaded->weights.qat ? "FRAC_Q4_256" : "EXL3";
-    stats.kv_format = m.kv_format;
-    if (loaded->backend.has_drafter()) {
-        stats.drafter_id = path(m.drafter_path).filename();
-        stats.tree_width = m.tree_width;
+    {
+        std::lock_guard guard(stats_mutex);
+        stats = {};
+        stats.loaded = true;
+        stats.model_id = next.model_id();
+        stats.quant_format = loaded->weights.qat ? "FRAC_Q4_256" : "EXL3";
+        stats.kv_format = m.kv_format;
+        if (loaded->backend.has_drafter()) {
+            stats.drafter_id = path(m.drafter_path).filename();
+            stats.tree_width = m.tree_width;
+        }
     }
     config = std::move(next);
     model = std::move(loaded);
@@ -569,7 +572,10 @@ Result<void> ServeEngine::load(const ServeLoadRequest &req) try {
 Result<void> ServeEngine::unload() {
     std::unique_lock lock(lifecycle_mutex);
     model.reset();
-    stats.loaded = false;
+    {
+        std::lock_guard guard(stats_mutex);
+        stats = {};
+    }
     return {};
 }
 ServeDecisionsSnapshot ServeEngine::decisions() const {

@@ -107,8 +107,13 @@ int32_t target_draw(const Prediction &row, uint64_t pos, const TargetSampling &o
     require(std::isfinite(s.temperature) && s.temperature >= 0 && s.top_p > 0 && s.top_p <= 1,
             "invalid target sampling");
     s.already_softcapped = true;
-    if (!s.temperature)
+    if (!s.temperature) {
+        require(!std::isnan(row.top.front().value), "NaN target logit");
+        if (!row.logits.empty())
+            for (float v : row.logits)
+                require(!std::isnan(v), "NaN target logit");
         return row.top.front().token_id;
+    }
     if (s.top_k && s.top_k <= row.top.size())
         return draw(
             s.top_k, pos, s, [&](int i) { return row.top[i].value; },

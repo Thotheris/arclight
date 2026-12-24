@@ -1,4 +1,4 @@
-// Standalone audit only. The runner and ce-verify never link the interceptors.
+// Standalone audit only. The runner and arclight-verify never link the interceptors.
 #include "model/commands.hpp"
 #include "model/glimmer_runner.hpp"
 #include "model/spec_runner.hpp"

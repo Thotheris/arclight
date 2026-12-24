@@ -226,7 +226,7 @@ std::string run(uint32_t reps, bool allow) {
 
 int main(int argc, char **argv) try {
     auto usage = [] {
-        throw std::invalid_argument("ce-bench --micro [--json PATH] [--reps N] [--allow-contended] or "
+        throw std::invalid_argument("arclight-bench --micro [--json PATH] [--reps N] [--allow-contended] or "
                                     "--phase2 [--exl3-dir PATH] [--json PATH]");
     };
     bool phase2 = argc >= 2 && std::string_view(argv[1]) == "--phase2";
@@ -271,6 +271,6 @@ int main(int argc, char **argv) try {
     std::cerr << e.format() << '\n';
     return 1;
 } catch (const std::exception &e) {
-    std::cerr << "ce-bench: " << e.what() << '\n';
+    std::cerr << "arclight-bench: " << e.what() << '\n';
     return 1;
 }

@@ -7,6 +7,22 @@ namespace {
 [[noreturn]] void invalid(std::string_view key, std::string_view msg) {
     throw Error::make(ErrorCode::IntegrityError, key, msg);
 }
+bool valid_exl3_version(std::string_view v) {
+    if (!v.starts_with("1.")) return false;
+    v.remove_prefix(2);
+    if (v.empty()) return false;
+    bool digit = false;
+    for (char c : v) {
+        if (c == '.') {
+            if (!digit) return false;
+            digit = false;
+        } else if (c >= '0' && c <= '9') {
+            digit = true;
+        } else
+            return false;
+    }
+    return digit;
+}
 const TensorView& signs(const Safetensors& files, const std::string& name, uint32_t dim) {
     auto h = files.find(name + "h");
     if (h) {
@@ -42,8 +58,9 @@ void check_storage(const Safetensors& files, const std::string& base, const json
             dims.push_back(d.u64());
         std::string_view dtype = t.dtype == "F16"   ? "torch.float16"
                                  : t.dtype == "I32" ? "torch.int32"
-                                                    : "torch.int16";
-        if (record.at("dtype").str() != dtype || dims != t.shape ||
+                                 : t.dtype == "I16" ? "torch.int16"
+                                                    : "";
+        if (dtype.empty() || record.at("dtype").str() != dtype || dims != t.shape ||
             record.at("n_bytes").u64() != t.bytes.size())
             invalid(key, "stored_tensors disagrees with header");
     }
@@ -53,7 +70,9 @@ Result<Exl3Layers> read_exl3(const std::filesystem::path& dir, const Safetensors
     auto cfg = json::read(dir / "quantization_config.json");
     if (cfg.at("quant_method").str() != "exl3")
         return Result<Exl3Layers>::err(ErrorCode::UnsupportedFormat, "quant_method", "expected exl3");
-    if (auto v = cfg.find("version"); v && !v->str().starts_with("1."))
+    auto v = cfg.find("version");
+    if (!v || !std::holds_alternative<std::string>(v->data) ||
+        !valid_exl3_version(std::get<std::string>(v->data)))
         return Result<Exl3Layers>::err(ErrorCode::UnsupportedVersion, "version", "unsupported EXL3 version");
     const auto& storage = cfg.at("tensor_storage");
     Exl3Layers out;

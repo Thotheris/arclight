@@ -393,9 +393,9 @@ def diagnostic_smoke(args, sensors, call):
     import tempfile
     from concurrent.futures import ThreadPoolExecutor
 
-    with tempfile.TemporaryDirectory(prefix="ce-serve-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="arclight-serve-") as tmp:
         endpoint = str(Path(tmp) / "live.sock")
-        command = ["build/diagnostic/ce-serve", "--start-unloaded", "--host", HOST,
+        command = ["build/diagnostic/arclight-serve", "--start-unloaded", "--host", HOST,
                    "--port", str(args.port), "--tap-socket", endpoint,
                    "--checkpoint", str(args.models / "Muse-Glimmer-1.5-30B-exl3-5.0bpw"),
                    "--kv", "q4_gs32", "--prefix-ram-gb", "0", "--prefix-spill-dir", tmp]
@@ -458,7 +458,7 @@ def main():
     mode.add_argument("--reverse-order", action="store_true", help="T=1 cold, T=0 warm, then serial parity")
     args = parser.parse_args()
     check(1024 <= args.port <= 65535 and args.port != 8000, "choose a temporary test port")
-    command = ["build/release/ce-serve", "--start-unloaded", "--host", HOST, "--port", str(args.port),
+    command = ["build/release/arclight-serve", "--start-unloaded", "--host", HOST, "--port", str(args.port),
                "--checkpoint", str(args.models / "Muse-Glimmer-1.5-30B-INT4"),
                "--drafter", str(args.models / "DBlaze-P8"), "--tree-width", "23", "--tree-temp", "1.4",
                "--kv", "q4_g64", "--prefix-ram-gb", "6", "--suffix-copy"]
@@ -479,7 +479,7 @@ def main():
     server = subprocess.Popen(command, stdout=sys.stderr)
     try:
         for _ in range(200):
-            check(server.poll() is None, "ce-serve exited during startup")
+            check(server.poll() is None, "arclight-serve exited during startup")
             try:
                 call("/health")
                 break
@@ -500,12 +500,12 @@ def main():
             server.kill()
             server.wait()
             raise
-        log("ce-serve exit", server.returncode, "Sysman bytes after exit", sensors.vram())
+        log("arclight-serve exit", server.returncode, "Sysman bytes after exit", sensors.vram())
     idle(args.port)
     result.update(command=command, server_exit=server.returncode,
                   before_start_bytes=baseline, after_exit_bytes=sensors.vram())
     print(json.dumps(result, indent=2, allow_nan=False))
-    check(server.returncode == 0, "ce-serve did not exit cleanly")
+    check(server.returncode == 0, "arclight-serve did not exit cleanly")
     if not args.reverse_order:
         check(result["standby"]["standby_delta_bytes"] <= 0, "Sysman did not return to idle")
 

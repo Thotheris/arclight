@@ -14,14 +14,19 @@ class StopBuffer {
     explicit StopBuffer(std::span<const std::string> sequences) : stops(sequences) {}
     bool stopped = false;
     std::string push(std::string piece, bool final) {
+        if (stopped) return {};
         if (stops.empty()) return piece;
         pending += piece;
         auto end = std::string::npos;
-        for (const auto &stop : stops)
+        for (const auto &stop : stops) {
+            if (stop.empty()) continue;
             end = std::min(end, pending.find(stop));
+        }
         if (end != std::string::npos) {
             stopped = true;
-            return pending.substr(0, end);
+            auto out = pending.substr(0, end);
+            pending.clear();
+            return out;
         }
         size_t cut = pending.size();
         if (!final)

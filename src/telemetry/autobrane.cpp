@@ -75,7 +75,8 @@ double dot(const float *x, const float *y, size_t d) {
 double cosine(double xy, double xx, double yy) {
     if (!xx || !yy)
         return double(!xx && !yy);
-    return std::clamp(xy / std::sqrt(xx * yy), -1.0, 1.0);
+    // Divide in two steps so xx * yy cannot overflow or underflow double.
+    return std::clamp((xy / std::sqrt(xx)) / std::sqrt(yy), -1.0, 1.0);
 }
 
 Matrix gram(const AutobraneLayerBank &l) {
@@ -202,11 +203,22 @@ LayerDriftMetrics measure(const AutobraneLayerBank &a, const AutobraneLayerBank 
 
     center(x, n);
     center(y, n);
+    auto max_abs = [](const Matrix &matrix) {
+        double scale = 0;
+        for (double v : matrix)
+            scale = std::max(scale, std::abs(v));
+        return scale;
+    };
+    // Normalize each centered matrix before squaring so extreme finite
+    // activations cannot overflow or underflow the Frobenius norms.
+    const double sx = max_abs(x), sy = max_abs(y);
     double xx = 0, xy = 0, yy = 0;
     for (size_t i = 0; i < x.size(); ++i) {
-        xx += x[i] * x[i];
-        xy += x[i] * y[i];
-        yy += y[i] * y[i];
+        double a = sx ? x[i] / sx : 0.0;
+        double b = sy ? y[i] / sy : 0.0;
+        xx += a * a;
+        xy += a * b;
+        yy += b * b;
     }
     m.linear_cka = cosine(xy, xx, yy);
     m.ref_effective_rank = effective_rank(x, n);

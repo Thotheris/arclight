@@ -52,7 +52,7 @@ The [capacity test](docs/benchmarks/p5-longctx-prefix.md) filled all reserved KV
 
 ## Run Arclight
 
-Build on a B70 host with a C++20 compiler, CMake 3.25 or newer, Ninja and `ocloc`. Without `ocloc`, the build supports host tests and skips `ce-serve`.
+Build on a B70 host with a C++20 compiler, CMake 3.25 or newer, Ninja and `ocloc`. Without `ocloc`, the build supports host tests and skips `arclight-serve`.
 
 ```bash
 cmake --preset release
@@ -63,7 +63,7 @@ ctest --preset release
 Set `CHECKPOINT` to the local Glimmer model directory and `DRAFTER` to a compatible DFlash-2 checkpoint directory. Check that the GPU and port 8000 are free before starting the server.
 
 ```bash
-build/release/ce-serve --checkpoint "$CHECKPOINT" --drafter "$DRAFTER" \
+build/release/arclight-serve --checkpoint "$CHECKPOINT" --drafter "$DRAFTER" \
   --served-model-name glimmer --host 127.0.0.1 --port 8000 \
   --kv q4_g64 --tree-width 23 --suffix-copy --prefix-ram-gb 6
 ```

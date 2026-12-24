@@ -208,7 +208,7 @@ int main(int argc, char** argv) {
         if (arg == "--live") live = true;
         else if (arg == "--probe-heap") probe = true;
         else {
-            std::cerr << "Usage: ce-inspect [--live [--probe-heap] | --checkpoint <dir>]\n";
+            std::cerr << "Usage: arclight-inspect [--live [--probe-heap] | --checkpoint <dir>]\n";
             return 2;
         }
     }
@@ -219,7 +219,7 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    std::cout << "ce-inspect (Phase 0.1 — backend-free contracts)\n";
+    std::cout << "arclight-inspect (Phase 0.1 — backend-free contracts)\n";
     std::cout << "Build mode: " << (ce::kTelemetryCompiledIn ? "diagnostic" : "release")
               << " (CE_ENABLE_TELEMETRY=" << (ce::kTelemetryCompiledIn ? 1 : 0) << ")\n";
     std::cout << "Default live tap blocks: [";

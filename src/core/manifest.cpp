@@ -121,12 +121,15 @@ Result<Manifest> Manifest::open(const std::filesystem::path& dir) try {
     bool exl = std::filesystem::exists(dir / "quantization_config.json");
     if (exl && qat) invalid("checkpoint", "conflicting formats");
     // DBlaze-P8 explicitly stores null here for its dense BF16 export.
-    if (const auto* quant = config.find("quantization_config");
-        quant && !std::holds_alternative<std::nullptr_t>(quant->data)) {
-        if ((!qat && !exl) || quant->at("quant_method").str() != (qat ? "fractional_q4" : "exl3"))
-            invalid("quant_method", "inconsistent quantization format");
-        if (qat && (quant->at("group_size").u64() != 256 || quant->at("bits").u64() != 4))
-            invalid("quantization_config", "inconsistent QAT geometry");
+    if (const auto* quant = config.find("quantization_config")) {
+        if (std::holds_alternative<std::nullptr_t>(quant->data)) {
+            if (qat || exl) invalid("quantization_config", "inconsistent quantization format");
+        } else {
+            if ((!qat && !exl) || quant->at("quant_method").str() != (qat ? "fractional_q4" : "exl3"))
+                invalid("quant_method", "inconsistent quantization format");
+            if (qat && (quant->at("group_size").u64() != 256 || quant->at("bits").u64() != 4))
+                invalid("quantization_config", "inconsistent QAT geometry");
+        }
     }
     if (qat) {
         auto layers = read_qat(dir, *files);

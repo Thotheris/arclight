@@ -390,26 +390,49 @@ bool named_tag(View &s, View prefix, std::string &name) {
 bool parse_atem(View s, View recipient, AssistantOutput &output) {
     constexpr View close = "</atem:parameter>";
     if (!consume(s, "<atem:function_calls>")) return false;
+    const View base = s;
+    const size_t n = base.size() + 1;
+    std::vector<char> failed_calls(n, 0), failed_params(n, 0);
     std::vector<ToolCall> calls;
-    for (;;) {
-        s = left_trim(s);
-        if (consume(s, "</atem:function_calls>")) break;
-        ToolCall call;
-        if (!named_tag(s, "<atem:invoke name=\"", call.name)) return false;
-        if (!recipient.empty() && recipient != "tool" && call.name != recipient) return false;
-        for (;;) {
-            s = left_trim(s);
-            if (consume(s, "</atem:invoke>")) break;
+    auto offset = [&](View v) { return base.size() - v.size(); };
+    auto parse = [&](auto &self, View t, bool in_invoke, ToolCall *call) -> bool {
+        View u = left_trim(t);
+        size_t pos = offset(u);
+        auto &failed = in_invoke ? failed_params[pos] : failed_calls[pos];
+        if (failed) return false;
+        bool ok = false;
+        if (!in_invoke) {
+            if (consume(u, "</atem:function_calls>")) {
+                ok = !calls.empty() && left_trim(u).empty();
+            } else {
+                ToolCall next;
+                ok = named_tag(u, "<atem:invoke name=\"", next.name) &&
+                     (recipient.empty() || recipient == "tool" || next.name == recipient) &&
+                     self(self, u, true, &next);
+            }
+        } else if (consume(u, "</atem:invoke>")) {
+            calls.push_back(*call);
+            ok = self(self, u, false, nullptr);
+            if (!ok) calls.pop_back();
+        } else {
             std::string key;
-            if (!named_tag(s, "<atem:parameter name=\"", key)) return false;
-            auto pos = s.find(close);
-            if (pos == View::npos) return false;
-            call.arguments.emplace_back(std::move(key), std::string(s.substr(0, pos)));
-            s.remove_prefix(pos + close.size());
+            if (named_tag(u, "<atem:parameter name=\"", key)) {
+                View body = u;
+                for (auto at = body.find(close); at != View::npos;
+                     at = body.find(close, at + close.size())) {
+                    call->arguments.emplace_back(key, std::string(body.substr(0, at)));
+                    if (self(self, body.substr(at + close.size()), true, call)) {
+                        ok = true;
+                        break;
+                    }
+                    call->arguments.pop_back();
+                }
+            }
         }
-        calls.push_back(std::move(call));
-    }
-    if (calls.empty() || !left_trim(s).empty()) return false;
+        if (!ok) failed = 1;
+        return ok;
+    };
+    if (!parse(parse, base, false, nullptr)) return false;
     for (auto &call : calls)
         output.tool_calls.push_back(std::move(call));
     return true;

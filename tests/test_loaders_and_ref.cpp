@@ -7,6 +7,7 @@
 #include <cstring>
 #include <iostream>
 #include <random>
+#include <span>
 #include <stdexcept>
 #include <unistd.h>
 
@@ -360,6 +361,113 @@ void real_models(const fs::path& root) {
         CHECK(std::isfinite(rms) && rms > 0 && std::abs(rms - model.rms) < 1e-12);
     }
 }
+
+void exl3_edge_test() {
+    TempDir tmp;
+    Fixture f;
+    f.add("w.trellis", "I16", "8,8,16", std::string(8 * 8 * 16 * 2, '\0'));
+    f.add("w.su", "I16", "8", std::string(8 * 2, '\0'));
+    f.add("w.sv", "I16", "8", std::string(8 * 2, '\0'));
+    f.add("w.extra", "BF16", "2", std::string(2 * 2, '\0'));
+    f.save(tmp.path);
+    auto files = Safetensors::open(tmp.path);
+    CHECK(files);
+    auto cfg_path = tmp.path / "quantization_config.json";
+    auto write_cfg = [&](std::string_view version, std::string_view extra) {
+        std::string cfg = R"({"quant_method":"exl3")";
+        if (!version.empty()) cfg += ",\"version\":\"" + std::string(version) + "\"";
+        cfg += R"(,"tensor_storage":{"w":{"quant_format":"exl3","bits_per_weight":1.0)";
+        cfg += extra;
+        cfg += "}}}";
+        std::ofstream(cfg_path) << cfg;
+    };
+    for (std::string_view version : {"1.0", "1.7.4"}) {
+        write_cfg(version, "");
+        auto layers = read_exl3(tmp.path, *files);
+        CHECK(layers && layers->size() == 1);
+    }
+    write_cfg("1.7.4",
+              R"(,"stored_tensors":{"w.trellis":{"dtype":"torch.int16","shape":[8,8,16],"n_bytes":2048}})");
+    {
+        auto layers = read_exl3(tmp.path, *files);
+        CHECK(layers && layers->size() == 1);
+    }
+    for (std::string_view version : {"", "1.", "1.evil", "1..2", "1.7.4.", "2.0.0"}) {
+        write_cfg(version, "");
+        auto r = read_exl3(tmp.path, *files);
+        CHECK(!r && r.error().code == ErrorCode::UnsupportedVersion && r.error().field == "version");
+    }
+    write_cfg("1.7.4",
+              R"(,"stored_tensors":{"w.extra":{"dtype":"torch.int16","shape":[2],"n_bytes":4}})");
+    auto bad = read_exl3(tmp.path, *files);
+    CHECK(!bad && bad.error().code == ErrorCode::IntegrityError && bad.error().field == "w.extra");
+}
+
+void stream_edge_test() {
+    TempDir tmp;
+    Fixture f;
+    f.add("a", "U8", "1", "X");
+    f.add("z", "U8", "0", "");
+    f.save(tmp.path);
+    auto files = Safetensors::open(tmp.path);
+    CHECK(files);
+    const auto& z = files->at("z");
+    CHECK(z.bytes.empty());
+    files->read_into(z.bytes, std::span<uint8_t>());
+    uint8_t outside = 0;
+    const uint8_t* bad_ptrs[] = {nullptr, &outside};
+    for (const uint8_t* p : bad_ptrs) {
+        bool failed = false;
+        try {
+            files->read_into(std::span<const uint8_t>(p, 0), std::span<uint8_t>());
+        } catch (const Error& e) {
+            failed = e.code == ErrorCode::IntegrityError;
+        }
+        CHECK(failed);
+    }
+}
+
+void manifest_quant_test() {
+    const std::string dense =
+        R"({"model_type":"muse_glimmer","text_config":{"hidden_size":6656,"intermediate_size":19968,"num_hidden_layers":52,"vocab_size":202048,"num_attention_heads":32,"head_dim":128,"num_key_value_heads":2}})";
+    const std::string draft =
+        R"({"architectures":["DFlash2DraftModel"],"dflash_config":{"conv_group_size":16,"conv_kernel_size":2,"selector_rank":256,"target_layer_ids":[1,13,25,37,49],"block_size":16,"selector_top_k":16,"mask_token_id":201818},"hidden_size":6656,"intermediate_size":19968,"num_hidden_layers":5,"vocab_size":202048,"num_attention_heads":32,"head_dim":128,"num_key_value_heads":8})";
+    auto with_null = [](std::string cfg) {
+        cfg.pop_back();
+        cfg += ",\"quantization_config\":null}";
+        return cfg;
+    };
+    TempDir tmp;
+    auto make = [&](std::string_view name, std::string_view config) {
+        auto dir = tmp.path / std::string(name);
+        fs::create_directories(dir);
+        std::ofstream(dir / "config.json") << config;
+        Fixture f;
+        f.add("model.vision_tower.dummy", "U8", "1", "X");
+        f.save(dir);
+        return dir;
+    };
+    {
+        auto dir = make("qat", with_null(dense));
+        std::ofstream(dir / "qat_quantization_spec.json") << "{}";
+        auto r = Manifest::open(dir);
+        CHECK(!r && r.error().code == ErrorCode::InvalidConfig && r.error().field == "quantization_config");
+    }
+    {
+        auto dir = make("exl", with_null(dense));
+        std::ofstream(dir / "quantization_config.json") << "{}";
+        auto r = Manifest::open(dir);
+        CHECK(!r && r.error().code == ErrorCode::InvalidConfig && r.error().field == "quantization_config");
+    }
+    auto check_allowed = [&](std::string_view name, const std::string& config) {
+        auto dir = make(name, with_null(config));
+        auto r = Manifest::open(dir);
+        CHECK(!r && r.error().code == ErrorCode::IntegrityError);
+    };
+    check_allowed("dense", dense);
+    check_allowed("draft", draft);
+}
+
 } // namespace
 int main() try {
     json_test();
@@ -367,6 +475,9 @@ int main() try {
     bf_test();
     qat_test();
     exl3_test();
+    exl3_edge_test();
+    stream_edge_test();
+    manifest_quant_test();
     if (auto dir = std::getenv("CE_TEST_QAT_DIR")) real_qat(dir);
     if (auto dir = std::getenv("CE_TEST_MODELS_DIR")) real_models(dir);
     std::cout << "Loaders and Run B references passed\n";

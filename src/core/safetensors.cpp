@@ -47,7 +47,8 @@ void Safetensors::read_into(std::span<const uint8_t> src, std::span<uint8_t> dst
     if (src.size() != dst.size()) invalid("stream", "incorrect staging size");
     for (const auto& m : mappings) {
         auto offset = uintptr_t(src.data()) - uintptr_t(m->base);
-        if (offset >= m->size || src.size() > m->size - offset) continue;
+        if (offset > m->size || src.size() > m->size - offset) continue;
+        if (dst.empty()) return;
         while (!dst.empty()) {
             auto n = pread(m->fd, dst.data(), dst.size(), offset);
             if (n < 0 && errno == EINTR) continue;

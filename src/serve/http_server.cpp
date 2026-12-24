@@ -145,36 +145,54 @@ struct Reader {
         for (;;) {
             budget = HttpServer::max_header_bytes;
             auto chunk = line();
-            View size = View(chunk).substr(0, chunk.find(';'));
-            // Ignore well-formed chunk extensions.
-            View ext = View(chunk).substr(size.size());
+            View chunk_view = chunk;
+            auto size_end = chunk_view.find_first_not_of("0123456789abcdefABCDEF");
+            View size = size_end == View::npos ? chunk_view : chunk_view.substr(0, size_end);
+            // Ignore well-formed chunk extensions, counting their leading BWS too.
+            View ext = chunk_view.substr(size.size());
             if (ext.size() > trailer_budget) throw BadRequest{413};
             trailer_budget -= ext.size();
+            auto skip_bws = [](View &v) {
+                while (!v.empty() && (v.front() == ' ' || v.front() == '\t'))
+                    v.remove_prefix(1);
+            };
+            auto take_token = [](View &v) {
+                if (v.empty() || !token(v.front())) throw BadRequest{};
+                while (!v.empty() && token(v.front()))
+                    v.remove_prefix(1);
+            };
             while (!ext.empty()) {
-                if (ext.front() != ';') throw BadRequest{};
+                skip_bws(ext);
+                if (ext.empty() || ext.front() != ';') throw BadRequest{};
                 ext.remove_prefix(1);
-                auto take_token = [&] {
-                    if (ext.empty() || !token(ext.front())) throw BadRequest{};
-                    while (!ext.empty() && token(ext.front()))
-                        ext.remove_prefix(1);
-                };
-                take_token();
-                if (!ext.starts_with('=')) continue;
-                ext.remove_prefix(1);
-                if (!ext.starts_with('"')) {
-                    take_token();
-                    continue;
+                skip_bws(ext);
+                take_token(ext);
+                View after = ext;
+                skip_bws(after);
+                if (after.starts_with('=')) {
+                    after.remove_prefix(1);
+                    skip_bws(after);
+                    if (after.starts_with('"')) {
+                        after.remove_prefix(1);
+                        for (;;) {
+                            if (after.empty()) throw BadRequest{};
+                            if (after.front() == '"') {
+                                after.remove_prefix(1);
+                                break;
+                            }
+                            if (after.front() == '\\') {
+                                after.remove_prefix(1);
+                                if (after.empty()) throw BadRequest{};
+                            }
+                            unsigned char c = static_cast<unsigned char>(after.front());
+                            if ((c < 32 && c != '\t') || c == 127) throw BadRequest{};
+                            after.remove_prefix(1);
+                        }
+                    } else {
+                        take_token(after);
+                    }
+                    ext = after;
                 }
-                ext.remove_prefix(1);
-                while (!ext.starts_with('"')) {
-                    if (ext.starts_with('\\')) ext.remove_prefix(1);
-                    if (ext.empty() ||
-                        (static_cast<unsigned char>(ext.front()) < 32 && ext.front() != '\t') ||
-                        ext.front() == 127)
-                        throw BadRequest{};
-                    ext.remove_prefix(1);
-                }
-                ext.remove_prefix(1);
             }
             size_t n = size_field(size, 16, HttpServer::max_body_bytes - out.size());
             if (!n) break;

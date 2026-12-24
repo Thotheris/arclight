@@ -59,6 +59,40 @@ AutobraneBank bank(uint32_t r) {
     return b;
 }
 
+AutobraneBank scaled_bank(float magnitude, uint32_t dim) {
+    AutobraneBank b;
+    b.reference_model_id = "BF16";
+    AutobraneLayerBank l{0, 6, dim, {}};
+    l.vectors.resize(l.count * dim);
+    for (size_t i = 0; i < l.count; ++i) {
+        b.concept_labels.push_back("concept-" + std::to_string(i));
+        for (size_t j = 0; j < dim; ++j) {
+            const int pattern = int((i * 7 + j * 13) % 11) - 5;
+            l.vectors[i * dim + j] = float(double(magnitude) * pattern / 5.0);
+        }
+    }
+    b.layers.push_back(std::move(l));
+    return b;
+}
+
+void test_extreme_scales() {
+    const float magnitudes[] = {1e38f, 1e-30f};
+    for (float magnitude : magnitudes) {
+        auto b = scaled_bank(magnitude, 64);
+        auto report = compare_against_frozen_bank(b, b);
+        CHECK(report && report->layers.size() == 1);
+        const auto &m = report->layers.front();
+        CHECK(!m.non_finite_count);
+        CHECK(std::isfinite(m.linear_cka) && near(m.linear_cka, 1));
+        CHECK(std::isfinite(m.mean_cosine_sim) && near(m.mean_cosine_sim, 1));
+        CHECK(std::isfinite(m.min_cosine_sim) && near(m.min_cosine_sim, 1));
+        CHECK(m.delta_ij_mean_abs == 0 && m.delta_ij_rms == 0);
+        CHECK(near(m.mnn_at_k, 1));
+        CHECK(std::isfinite(m.ref_effective_rank) && m.ref_effective_rank > 0);
+        CHECK(near(m.ref_effective_rank, m.cand_effective_rank));
+    }
+}
+
 void test_geometry() {
     auto ref = bank(16);
     const auto id = compare_against_frozen_bank(ref, ref);
@@ -346,15 +380,53 @@ void test_stall(const fs::path &dir) {
     r.stop();
     CHECK(!fs::exists(cfg.unix_socket_path));
 }
+void test_stale_socket(const fs::path &dir) {
+    TapRecorderConfig cfg;
+    cfg.plan = TelemetryPlan::LiveSample;
+    auto socket_path = dir / "stale.sock";
+    cfg.unix_socket_path = socket_path;
+    {
+        int fd = ::socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+        CHECK(fd >= 0);
+        sockaddr_un addr{};
+        addr.sun_family = AF_UNIX;
+        CHECK(cfg.unix_socket_path.size() < sizeof(addr.sun_path));
+        std::memcpy(addr.sun_path, cfg.unix_socket_path.c_str(), cfg.unix_socket_path.size() + 1);
+        CHECK(::bind(fd, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) == 0);
+        ::close(fd);
+    }
+    CHECK(fs::exists(socket_path));
+    TapRecorder first;
+    CHECK(first.start(cfg));
+    TapRecorder duplicate;
+    CHECK(!duplicate.start(cfg));
+    Viewer viewer(cfg.unix_socket_path);
+    await_clients(first, 1);
+    first.stop();
+    CHECK(!fs::exists(socket_path));
+
+    auto file_path = dir / "regular.sock";
+    {
+        std::ofstream out(file_path, std::ios::binary);
+        out << "not a socket";
+    }
+    const std::vector<uint8_t> expected{'n', 'o', 't', ' ', 'a', ' ', 's', 'o', 'c', 'k', 'e', 't'};
+    cfg.unix_socket_path = file_path;
+    TapRecorder refused;
+    CHECK(!refused.start(cfg));
+    CHECK(read_bytes(file_path) == expected);
+}
 } // namespace
 
 int main() try {
     TempDir tmp;
     test_geometry();
+    test_extreme_scales();
     test_bank(tmp.path);
     test_wire(tmp.path);
     test_reuse(tmp.path);
     test_stall(tmp.path);
+    test_stale_socket(tmp.path);
     return 0;
 } catch (const std::exception &e) {
     std::cerr << "telemetry test failed: " << e.what() << '\n';

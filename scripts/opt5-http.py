@@ -160,7 +160,7 @@ def main():
     sensors = p6["Sensors"]()
     idle = sensors.vram()
     check(idle < 1 << 30, f"GPU busy ({idle} bytes)")
-    command = ["build/release/ce-serve", "--start-unloaded", "--host", "127.0.0.1",
+    command = ["build/release/arclight-serve", "--start-unloaded", "--host", "127.0.0.1",
                "--port", str(args.port), "--checkpoint", str(args.models / "Muse-Glimmer-1.5-30B-INT4"),
                "--drafter", str(args.models / "DBlaze-P8"), "--kv", "q4_g64", "--tree-width", "23",
                "--tree-temp", "1.4", "--suffix-copy", "--prefix-ram-gb", "6",

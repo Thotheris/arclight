@@ -1,4 +1,4 @@
-// ce-profile-track0: Track 0 diagnostic profiler (diagnostic builds only).
+// arclight-profile-track0: Track 0 diagnostic profiler (diagnostic builds only).
 //
 // This binary is compiled only when CE_HAS_OCLOC and CE_ENABLE_TELEMETRY are
 // both on (see CMakeLists.txt). It never links into production binaries and
@@ -1375,7 +1375,7 @@ int main(int argc, char **argv) try {
     }
     if (opt.model_dir.empty())
         throw std::invalid_argument(
-            "usage: ce-profile-track0 <int4_model_dir> --drafter <dblaze_p8_dir> "
+            "usage: arclight-profile-track0 <int4_model_dir> --drafter <dblaze_p8_dir> "
             "[--kv q4_g64|bf16] [--mode all|kernels|batch|exits|prefill] [--json <out_path>] [--long]");
     if (opt.mode != "all" && opt.mode != "kernels" && opt.mode != "batch" &&
         opt.mode != "exits" && opt.mode != "prefill")
@@ -1404,7 +1404,7 @@ int main(int argc, char **argv) try {
     const bool want_exits = opt.mode == "all" || opt.mode == "exits";
 
     std::ostringstream os;
-    os << "{\"tool\":\"ce-profile-track0\",\"mode\":\"" << json_escape(opt.mode)
+    os << "{\"tool\":\"arclight-profile-track0\",\"mode\":\"" << json_escape(opt.mode)
        << "\",\"kv\":\"" << json_escape(opt.kv_name) << "\",\"window_valid\":true"
        << ",\"timer_resolution_ns\":" << ctx->device().properties.timerResolution
        << ",\"kernel_timestamp_valid_bits\":" << ctx->device().properties.kernelTimestampValidBits;
@@ -1431,7 +1431,7 @@ int main(int argc, char **argv) try {
         // Never leave a partial/corrupted breakdown mistaken for a valid profile:
         // write an explicit window_valid:false receipt and exit non-zero.
         std::string fail_json =
-            std::string("{\"tool\":\"ce-profile-track0\",\"mode\":\"") + json_escape(opt.mode) +
+            std::string("{\"tool\":\"arclight-profile-track0\",\"mode\":\"") + json_escape(opt.mode) +
             "\",\"kv\":\"" + json_escape(opt.kv_name) + "\",\"window_valid\":false,\"error\":\"" +
             json_escape(e.what()) + "\",\"invalid_window\":" + e.detail_json + "}\n";
         if (!opt.json_path.empty()) {

@@ -33,7 +33,7 @@ uint32_t LiveTap::reserve() {
     auto oldest = std::min_element(tickets.begin(), tickets.end());
     if (*oldest <= done)
         return 1 + (oldest - tickets.begin());
-    dropped += blocks.size();
+    dropped.fetch_add(blocks.size(), std::memory_order_relaxed);
     return 0;
 }
 
@@ -66,7 +66,7 @@ void LiveTap::commit(uint32_t slot, uint32_t sequence, uint32_t pos, uint32_t to
 
 TapStats LiveTap::stats() const {
     auto s = recorder.stats();
-    s.dropped_ring_full += dropped;
+    s.dropped_ring_full += dropped.load(std::memory_order_relaxed);
     return s;
 }
 } // namespace ce
