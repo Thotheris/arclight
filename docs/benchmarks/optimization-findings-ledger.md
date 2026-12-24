@@ -236,7 +236,7 @@ Audit receipt: [track4-hardware-audit.json](track4-hardware-audit.json).
 - **Telemetry isolation & traces:** `nm -C` shows `0` `TapRecorder`/`LiveTap`/`Autobrane` symbols in release `libce_model.a`, `ce-serve`, and `ce-verify` (nonzero in diagnostic binaries as expected). `trace_production` stdout is byte-identical between `release` and `diagnostic` for serial default, speculative default (`FusedSpecRound` graph), and speculative with `CE_DFLASH_S1A=1` (includes `dflash_d1_cond_s1_round`/`merge` in captured graph), with diagnostic stderr `capture_capacity 0` (zero probe/telemetry allocations).
 ---
 
-## Post-Audit Remediation · Astra Principal Audit (`post-track4-astra-synthesis.md`) — **PASS on B70**
+## Post-Audit Remediation · Track 4 hardware audit — **PASS on B70**
 
 Implemented **all 6 P1 fixes, all 6 P2 fixes and all 3 nits** from Astra's audit on top of the preserved uncommitted Track 0–4 state. Updated machine receipt: [track4-hardware-audit.json](track4-hardware-audit.json) (`post_audit_remediation` block). `ce-serve` on `:8000` (pid `1194977`) stayed untouched in zero-VRAM standby for every build and run (no HTTP unload/stop, `0` open `/dev/dri` fds, Sysman VRAM used `43,835,392 B` before and after all jobs, `0 B` delta; `xe-serve` absent).
 

@@ -123,7 +123,7 @@ void test_muse_glimmer_config() {
     CE_CHECK(cfg.active_linear_params_per_token() == 26508558336ULL);
     CE_CHECK(cfg.total_lm_params() == 27854780928ULL);
 
-    // Exact KV cache bytes (verified against research doc §8.2).
+    // Exact KV cache bytes for local windows and global attention.
     CE_CHECK(cfg.local_swa_kv_bytes(1048576, ce::KvFormat::BF16) == 81788928ULL); // 78.00 MiB
     CE_CHECK(cfg.global_kv_bytes_per_token(ce::KvFormat::BF16) == 13312ULL);
     CE_CHECK(cfg.global_kv_bytes_per_token(ce::KvFormat::FP8_E4M3) == 6656ULL);

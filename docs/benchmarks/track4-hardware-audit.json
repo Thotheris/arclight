@@ -264,7 +264,7 @@
   ],
   "xe_serve_absent": true,
   "post_audit_remediation": {
-    "audit_document": "docs/research/post-track4-astra-synthesis.md",
+    "audit_document": "docs/benchmarks/optimization-findings-ledger.md",
     "status": "PASS",
     "all_findings_resolved": true,
     "fixes": {

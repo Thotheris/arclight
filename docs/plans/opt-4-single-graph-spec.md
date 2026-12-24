@@ -45,7 +45,7 @@ Breaking down the measured **`46.99 ms/round`** QAT `W=23` greedy baseline (`7.9
 
 ### 2.1 Available Level Zero 1.34.0 Primitives on `compute-b70`
 
-Verified from [`level-zero-loader-audit.md`](file://~/Projects/custom-engine/docs/research/level-zero-loader-audit.md) and [`ze_loader.hpp`](file://~/Projects/custom-engine/src/xpu/ze_loader.hpp):
+Arclight loads the Level Zero entry points through [`ze_loader.hpp`](../../src/xpu/ze_loader.hpp).
 
 - **`ZE_extension_record_replay_graph v1.0`** (`zeGraphCreateExt`, `zeCommandListBeginCaptureIntoGraphExt`, `zeCommandListEndGraphCaptureExt`, `zeGraphInstantiateExt`, `zeCommandListAppendGraphExt`): already wrapped by [`ZeRecordedGraph`](file://~/Projects/custom-engine/src/xpu/ze_graph.hpp#L21-L35) with automatic fail-safe fallback to `GraphBackend::Regular` (closed reusable in-order command list).
 - **`ZE_experimental_mutable_command_list v1.1`**: **not needed** for Opt-4! Passing dynamic per-round parameters (`pos`, `anchor`, `seed`, `request_id`, `temperature`, `top_k`, `top_p`, `remaining`, `copy_tokens`) via a single pinned **208-byte `DeviceRoundState`** H2D copy inside the graph avoids driver-experimental mutation overhead and keeps `GraphBackend::Regular` and `GraphBackend::Extension` 100% identical in code path (matching Phase 4.1's `StepState` pattern).

@@ -35,3 +35,6 @@ compile_commands.json
 # Python
 __pycache__/
 *.py[cod]
+
+# Local project notes
+/docs/research/

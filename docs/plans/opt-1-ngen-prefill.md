@@ -13,7 +13,6 @@
 | Metric | Measured Baseline | Hardware Ceiling (BMG-G31) | Utilization | Source |
 |---|---:|---:|---:|---|
 | Peak `dpas.s8.s4` (`8×16×32`, 256 XVEs) | `361.59 TOPS` (`2758 MHz`, `275.1 W`) | `367.00 TOPS` @ `2800 MHz` (`512 OPs/cyc/XVE`) | `98.5%` | `docs/benchmarks/p0-roofline.json` |
-| Sustained `s8×s4` GEMM under 275 W cap | — | `~279–308 TOPS` (`2670–2760 MHz` power-throttled) | — | `docs/research/inspiration-b-line.md` |
 | `qat_gemm` Raw (`M=512, N=19968, K=6656`) | **`152.45 TOPS`** (`0.893 ms`, `2704 MHz`, `293.9 W`) | `354.4 TOPS` @ `2704 MHz` | **`43.0%`** | `docs/benchmarks/p2-linear-kernels.md` |
 | `qat_gemm` Full E2E (`M=512, N=19968`) | **`143.98 TOPS`** (`0.945 ms`) | `354.4 TOPS` | **`40.6%`** | `docs/benchmarks/p2-linear-kernels.md` |
 | `qat_gemm` Raw (`M=2048, N=19968, K=6656`) | **`148.27 TOPS`** (`3.672 ms`, `2672 MHz`, `289.8 W`) | `350.2 TOPS` @ `2672 MHz` | **`42.3%`** | `docs/benchmarks/p2-linear-kernels.md` |

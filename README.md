@@ -12,7 +12,7 @@
   <a href="#performance">Performance</a> ·
   <a href="#hermes-agent">Hermes Agent</a> ·
   <a href="#architecture-at-a-glance">Architecture</a> ·
-  <a href="#documentation--research">Research</a>
+  <a href="#documentation">Documentation</a>
 </p>
 
 ## Performance
@@ -128,14 +128,14 @@ DBlaze-P8 starts from the last token Glimmer emitted, called the **anchor**. It 
 
 ![Example decoding round starting from “The”. Glimmer accepts “sky is blue”, discards the branches “sky looks clear” and “sun feels warm”, and supplies a period as the next anchor.](docs/assets/arclight-speculative-decoding.png)
 
-Arclight keeps the cache entries for the accepted path and discards the other branches. When several tokens match, one read of Glimmer’s weights serves several output tokens. The [optimization guide](docs/research/optimization-tracks-explainer.md) explains how this reduces memory traffic.
+Arclight keeps the cache entries for the accepted path and discards the other branches. When several tokens match, one read of Glimmer’s weights serves several output tokens.
 
 ### Engine components
 
 | Component | Implementation |
 |---|---|
 | [GPU backend](docs/benchmarks/p0-roofline.md) | Direct Level Zero on Battlemage BMG-G31 with 32 GB GDDR6. Measured throughput reached 279.2 TOPS on INT8 XMX and 540.9 GB/s on GDDR6. |
-| [Glimmer 1.5 30B](docs/research/model-muse-glimmer-1.5.md) | 52 dense layers. The 39 local layers use a 2,048-token window and RoPE. The 13 global layers use no positional encoding. |
+| [Glimmer 1.5 30B](docs/benchmarks/p3-runner.md) | 52 dense layers. The 39 local layers use a 2,048-token window and RoPE. The 13 global layers use no positional encoding. |
 | [Weight formats](docs/benchmarks/p4-qat-vs-exl3-shootout.md) | Arclight preserves Meta’s original INT4 QAT codes at 4.125 bits per weight. EXL3 supports 2.5–6.0 bits per weight with per-tensor decoding. |
 | [Speculative decoding](docs/benchmarks/p4-speculative.md) | DFlash-2 supports the stock Meta drafter and DBlaze-P8, adaptive suffix copying and Zero Entropy Speculation. |
 | [Long context](docs/benchmarks/p5-longctx-prefix.md) | Rotated `Q4_g64` global KV, independent session caches and BLAKE3-verified prefix snapshots in host RAM or on NVMe. |
@@ -144,7 +144,7 @@ Arclight keeps the cache entries for the accepted path and discards the other br
 <details>
 <summary><strong>Kernel, model and quantization details</strong></summary>
 
-- **Runtime.** Arclight loads `libze_loader.so.1` with `dlopen`. The B70 uses [loader 1.34.0](docs/research/level-zero-loader-audit.md) with `intel-compute-runtime 26.44.40734.8`. The build compiles OpenCL C 3.0 with `ocloc -device bmg_g31` and generates raw `.zebin` kernels with oneDNN nGEN. Production kernels must pass a zero-spill check.
+- **Runtime.** Arclight loads `libze_loader.so.1` with `dlopen`. The B70 uses Level Zero loader 1.34.0 with `intel-compute-runtime 26.44.40734.8`. The build compiles OpenCL C 3.0 with `ocloc -device bmg_g31` and generates raw `.zebin` kernels with oneDNN nGEN. Production kernels must pass a zero-spill check.
 - **Model.** The text model uses a hidden size of 6,656, an intermediate size of 19,968 and 16:1 grouped-query attention with 32 query heads, two KV heads and 128 channels per head. It uses sigmoid attention gating, three RMSNorm variants, an untied 202,048-token vocabulary and a final logit softcap of 20.
 - **INT4 QAT.** The `FRAC_Q4_256` kernel converts codes with `q ^ 8` and fuses `dpas.s8.s4` with the BF16 group-sum correction `(o+8)·s·rs_bf16`.
 - **EXL3.** The `mul1`, `mcg` and `3INST` paths share the INT8 XMX backend. FITQ remains deferred behind `ILinearKernel` pending a trusted first-party converter.
@@ -174,26 +174,10 @@ ctest --preset diagnostic --output-on-failure
 | 5 | [Long context and prefix caching](docs/benchmarks/p5-longctx-prefix.md) |
 | 6 | [OpenAI and Anthropic serving, live diagnostics and BF16 comparison](docs/benchmarks/p6-final-serve.md) |
 
-## Documentation & Research
+## Documentation
 
 [Architecture specification](docs/ARCHITECTURE.md) · [Implementation plan](docs/IMPLEMENTATION_PLAN.md) · [Agent guide](AGENTS.md)
 
-- [How Arclight optimizes inference on the B70](docs/research/optimization-tracks-explainer.md)
+- [Prefill, decoding and HTTP serving benchmarks](docs/benchmarks/combined-opt1245.md)
 - [Optimization measurements and verification results](docs/benchmarks/optimization-findings-ledger.md)
 - [Hermes and Pi agent stress tests](docs/benchmarks/agent-harness-stress.md)
-
-<details>
-<summary><strong>Hardware, model and inference research</strong></summary>
-
-- [B70 inference experiments from 41 arXiv papers and five new hypotheses](docs/research/arxiv-inference-frontier-2026.md)
-- [Intel Arc Pro B70 Hardware & SSH Recon](docs/research/hardware-intel-b70.md)
-- [Level Zero Loader Audit (`v1.34.0` vs `v1.37.0`)](docs/research/level-zero-loader-audit.md)
-- [Muse Glimmer 1.5 Architecture & Budgets](docs/research/model-muse-glimmer-1.5.md)
-- [B-Line Engine, Meta INT4 QAT & DBlaze-P8 Deep-Dive](docs/research/inspiration-b-line.md)
-- [Speculative Drafters Survey (arXiv & SOTA vs DFlash-2)](docs/research/speculative-drafters.md)
-- [TensorFold Architecture Deep-Dive](docs/research/inspiration-tensorfold.md)
-- [MLTQ Bespoke Inference Repos Analysis](docs/research/inspiration-mltq-repos.md)
-- [EXL3 & FITQ (V1/V2) Quantization + Xe2 Mapping](docs/research/quantization-exl3-fitq.md)
-- [An fMRI for LLMs — Observability & Drift Design](docs/research/fmri-for-llms.md)
-
-</details>

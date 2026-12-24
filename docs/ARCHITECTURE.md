@@ -1,30 +1,31 @@
 # Arclight Architecture for Intel Arc Pro B70
 
-> **Status:** Alpha Architecture Specification (v0.2 — Updated after B-Line, Drafter & Level Zero Audits)  
+> **Status:** Alpha Architecture Specification (v0.2)\
 > **Primary Hardware Target:** ASRock Intel Arc Pro B70 Creator 32GB (`8086:e223`, Battlemage `BMG-G31` / Xe2-HPG) on `compute-b70` (`<user>@<b70-host>`)  
 > **Initial Model Target:** Meta **Muse Glimmer 1.5 30B** (`meta-models/Muse-Glimmer-1.5-30B`, pure dense 52-layer multimodal Transformer; text-only MVP + DFlash-2 / `DBlaze-P8` wide-tree speculative decoding)  
 > **Primary Quantization Targets:** **Official Meta INT4 QAT (`FRAC_Q4_256`, 4.125 bpw)** *(first-class primary)* + **EXL3 (`mul1` default + `mcg`/`3INST`)** *(first-class peer for 5.0–6.0 bpw near-BF16 fidelity & general models)*; **FITQ v1.0/V2** deferred behind the pluggable `ILinearKernel` interface until a trusted first-party converter is built.
 
 ---
 
-## 1. Design Principles & Lineage
+## 1. Design principles
 
-Arclight is a C++20/Xe2 inference engine built for **one piece of silicon** (Intel Arc Pro B70) and **one initial model geometry** (Muse Glimmer 1.5 30B), combining the strongest ideas from our nine research tracks:
+Arclight runs Muse Glimmer 1.5 30B on a single Intel Arc Pro B70. Its C++20 runtime keeps weights and the active KV cache on the GPU. The main design constraints are memory bandwidth, exact token selection and reproducible execution.
 
-| Inspiration Source | What We Adopt | What We Explicitly Reject |
-|---|---|---|
-| **B-Line (`nxtlvlyt/b-line`)** ([report](research/inspiration-b-line.md)) | **Official Meta INT4 QAT (`FRAC_Q4_256`)** exact algebraic split `((q - 8) + (o + 8)) * s` on `s8 × s4` DPAS with unquantized BF16 group sums `rs_bf16`; **Wide-Tree DFlash-2 (`W = 15..23`, `T = 1.4`)** with GPU best-first selector, 32-bit `tree_ancm`, and race-free `kv_compact`; **`DBlaze-P8`** full unfrozen drafter; **randomized `H_128 · D` rotated `Q4_g64` global KV** (`3.69 GiB` @ 1M); fused `qkvg4` / `mlp_gu4` + producer prequant seams | Multi-GB oneAPI SYCL/UR runtime, two-launch `oneDNN` (`prim_qat_main` + `prim_qat_corr`) with `ng_pad` padding overhead, uncalibrated `W4-g32` RTN |
-| **TensorFold** ([report](research/inspiration-tensorfold.md)) | Direct `dlopen` **Level Zero** (`libze_loader.so.1`), build-time **`ocloc` + oneDNN nGEN** `.zebin` emission, bit-accurate **Xe2 DPAS host model** (`xe2_dpas`), **5-Gate Kernel Contract** with planted defect controls, Muse Glimmer's **3 fused EXL3 Hadamard seams**, 1 GiB private slab repacking + mmap eviction, static scratch planner, row-invariant deterministic math, adaptive `cost_rule` verify pricing | 60+ model family sprawl, Vulkan/MSL-to-SPIR-V GEMMs (~0.3× throughput), dynamic graph IRs, Electron/cluster/Living Weights UI |
-| **MLTQ Repos (`Mask`, `Squidling`, `Qwunner`, `LeChatonFat`, `Whalord`)** ([report](research/inspiration-mltq-repos.md)) | Branch-B minimalism (tiny vendored deps, ~160 LOC mmap `safetensors`, `manifest`, `budget` guards), `Mask`'s bounded `<=16 MiB` load-time repacker + fused `lm_head` argmax/top-K + SIMD16-adapted RoPE/KV lane mapping + single-graph full speculative round, `Qwunner`'s BLAKE3 prefix cache + lossless `T>0` verify + OpenAI/Anthropic `/v1/messages` + `/v1/load\|unload` | Monolithic 3.4K–6.2K LOC `runtime.*` files, `MADV_HUGEPAGE` on dynamic host pools, unmeasured L2 `evict_last` pinning, coupling mechinterp UI into core runtime |
-| **Speculative Drafter Survey** ([report](research/speculative-drafters.md)) | Single **DFlash-2** implementation serving Meta stock, `DBlaze-P7`, and **`DBlaze-P8`**; adaptive wide-tree (`W = 15..23+`, up to `W = 31` in 32-bit mask); **Adaptive Suffix Copy Lookup** for coding/edits/tools; **Zero Entropy Speculation (ZE)** shared-uniform tree ranking (`β = 0.25`) as #1 training-free follow-up | Serial EAGLE-3 clone paying `202,048`-vocab `lm_head` per step, unverified relaxed verification (`MZE`), premature 2.77B full-weight training on 1× 32 GB card |
-| **EXL3 & FITQ** ([report](research/quantization-exl3-fitq.md)) | Unified **`QuantTensor` / `ILinearKernel`** over **shared `dp4a`/`dpas` INT8 XMX** backbone supporting **Meta INT4 QAT (`FRAC_Q4_256`)** and **EXL3 (`mul1` INT8 + `mcg`/`3INST`)** cleanly; versioned `(container_version, kind, code)` plug-in slot reserved for future first-party **FITQ** | Loading untrusted third-party `.fitq` binaries before building a first-party converter; chasing unpublished FITQ V2 specs; SLM staging on decode GEMV |
-| **An fMRI for LLMs** ([report](research/fmri-for-llms.md)) | **Zero-overhead compile-out production plan** (verified by binary/ISA parity), **3-run A/B/C first-fault localization** (BF16 ref vs independent quant decode vs B70 kernels — directly powering our **QAT vs EXL3 vs BF16** quality shootout!), Muse Glimmer local/global/gate/softcap diagnostic taps, **frozen BF16 Autobrane** conceptual drift bank, bounded non-blocking `BCS` DMA telemetry | Runtime probe branches in hot decode kernels, fitting fresh rotations per quant (hides drift), blocking decode on viewer/socket/disk, autonomous live-request interventions |
+| Component | Design |
+|---|---|
+| [GPU execution](benchmarks/p4-graphs-dpas-attn.md) | Load Level Zero directly and replay recorded command lists. Build kernels ahead of time with `ocloc` and nGEN. Check each kernel against the five gates in section 7. |
+| [Quantized weights](benchmarks/p2-linear-kernels.md) | Preserve Meta INT4 QAT codes and apply the BF16 group-sum correction in the same launch. Select the EXL3 decoder per tensor. FITQ remains deferred pending a trusted first-party converter. |
+| [Speculative decoding](benchmarks/p4-speculative.md) | Verify DFlash-2 proposals and copied suffixes against the target model. Greedy output must match serial token IDs. Sampling must preserve the target distribution. |
+| [Context management](benchmarks/p5-longctx-prefix.md) | Store local attention in BF16 rings and use rotated `Q4_g64` for compact global KV. Restore shared prefixes from RAM or NVMe and retain only the accepted path after verification. |
+| [Serving and diagnostics](benchmarks/p6-final-serve.md) | Keep HTTP serving separate from the inference loop. Compile telemetry out of release builds and verify that production kernels and dispatches match across build presets. |
+
+B-Line informed the INT4 correction and wide-tree verification design. TensorFold informed the Level Zero backend and kernel checks. Mask and Qwunner informed weight repacking and prefix caching.
 
 ---
 
 ## 2. Target Silicon: Intel Arc Pro B70 (`compute-b70`) Roofline
 
-Verified via live SSH reconnaissance ([hardware-intel-b70.md](research/hardware-intel-b70.md)), Level Zero audit ([level-zero-loader-audit.md](research/level-zero-loader-audit.md)), and empirical B70 measurements:
+The [B70 benchmark protocol](benchmarks/p0-roofline.md) explains how Arclight measures memory bandwidth, compute throughput and launch latency. The [measurement results](benchmarks/p0-roofline.json) include the device and timing data.
 
 ```text
 ASRock Intel Arc Pro B70 Creator 32GB (PCI 8086:e223, Battlemage BMG-G31, Xe2-HPG)
@@ -49,15 +50,9 @@ ASRock Intel Arc Pro B70 Creator 32GB (PCI 8086:e223, Battlemage BMG-G31, Xe2-HP
 - **Wide-Tree Speculative Verification (`M = 16..24`, `W = 15..23`):** At `M = 24` (`W = 23`), `AI = 92.9 OPs/B` — still **`5.6×` below** the `516.2 OPs/B` measured INT8 XMX ridge! Moving `W = 15 → 23` costs only ~5.5% round time while lifting `τ` from `5.81 → 6.58`, targeting **`130–165+ tok/s` sampled** (`185–200+ tok/s` greedy) on Meta INT4 QAT + `DBlaze-P8` (+ ZE & suffix copy), and bringing wide-tree gains directly to EXL3 `4.0–6.0 bpw` as well!
 - **Prefill (`M >= 64`, `AI > 500 OPs/B`):** Power-capped XMX compute-bound. INT8×INT4 (`s8 × s4`) and INT8×INT8 (`s8 × s8`) lift the linear ceiling to **`5,266 tok/s`** @ `279.2 TOPS`, targeting **`2,500–3,000 tok/s`** at 4K and **`2,000–2,500 tok/s`** at 32K.
 
-### Why Direct Level Zero + `ocloc` + nGEN (Beating Both Vulkan and B-Line's SYCL/oneDNN)
+### Direct Level Zero execution
 
-| Capability | **Level Zero + `ocloc` + nGEN (Chosen)** | B-Line (SYCL + oneDNN 3.11) | Mesa ANV Vulkan |
-|---|---|---|---|
-| **Max SLM / Single Buffer** | **128 KiB / 31.25 GiB** | 128 KiB / 31.25 GiB | 48 KiB / 4.00 GiB − 4 B |
-| **Meta QAT `g256` Execution** | **Single fused nGEN `.zebin`**: `dpas.s8.s4` + epilogue `(o+8)·s · rs_bf16`, **zero `ng_pad`, zero 2nd launch** | Two separate oneDNN calls (`prim_qat_main` + `prim_qat_corr` + `ng_pad` padding) | No native `s8×s4` DPAS |
-| **Runtime Footprint** | **`libze_loader.so.1` only** (via `dlopen`, matched to installed `v1.34.0`) | Multi-GB oneAPI SYCL + UR + oneDNN runtime | `libvulkan.so.1` |
-| **GRF & Spill Discipline** | Explicit `128`/`256` GRF + build-time **0-spill gate** | Separate `*_xl` `-doubleGRF` shared libs | Opaque heuristic |
-| **Graph Replay** | `ZE_extension_record_replay_graph` + mutable cmd lists + 52 ns timestamps | `ext_oneapi_graph` (UR wrapper) | Secondary cmd buffers |
+Arclight loads `libze_loader.so.1` with `dlopen` and checks the required entry points before use. The build produces `.zebin` kernels with explicit 128 or 256 GRF modes, a 128 KiB shared local memory limit and a zero-spill requirement for production kernels. Recorded graphs reduce host submissions during decoding. Diagnostic builds can collect GPU timestamps separately from production execution.
 
 > **Hardware & System Quirks Baked Into the Architecture:**
 > 1. `zeDeviceGetMemoryProperties` reports `busWidth = 64` bits on BMG-G31; never compute peak BW from `maxBusWidth`.
@@ -69,7 +64,7 @@ ASRock Intel Arc Pro B70 Creator 32GB (PCI 8086:e223, Battlemage BMG-G31, Xe2-HP
 
 ## 3. Target Model: Muse Glimmer 1.5 30B Exact Execution Graph
 
-Verified byte-exact against `meta-models/Muse-Glimmer-1.5-30B` safetensors headers ([model-muse-glimmer-1.5.md](research/model-muse-glimmer-1.5.md)):
+The dimensions below follow the `meta-models/Muse-Glimmer-1.5-30B` safetensors headers. The [Glimmer verification report](benchmarks/p3-runner.md) describes the checks against the CPU reference.
 
 - **Text LM only (vision stack `1.922B` stripped for text MVP):** `27,854,780,928` params (`26.509B` active linear params/tok = `53.02 GFLOPs/tok`).
 - **Dimensions:** `num_hidden_layers = 52`, `hidden_size = 6656`, `intermediate_size = 19968` (`3×6656`), `num_attention_heads = 32`, `num_key_value_heads = 2` (**16:1 GQA**), `head_dim = 128` (`q_dim = 4096 != hidden_size`), `vocab_size = 202048` (**untied**, `vocab_size % 64 == 0`), `max_position_embeddings = 1048576` (1M), bias-free.
@@ -107,7 +102,7 @@ Our `ILinearKernel` / `QuantTensor` architecture shares **~80–85%** of Arcligh
 
 ## 5. Wide-Tree Speculative Decoding (`DFlash-2` / `DBlaze-P8` + Suffix Copy + ZE)
 
-Grounded in [speculative-drafters.md](research/speculative-drafters.md) and [inspiration-b-line.md](research/inspiration-b-line.md):
+The [speculative decoding report](benchmarks/p4-speculative.md) compares drafter checkpoints, tree widths and scoring methods against serial decoding.
 
 1. **One DFlash-2 Engine for All Checkpoints:** Supports Meta stock assistant (`assistant-shark` on disk), **`DBlaze-P8`** (`nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-DBlaze-P8`), and `DBlaze-P7` through the exact same 5-layer non-causal sliding-window + grouped-conv + rank-256 bigram selector kernels. Shares the target's quantized `202,048`-vocab `lm_head` once per 16-row block (`~4.52 ms` total INT4 draft + head proxy).
 2. **Adaptive Wide-Tree Verification (`W = 15, 23`, up to `W = 31`):**
