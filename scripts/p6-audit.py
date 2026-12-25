@@ -74,7 +74,8 @@ def main():
             output = subprocess.check_output(["nm", "-C", path], text=True)
             symbols[str(path)] = {key: output.count(key) for key in ("TapRecorder", "LiveTap", "Autobrane")}
             require(bool(sum(symbols[str(path)].values())) == (build == diagnostic), path)
-    require(subprocess.run(["pgrep", "-x", "xe-serve"]).returncode == 1, "xe-serve active")
+    for proc in ("arclight-serve", "xe-serve"):
+        require(subprocess.run(["pgrep", "-x", proc]).returncode == 1, f"{proc} active")
     require(not re.search(r":(8000|18080)\s", subprocess.check_output(["ss", "-Hlnt"], text=True)),
             "server port in use")
     traces = {}
