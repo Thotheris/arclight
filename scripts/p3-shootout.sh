@@ -8,7 +8,7 @@ m="$root/Muse-Glimmer-1.5-30B"
 q="$m-exl3-4.0bpw"
 verify=build/diagnostic/arclight-verify
 idle() {
-    if pgrep -x xe-serve || ss -lnt | grep -E ':8000[[:space:]]' || fuser /dev/dri/renderD128; then
+    if pgrep -x arclight-serve || pgrep -x xe-serve || ss -lnt | grep -E ':8000[[:space:]]' || fuser /dev/dri/renderD128; then
         echo "GPU may be in use, stopping before next run" >&2
         exit 1
     fi
