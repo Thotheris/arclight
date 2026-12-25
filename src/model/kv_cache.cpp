@@ -71,29 +71,60 @@ KvSnapshotView view_of(const KvSnapshot &s) {
 }
 
 // Only the pinned buffer crosses the driver boundary, even for a 1 GiB layer.
+// Packs disjoint layer slices into each 16 MiB staging window before flushing
+// so 52-layer prefix captures/restores synchronize ~6-7x instead of 52+ times.
 struct SnapshotTransfer {
+    struct PendingDownload {
+        uint8_t *dst;
+        size_t stage_off;
+        size_t count;
+    };
     model::Commands commands;
-    ZeBuffer stage;
-    explicit SnapshotTransfer(const std::shared_ptr<ZeContext> &ctx)
-        : commands(*ctx), stage(model::take(ZeBuffer::allocate(ctx, 16u << 20, MemoryKind::HostPinned))) {
+    ZeBuffer &stage;
+    size_t used = 0;
+    std::vector<PendingDownload> pending;
+    SnapshotTransfer(const std::shared_ptr<ZeContext> &ctx, ZeBuffer &pinned)
+        : commands(*ctx), stage(pinned) {
         check(ctx->api().zeCommandQueueSynchronize(ctx->queue(), UINT64_MAX), "KV snapshot drain");
     }
+    void flush_downloads() {
+        if (pending.empty()) return;
+        commands.flush();
+        auto *staged = static_cast<const uint8_t *>(stage.data());
+        for (const auto &item : pending)
+            std::memcpy(item.dst, staged + item.stage_off, item.count);
+        pending.clear();
+        used = 0;
+    }
+    void flush_uploads() {
+        if (!used) return;
+        commands.flush();
+        used = 0;
+    }
     void download(std::span<uint8_t> host, const ZeBuffer &buffer) {
+        if (host.empty()) return;
         auto *device = static_cast<const uint8_t *>(buffer.data());
-        for (size_t offset = 0; offset < host.size(); offset += stage.size()) {
-            const auto count = std::min<size_t>(stage.size(), host.size() - offset);
-            commands.copy(stage.data(), device + offset, count);
-            commands.flush();
-            std::memcpy(host.data() + offset, stage.data(), count);
+        auto *staged = static_cast<uint8_t *>(stage.data());
+        for (size_t offset = 0; offset < host.size();) {
+            if (used == stage.size()) flush_downloads();
+            const auto count = std::min<size_t>(stage.size() - used, host.size() - offset);
+            commands.copy(staged + used, device + offset, count);
+            pending.push_back({host.data() + offset, used, count});
+            used += count;
+            offset += count;
         }
     }
     void upload(ZeBuffer &buffer, std::span<const uint8_t> host) {
+        if (host.empty()) return;
         auto *device = static_cast<uint8_t *>(buffer.data());
-        for (size_t offset = 0; offset < host.size(); offset += stage.size()) {
-            const auto count = std::min<size_t>(stage.size(), host.size() - offset);
-            std::memcpy(stage.data(), host.data() + offset, count);
-            commands.copy(device + offset, stage.data(), count);
-            commands.flush();
+        auto *staged = static_cast<uint8_t *>(stage.data());
+        for (size_t offset = 0; offset < host.size();) {
+            if (used == stage.size()) flush_uploads();
+            const auto count = std::min<size_t>(stage.size() - used, host.size() - offset);
+            std::memcpy(staged + used, host.data() + offset, count);
+            commands.copy(device + offset, staged + used, count);
+            used += count;
+            offset += count;
         }
     }
 };
@@ -134,6 +165,13 @@ struct KvCache::Impl {
     // Split and staged prefill storage have disjoint lifetimes across layers.
     ZeBuffer scratch = allocate(ctx, decode_scratch_bytes);
     std::optional<ZeBuffer> tiles;
+    // Lazy reusable pinned staging buffer for prefix capture/restore.
+    mutable std::optional<ZeBuffer> snapshot_stage;
+    ZeBuffer &transfer_stage() const {
+        if (!snapshot_stage)
+            snapshot_stage.emplace(model::take(ZeBuffer::allocate(ctx, 16u << 20, MemoryKind::HostPinned)));
+        return *snapshot_stage;
+    }
     uint64_t generation = 0;
     uint32_t layer = 0, pos = 0, rows = 0;
     Rows depth{};
@@ -296,11 +334,12 @@ KvSnapshot KvCache::export_snapshot() const {
             snap.seq_len = layer.end;
         }
     }
-    SnapshotTransfer transfer(p.ctx);
+    SnapshotTransfer transfer(p.ctx, p.transfer_stage());
     for (uint32_t i = 0; i < p.layers.size(); ++i) {
         snap.layers[i].resize(snapshot_bytes(i, snap.lengths[i], p.format));
         transfer.download(snap.layers[i], p.layers[i].buffer);
     }
+    transfer.flush_downloads();
     return snap;
 }
 
@@ -312,12 +351,13 @@ void KvCache::import_snapshot(const KvSnapshotView &snap) {
     require(!p.staged, "finish local prefill before import");
     if (invalidate)
         invalidate(Change::Buffers);
-    SnapshotTransfer transfer(p.ctx);
+    SnapshotTransfer transfer(p.ctx, p.transfer_stage());
     reserve(snap.seq_len);
     // Never expose stale cursors if a device transfer fails midway.
     rollback(0);
     for (uint32_t i = 0; i < p.layers.size(); ++i)
         transfer.upload(p.layers[i].buffer, snap.layers[i]);
+    transfer.flush_uploads();
     for (uint32_t i = 0; i < p.layers.size(); ++i) {
         auto &layer = p.layers[i];
         layer.end = snap.lengths[i];
