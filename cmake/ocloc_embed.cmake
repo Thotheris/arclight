@@ -3,12 +3,93 @@ cmake_minimum_required(VERSION 3.25)
 get_filename_component(dir "${HEADER_OUT}" DIRECTORY)
 get_filename_component(src_dir "${SOURCE}" DIRECTORY)
 file(MAKE_DIRECTORY "${dir}")
-set(bin "${HEADER_OUT}.bin")
-file(REMOVE "${bin}")
+
 set(options "-cl-std=CL3.0 -cl-intel-${GRF_MODE}-GRF-per-thread -I${src_dir}")
 if(EXTRA_OPTIONS)
     string(APPEND options " ${EXTRA_OPTIONS}")
 endif()
+
+# Compute a content-addressed cache key covering compiler identity, this embed
+# script, source bytes, all declared and #include "..." local headers, options,
+# GRF mode, and spill policy. Cache hits bypass ocloc and hex regex rewriting
+# across release/diagnostic presets, worktrees, and clean rebuilds.
+set(cache_entry "")
+if(CACHE_DIR AND NOT CACHE_DIR STREQUAL "")
+    file(SHA256 "${OCLOC}" ocloc_bin_sha)
+    execute_process(COMMAND "${OCLOC}" --version
+        RESULT_VARIABLE ocloc_ver_rc OUTPUT_VARIABLE ocloc_ver_out ERROR_VARIABLE ocloc_ver_err)
+    file(SHA256 "${CMAKE_CURRENT_LIST_FILE}" script_sha)
+    file(SHA256 "${SOURCE}" source_sha)
+
+    set(dep_files "")
+    if(EXTRA_DEPS)
+        string(REPLACE "|" ";" dep_files "${EXTRA_DEPS}")
+    endif()
+    # Discover local #include "..." dependencies relative to src_dir so edits
+    # to local .h/.clh files always invalidate cached headers.
+    file(STRINGS "${SOURCE}" inc_lines REGEX "^[ \t]*#[ \t]*include[ \t]+\"[^\"]+\"")
+    foreach(inc_line IN LISTS inc_lines)
+        if(inc_line MATCHES "#[ \t]*include[ \t]+\"([^\"]+)\"")
+            set(inc_rel "${CMAKE_MATCH_1}")
+            if(EXISTS "${src_dir}/${inc_rel}")
+                get_filename_component(inc_abs "${src_dir}/${inc_rel}" ABSOLUTE)
+                list(APPEND dep_files "${inc_abs}")
+            endif()
+        endif()
+    endforeach()
+    if(dep_files)
+        list(REMOVE_DUPLICATES dep_files)
+        list(SORT dep_files)
+    endif()
+    set(deps_manifest "")
+    foreach(dep IN LISTS dep_files)
+        if(EXISTS "${dep}" AND NOT IS_DIRECTORY "${dep}")
+            file(SHA256 "${dep}" dep_sha)
+            string(APPEND deps_manifest "${dep}:${dep_sha}\n")
+        endif()
+    endforeach()
+
+    set(key_material
+        "ce_ocloc_cache_v1\n"
+        "device=bmg_g31\n"
+        "ocloc_sha=${ocloc_bin_sha}\n"
+        "ocloc_ver=${ocloc_ver_rc}:${ocloc_ver_out}:${ocloc_ver_err}\n"
+        "script_sha=${script_sha}\n"
+        "symbol=${SYMBOL}\n"
+        "grf=${GRF_MODE}\n"
+        "allow_spill=${ALLOW_SPILL}\n"
+        "options=${options}\n"
+        "source_sha=${source_sha}\n"
+        "deps=\n${deps_manifest}"
+    )
+    string(SHA256 cache_key "${key_material}")
+    set(cache_entry "${CACHE_DIR}/${SYMBOL}-${cache_key}.hpp")
+
+    if(EXISTS "${cache_entry}")
+        file(READ "${cache_entry}" cached_text)
+        set(cache_valid FALSE)
+        if(cached_text MATCHES "inline constexpr OclocBinary ${SYMBOL}\\{\n[ \t]*${SYMBOL}_bytes, sizeof\\(${SYMBOL}_bytes\\), ([0-9]+), ([0-9]+), ([0-9]+), \"([0-9a-f]+)\"")
+            set(c_grf "${CMAKE_MATCH_1}")
+            set(c_spill "${CMAKE_MATCH_2}")
+            set(c_slm "${CMAKE_MATCH_3}")
+            set(c_sha "${CMAKE_MATCH_4}")
+            string(LENGTH "${c_sha}" c_sha_len)
+            if(c_grf EQUAL GRF_MODE AND c_sha_len EQUAL 64 AND c_slm LESS_EQUAL 131072 AND
+               (c_spill EQUAL 0 OR ALLOW_SPILL))
+                set(cache_valid TRUE)
+            endif()
+        endif()
+        if(cache_valid)
+            file(COPY_FILE "${cache_entry}" "${HEADER_OUT}")
+            return()
+        else()
+            file(REMOVE "${cache_entry}")
+        endif()
+    endif()
+endif()
+
+set(bin "${HEADER_OUT}.bin")
+file(REMOVE "${bin}")
 execute_process(COMMAND "${OCLOC}" compile -file "${SOURCE}" -device bmg_g31
     --format zebin -options "${options}" -o "${bin}"
     RESULT_VARIABLE status OUTPUT_VARIABLE log ERROR_VARIABLE log)
@@ -111,3 +192,11 @@ inline constexpr OclocBinary ${SYMBOL}{
 }
 ")
 file(REMOVE "${bin}")
+
+if(cache_entry AND NOT cache_entry STREQUAL "")
+    file(MAKE_DIRECTORY "${CACHE_DIR}")
+    string(RANDOM LENGTH 12 rand_suffix)
+    set(cache_tmp "${cache_entry}.tmp.${rand_suffix}")
+    file(COPY_FILE "${HEADER_OUT}" "${cache_tmp}")
+    file(RENAME "${cache_tmp}" "${cache_entry}")
+endif()
