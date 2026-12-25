@@ -196,7 +196,7 @@ class GlimmerBatchBackend final : public ISchedulerBackend {
                 pred.top = restored_top;
                 first = s.anchor = target_draw(pred, prompt.size(), s.opt.sampling);
                 if (draft && s.opt.suffix_copy) {
-                    s.suffix.append(std::vector<int32_t>(prompt.begin(), prompt.end()));
+                    s.suffix.append(prompt);
                     s.suffix.append({&first, 1});
                 }
                 cached = s.cached = prompt.size();
@@ -227,7 +227,7 @@ class GlimmerBatchBackend final : public ISchedulerBackend {
         }
         first = s.anchor = target_draw(pred, end, s.opt.sampling);
         if (draft && s.opt.suffix_copy) {
-            s.suffix.append(std::vector<int32_t>(prompt.begin(), prompt.end()));
+            s.suffix.append(prompt);
             s.suffix.append({&first, 1});
         }
         if (plan.save == PrefixCheckpointSave::FullEndpoint) {
@@ -607,8 +607,10 @@ Result<std::vector<uint32_t>> ServeEngine::encode(std::string_view s) const {
     std::shared_lock lock(lifecycle_mutex);
     if (!model) return unloaded();
     auto &tok = model->tokenizer;
-    auto ids = tok.encode(s, false);
-    if (ids.empty() || ids.front() != tok.bos_id()) ids.insert(ids.begin(), tok.bos_id());
+    const bool has_bos = s.starts_with("<|begin_of_text|>");
+    auto ids = tok.encode(s, !has_bos);
+    if (has_bos && (ids.empty() || ids.front() != tok.bos_id()))
+        ids.insert(ids.begin(), tok.bos_id());
     return ids;
 }
 Result<std::string> ServeEngine::decode(std::span<const int32_t> ids) const {

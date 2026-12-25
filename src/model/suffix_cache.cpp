@@ -9,14 +9,54 @@ SuffixCache::SuffixCache(uint32_t min_match_len) : minimum(min_match_len) {
 }
 void SuffixCache::clear() {
     latest.clear();
+    latest_used = 0;
     history.clear();
     previous.clear();
     rate = 1;
     diverged = false;
 }
+void SuffixCache::rehash_latest(size_t new_cap) {
+    std::vector<Slot> next(new_cap);
+    const size_t mask = new_cap - 1;
+    for (const auto &s : latest) {
+        if (!s.value) continue;
+        size_t idx = size_t(s.key) & mask;
+        while (next[idx].value) idx = (idx + 1) & mask;
+        next[idx] = s;
+    }
+    latest = std::move(next);
+}
+uint32_t &SuffixCache::latest_slot(uint64_t hash) {
+    if (latest.empty())
+        latest.resize(256);
+    else if ((latest_used + 1) * 10 >= latest.size() * 6)
+        rehash_latest(latest.size() * 2);
+    const size_t mask = latest.size() - 1;
+    size_t idx = size_t(hash) & mask;
+    for (;;) {
+        auto &s = latest[idx];
+        if (!s.value) {
+            s.key = hash;
+            ++latest_used;
+            return s.value;
+        }
+        if (s.key == hash) return s.value;
+        idx = (idx + 1) & mask;
+    }
+}
 void SuffixCache::append(std::span<const int32_t> committed) {
     if (committed.size() > UINT32_MAX - history.size())
         throw std::length_error("suffix history overflow");
+    if (committed.empty()) return;
+    const size_t target = history.size() + committed.size();
+    history.reserve(target);
+    previous.reserve(target);
+    if (target >= minimum) {
+        size_t need = 256;
+        const size_t expected = latest_used + committed.size();
+        while (expected * 10 >= need * 6) need <<= 1;
+        if (need > latest.size()) rehash_latest(need);
+    }
     for (auto token : committed) {
         history.push_back(token);
         uint32_t end = history.size();
@@ -27,7 +67,35 @@ void SuffixCache::append(std::span<const int32_t> committed) {
         uint64_t hash = 14695981039346656037ull;
         for (uint32_t j = end - minimum; j < end; ++j)
             hash = (hash ^ uint32_t(history[j])) * 1099511628211ull;
-        auto &head = latest[hash];
+        auto &head = latest_slot(hash);
+        previous.push_back(head);
+        head = end;
+    }
+}
+void SuffixCache::append(std::span<const uint32_t> committed) {
+    if (committed.size() > UINT32_MAX - history.size())
+        throw std::length_error("suffix history overflow");
+    if (committed.empty()) return;
+    const size_t target = history.size() + committed.size();
+    history.reserve(target);
+    previous.reserve(target);
+    if (target >= minimum) {
+        size_t need = 256;
+        const size_t expected = latest_used + committed.size();
+        while (expected * 10 >= need * 6) need <<= 1;
+        if (need > latest.size()) rehash_latest(need);
+    }
+    for (auto raw : committed) {
+        history.push_back(static_cast<int32_t>(raw));
+        uint32_t end = history.size();
+        if (end < minimum) {
+            previous.push_back(0);
+            continue;
+        }
+        uint64_t hash = 14695981039346656037ull;
+        for (uint32_t j = end - minimum; j < end; ++j)
+            hash = (hash ^ uint32_t(history[j])) * 1099511628211ull;
+        auto &head = latest_slot(hash);
         previous.push_back(head);
         head = end;
     }

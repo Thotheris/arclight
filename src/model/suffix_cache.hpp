@@ -2,7 +2,6 @@
 #include "ce/spec_tree.hpp"
 #include <array>
 #include <span>
-#include <unordered_map>
 #include <vector>
 
 namespace ce {
@@ -19,6 +18,7 @@ class SuffixCache {
     explicit SuffixCache(uint32_t min_match_len = 6);
     void clear();
     void append(std::span<const int32_t> committed);
+    void append(std::span<const uint32_t> committed);
     Copy lookup() const;
     // Record survival of the copy branch only (anchor and bonus excluded).
     void observe(uint32_t proposed, uint32_t accepted);
@@ -27,9 +27,17 @@ class SuffixCache {
     static void merge(WideTreePlan &, std::span<const int32_t> candidates);
 
   private:
+    struct Slot {
+        uint64_t key = 0;
+        uint32_t value = 0; // 0 = empty sentinel (committed ends are >= minimum >= 4)
+    };
+    uint32_t &latest_slot(uint64_t hash);
+    void rehash_latest(size_t new_cap);
+
     uint32_t minimum;
     std::vector<int32_t> history;
-    std::unordered_map<uint64_t, uint32_t> latest;
+    std::vector<Slot> latest;
+    size_t latest_used = 0;
     std::vector<uint32_t> previous;
     double rate = 1;
     bool diverged = false;

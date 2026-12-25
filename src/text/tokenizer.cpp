@@ -1,11 +1,11 @@
 #include "text/tokenizer.hpp"
 #include "text/unicode_tables.hpp"
 
+#include <algorithm>
 #include <charconv>
 #include <fstream>
 #include <list>
 #include <mutex>
-#include <queue>
 #include <stdexcept>
 #include <tuple>
 
@@ -344,6 +344,7 @@ Result<Tokenizer> Tokenizer::from_json(View data) {
             size_t node = 0;
             for (unsigned char c : name) {
                 auto [it, inserted] = t.specials_[node].children.emplace(c, t.specials_.size());
+                if (node == 0) t.special_root_[c] = it->second;
                 node = it->second;
                 if (inserted) t.specials_.emplace_back();
             }
@@ -440,41 +441,53 @@ size_t split(std::span<const Rune> r, size_t i) {
 }
 } // namespace
 
-void Tokenizer::merge(View piece, std::vector<TokenId> &out) const {
+struct Tokenizer::MergeScratch {
+    struct Symbol {
+        TokenId id;
+        size_t prev, next;
+    };
+    using Candidate = std::tuple<uint32_t, size_t, uint64_t, TokenId>;
+    std::vector<Symbol> symbols;
+    std::vector<Candidate> heap;
+};
+
+void Tokenizer::merge(View piece, std::vector<TokenId> &out, MergeScratch &scratch) const {
     if (piece.size() == 1) {
         out.push_back(bytes_[static_cast<unsigned char>(piece[0])]);
         return;
     }
     if (ignore_merges_) {
-        auto it = vocab_.find(std::string(piece));
+        auto it = vocab_.find(piece);
         if (it != vocab_.end()) {
             out.push_back(it->second);
             return;
         }
     }
     // Stable original indices give the leftmost pair priority at equal rank.
-    struct Symbol {
-        TokenId id;
-        size_t prev, next;
-    };
-    using Candidate = std::tuple<uint32_t, size_t, uint64_t, TokenId>;
-    std::priority_queue<Candidate, std::vector<Candidate>, std::greater<>> queue;
-    std::vector<Symbol> symbols;
-    size_t n = piece.size();
+    auto &symbols = scratch.symbols;
+    auto &heap = scratch.heap;
+    symbols.clear();
+    heap.clear();
+    const size_t n = piece.size();
     symbols.reserve(n);
     for (size_t i = 0; i < n; ++i)
         symbols.push_back({bytes_[static_cast<unsigned char>(piece[i])], i ? i - 1 : n, i + 1});
+    const auto cmp = std::greater<>{};
     auto schedule = [&](size_t i) {
         if (i == n || symbols[i].next == n) return;
         auto key = pair_key(symbols[i].id, symbols[symbols[i].next].id);
         auto it = merges_.find(key);
-        if (it != merges_.end()) queue.emplace(it->second.rank, i, key, it->second.result);
+        if (it != merges_.end()) {
+            heap.emplace_back(it->second.rank, i, key, it->second.result);
+            std::push_heap(heap.begin(), heap.end(), cmp);
+        }
     };
     for (size_t i = 0; i < n; ++i)
         schedule(i);
-    while (!queue.empty()) {
-        auto [rank, i, key, result] = queue.top();
-        queue.pop();
+    while (!heap.empty()) {
+        std::pop_heap(heap.begin(), heap.end(), cmp);
+        auto [rank, i, key, result] = heap.back();
+        heap.pop_back();
         auto &left = symbols[i];
         if (left.next == n) continue;
         auto &right = symbols[left.next];
@@ -517,9 +530,13 @@ Tokenizer::Tokenizer() : segment_cache_(std::make_shared<SegmentCache>()) {}
 
 std::vector<TokenId> Tokenizer::encode(View text, bool add_bos) const {
     std::vector<TokenId> ids;
+    ids.reserve(text.size() / 3 + (add_bos ? 2 : 1));
     if (add_bos) ids.push_back(bos_);
+    MergeScratch scratch;
+    std::vector<Rune> runes;
     auto ordinary_uncached = [&](View s, std::vector<TokenId> &out) {
-        std::vector<Rune> runes;
+        runes.clear();
+        runes.reserve(s.size());
         for (size_t i = 0; i < s.size();) {
             auto x = scalar(s.substr(i));
             runes.push_back({i, x.cp, unicode::category(x.cp)});
@@ -528,7 +545,7 @@ std::vector<TokenId> Tokenizer::encode(View text, bool add_bos) const {
         for (size_t i = 0; i < runes.size();) {
             auto end = split(runes, i);
             size_t cut = end == runes.size() ? s.size() : runes[end].offset;
-            merge(s.substr(runes[i].offset, cut - runes[i].offset), out);
+            merge(s.substr(runes[i].offset, cut - runes[i].offset), out, scratch);
             i = end;
         }
     };
@@ -574,9 +591,18 @@ std::vector<TokenId> Tokenizer::encode(View text, bool add_bos) const {
     };
     size_t start = 0;
     for (size_t i = 0; i < text.size();) {
-        size_t node = 0, end = i;
+        size_t node = special_root_[static_cast<unsigned char>(text[i])];
+        if (!node) {
+            ++i;
+            continue;
+        }
+        size_t end = i;
         TokenId match = UINT32_MAX;
-        for (size_t j = i; j < text.size(); ++j) {
+        if (specials_[node].id != UINT32_MAX) {
+            match = specials_[node].id;
+            end = i + 1;
+        }
+        for (size_t j = i + 1; j < text.size(); ++j) {
             const auto &children = specials_[node].children;
             auto it = children.find(static_cast<unsigned char>(text[j]));
             if (it == children.end()) break;

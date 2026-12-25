@@ -276,6 +276,11 @@ void suffix() {
     index.append(std::array<int32_t, 1>{-1});
     ensure(!index.lookup().count, "edit mismatch");
     index.clear();
+    std::vector<uint32_t> u32_prompt{11, 15, 18, 19, 1, 4, 2, 0, 11, 15, 18, 19};
+    index.append(std::span<const uint32_t>(u32_prompt));
+    auto cu = index.lookup();
+    ensure(cu.count == 2 && !cu.bypass && cu.tokens[0] == 1 && cu.tokens[1] == 4, "u32 append parity");
+    index.clear();
     index.append(std::array<int32_t, 12>{11, 15, 18, 19, 1, 4, 2, 0, 11, 15, 18, 19});
     auto c = index.lookup();
     ensure(c.count == 2 && !c.bypass && c.tokens[0] == 1 && c.tokens[1] == 4, "schema repetition");
