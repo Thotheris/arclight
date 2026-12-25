@@ -8,7 +8,7 @@
   "configurePresets": [
     {
       "name": "release",
-      "displayName": "Release (Production, zero telemetry)",
+      "displayName": "Release (Production, zero telemetry, Ninja)",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/release",
       "cacheVariables": {
@@ -19,9 +19,31 @@
     },
     {
       "name": "diagnostic",
-      "displayName": "Diagnostic (Telemetry & verification enabled)",
+      "displayName": "Diagnostic (Telemetry & verification enabled, Ninja)",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/diagnostic",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CE_ENABLE_TELEMETRY": "1",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "host-release",
+      "displayName": "Host Release (Production, zero telemetry, Unix Makefiles)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/host-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CE_ENABLE_TELEMETRY": "0",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "host-diagnostic",
+      "displayName": "Host Diagnostic (Telemetry & verification enabled, Unix Makefiles)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/host-diagnostic",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo",
         "CE_ENABLE_TELEMETRY": "1",
@@ -32,17 +54,32 @@
   "buildPresets": [
     {
       "name": "release",
-      "configurePreset": "release"
+      "configurePreset": "release",
+      "jobs": 6
     },
     {
       "name": "diagnostic",
-      "configurePreset": "diagnostic"
+      "configurePreset": "diagnostic",
+      "jobs": 6
+    },
+    {
+      "name": "host-release",
+      "configurePreset": "host-release",
+      "jobs": 4
+    },
+    {
+      "name": "host-diagnostic",
+      "configurePreset": "host-diagnostic",
+      "jobs": 4
     }
   ],
   "testPresets": [
     {
       "name": "release",
       "configurePreset": "release",
+      "execution": {
+        "jobs": 1
+      },
       "output": {
         "outputOnFailure": true
       }
@@ -50,6 +87,29 @@
     {
       "name": "diagnostic",
       "configurePreset": "diagnostic",
+      "execution": {
+        "jobs": 1
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "host-release",
+      "configurePreset": "host-release",
+      "execution": {
+        "jobs": 4
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "host-diagnostic",
+      "configurePreset": "host-diagnostic",
+      "execution": {
+        "jobs": 4
+      },
       "output": {
         "outputOnFailure": true
       }

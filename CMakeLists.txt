@@ -8,10 +8,31 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(CE_ENABLE_TELEMETRY "Enable compile-time telemetry and verification taps" OFF)
+option(CE_USE_COMPILER_CACHE "Automatically use sccache or ccache when available" ON)
+option(CE_USE_LLD "Link with lld when available to lower link CPU and memory usage" ON)
+option(CE_COMPACT_DEBUG_INFO "Emit -g1 line tables for RelWithDebInfo to cut diagnostic build RAM and disk" ON)
+
+if(CE_USE_COMPILER_CACHE AND NOT CMAKE_CXX_COMPILER_LAUNCHER)
+    find_program(CE_COMPILER_CACHE NAMES sccache ccache)
+    if(CE_COMPILER_CACHE)
+        set(CMAKE_CXX_COMPILER_LAUNCHER "${CE_COMPILER_CACHE}")
+        message(STATUS "Using C++ compiler cache: ${CE_COMPILER_CACHE}")
+    endif()
+endif()
+
+if(CE_USE_LLD AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    include(CheckLinkerFlag)
+    check_linker_flag(CXX "-fuse-ld=lld" CE_HAS_LLD_LINKER_FLAG)
+    if(CE_HAS_LLD_LINKER_FLAG)
+        add_link_options("-fuse-ld=lld")
+        message(STATUS "Using lld linker (-fuse-ld=lld)")
+    endif()
+endif()
 
 add_library(ce_warnings INTERFACE)
 target_compile_options(ce_warnings INTERFACE
     $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall -Wextra -Wpedantic>
+    $<$<AND:$<BOOL:${CE_COMPACT_DEBUG_INFO}>,$<CONFIG:RelWithDebInfo>,$<CXX_COMPILER_ID:GNU,Clang,AppleClang>>:-g1>
 )
 
 add_library(ce_contracts INTERFACE)
