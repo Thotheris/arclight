@@ -52,10 +52,17 @@ class Tokenizer {
         std::unordered_map<unsigned char, size_t> children;
         TokenId id = UINT32_MAX;
     };
+    struct StringHash {
+        using is_transparent = void;
+        size_t operator()(std::string_view s) const noexcept { return std::hash<std::string_view>{}(s); }
+        size_t operator()(const std::string &s) const noexcept { return std::hash<std::string_view>{}(s); }
+    };
+    struct MergeScratch;
 
     std::array<TokenId, 256> bytes_{};
+    std::array<size_t, 256> special_root_{};
     std::vector<std::string> pieces_;
-    std::unordered_map<std::string, TokenId> vocab_;
+    std::unordered_map<std::string, TokenId, StringHash, std::equal_to<>> vocab_;
     std::unordered_map<uint64_t, Merge> merges_;
     std::vector<SpecialNode> specials_{1};
     size_t base_size_ = 0;
@@ -63,7 +70,7 @@ class Tokenizer {
     bool ignore_merges_ = false;
     std::shared_ptr<SegmentCache> segment_cache_;
 
-    void merge(std::string_view piece, std::vector<TokenId> &out) const;
+    void merge(std::string_view piece, std::vector<TokenId> &out, MergeScratch &scratch) const;
 };
 
 } // namespace ce::text
